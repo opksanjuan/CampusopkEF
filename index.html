@@ -188,6 +188,15 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px soli
 .footer-print{display:none}
 
 
+.sx{display:inline-block;border-radius:7px;padding:2px 9px;font-size:12px;font-weight:800}
+.sx-M{background:#DCEBFA;color:#1A4E8C}.sx-F{background:#F3E3F7;color:#73278A}.sx-0{background:#FDE5E6;color:#9B1820}
+.bar-t{margin-top:10px;border-radius:10px;padding:9px 10px}
+.sx-bM{background:#EFF6FD;color:#1A4E8C}.sx-bF{background:#FAF2FC;color:#73278A}
+.bar-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:5px;margin-top:6px}
+.bar-c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;color:var(--ink);line-height:1.25}
+.bar-c b{display:block;font-size:15px}.bar-c span{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.bar-c.on{background:var(--navy);border-color:var(--navy);color:#FFD49A;box-shadow:0 0 0 2px var(--orange)}.bar-c.on span{color:#fff}
+.lee{font-size:13.5px;font-weight:700;color:#14653A;min-height:20px;margin-top:6px}.lee.mal{color:var(--red)}
 .acc{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:baseline;background:var(--orange-l);border:2px solid var(--orange);border-radius:12px;padding:13px 16px}
 .acc span{color:#7A4A05;font-size:13.5px}
 .acc b{font-size:20px;color:var(--navy);font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
@@ -318,8 +327,15 @@ button.ex-b{cursor:pointer}
    Para que los alumnos entren desde cualquier dispositivo con su
    usuario y contraseña, completá estos datos (ver GUIA_PUBLICACION).
    ===================================================================== */
-const FIREBASE_CONFIG = null;          // { apiKey:"...", authDomain:"...", projectId:"...", appId:"..." }
-const COACH_EMAIL     = "";            // email con el que entra el entrenador
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC0WGwUTde4RhBIAVybm_Z83UGnxaK3hpc",
+  authDomain: "campus-opk-ef.firebaseapp.com",
+  projectId: "campus-opk-ef",
+  storageBucket: "campus-opk-ef.firebasestorage.app",
+  messagingSenderId: "411082178678",
+  appId: "1:411082178678:web:e4d5b96fbbdcdadf171f57"
+};
+const COACH_EMAIL     = "opk.sanjuan@gmail.com";            // email con el que entra el entrenador
 const USER_DOMAIN     = "campusopk.app"; // dominio interno para los usuarios de alumnos
 
 const LOGO = "data:image/jpeg;base64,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";
@@ -379,10 +395,22 @@ const fmtTime=sec=>{ if(sec==null) return "—"; const m=Math.floor(sec/60), s=M
 const P = {
   klis(sec,sx){ if(sec==null) return null; const b=sx==="F"?240:180; if(sec<b) return 10; return clamp(10-Math.floor((Math.floor(sec)-b)/7),0,10); },
   flex(n,sx){ if(n==null) return null; n=Math.floor(n); if(sx==="F"){ if(n>=20) return 10; if(n<11) return 0; return n-10; } if(n>=40) return 10; if(n<22) return 0; return Math.floor((n-22)/2)+1; },
-  abd(n){ if(n==null) return null; n=Math.floor(n); if(n>=60) return 10; if(n<=40) return 0; return (n-40)*0.5; },
+  abd(n,sx){ if(n==null) return null; const top=sx==="F"?54:60; return clamp(10-(top-Math.floor(n))*0.5,0,10); },
   wells(cm,sx){ if(cm==null) return null; cm=Math.floor(cm); if(sx==="F"){ if(cm>=23) return 10; if(cm<6) return 0; return Math.floor((cm-5)/2)+1; } if(cm>=18) return 10; if(cm<1) return 0; return Math.floor(cm/2)+1; },
   iyv(t,sx){ if(t==null) return null; const c=Math.round(t*100); if(sx==="F"){ if(c<=1121) return 10; if(c>1291) return 0; return clamp(9-Math.floor((c-1122)/19),1,9); } if(c<=1015) return 10; if(c>=1186) return 0; return clamp(9-Math.floor((c-1016)/19),1,9); }
 };
+/* Tablas del ISEF San Juan, Curso Introductorio 2027: [puntaje, varones, mujeres] */
+const BAREMO={"klis": [[10, "3'00\" a 3'06\"", "4'00\" a 4'06\""], [9, "3'07\" a 3'13\"", "4'07\" a 4'13\""], [8, "3'14\" a 3'20\"", "4'14\" a 4'20\""], [7, "3'21\" a 3'27\"", "4'21\" a 4'27\""], [6, "3'28\" a 3'34\"", "4'28\" a 4'34\""], [5, "3'35\" a 3'41\"", "4'35\" a 4'41\""], [4, "3'42\" a 3'48\"", "4'42\" a 4'48\""], [3, "3'49\" a 3'55\"", "4'49\" a 4'55\""], [2, "3'56\" a 4'02\"", "4'56\" a 5'02\""], [1, "4'03\" a 4'09\"", "5'03\" a 5'09\""], [0, "4'10\" o más", "5'10\" o más"]], "flex": [[10, "40 o más", "20 o más"], [9, "38 a 39", "19"], [8, "36 a 37", "18"], [7, "34 a 35", "17"], [6, "32 a 33", "16"], [5, "30 a 31", "15"], [4, "28 a 29", "14"], [3, "26 a 27", "13"], [2, "24 a 25", "12"], [1, "22 a 23", "11"], [0, "menos de 22", "menos de 11"]], "abd": [[10, "60 o más", "54 o más"], [9.5, "59", "53"], [9.0, "58", "52"], [8.5, "57", "51"], [8.0, "56", "50"], [7.5, "55", "49"], [7.0, "54", "48"], [6.5, "53", "47"], [6.0, "52", "46"], [5.5, "51", "45"], [5.0, "50", "44"], [4.5, "49", "43"], [4.0, "48", "42"], [3.5, "47", "41"], [3.0, "46", "40"], [2.5, "45", "39"], [2.0, "44", "38"], [1.5, "43", "37"], [1.0, "42", "36"], [0.5, "41", "35"], [0, "40 o menos", "34 o menos"]], "wells": [[10, "18 o más", "23 o más"], [9, "16 a 17", "21 a 22"], [8, "14 a 15", "19 a 20"], [7, "12 a 13", "17 a 18"], [6, "10 a 11", "15 a 16"], [5, "8 a 9", "13 a 14"], [4, "6 a 7", "11 a 12"], [3, "4 a 5", "9 a 10"], [2, "2 a 3", "7 a 8"], [1, "1", "6"], [0, "menos de 1", "menos de 6"]], "iyv": [[10, "10,15 o menos", "11,21 o menos"], [9, "10,16 a 10,34", "11,22 a 11,40"], [8, "10,35 a 10,53", "11,41 a 11,59"], [7, "10,54 a 10,72", "11,60 a 11,78"], [6, "10,73 a 10,91", "11,79 a 11,97"], [5, "10,92 a 11,10", "11,98 a 12,16"], [4, "11,11 a 11,29", "12,17 a 12,35"], [3, "11,30 a 11,48", "12,36 a 12,54"], [2, "11,49 a 11,67", "12,55 a 12,73"], [1, "11,68 a 11,85", "12,74 a 12,91"], [0, "11,86 o más", "12,92 o más"]]};
+const UNIDAD={klis:"minutos y segundos",flex:"repeticiones",abd:"repeticiones en 1 minuto",wells:"centímetros",iyv:"segundos"};
+const sexoOk=sx=>sx==="M"||sx==="F";
+const sexTxt=a=>a.sexo==="F"?"Mujer":a.sexo==="M"?"Varón":"Sexo sin definir";
+const sexPill=a=>`<span class="sx sx-${sexoOk(a.sexo)?a.sexo:"0"}">${sexTxt(a)}</span>`;
+const baremo=(k,sx)=>`<div class="bar-t sx-b${sx}" data-bar="${k}"><div class="small"><b>Tabla de ${sx==="F"?"mujeres":"varones"}</b> · ${UNIDAD[k]}</div><div class="bar-g">${BAREMO[k].map(f=>`<div class="bar-c" data-p="${f[0]}"><b>${String(f[0]).replace(".",",")}</b><span>${f[sx==="F"?2:1]}</span></div>`).join("")}</div></div>`;
+/* Tiempos mal escritos no puntúan: antes "3,45" se leía como 3 segundos y daba 10 */
+function tKlis(v){ let s=String(v==null?"":v).trim(); if(!s) return null; const m=s.match(/^(\d{1,2})[.,](\d{2})$/); if(m) s=m[1]+":"+m[2]; const p=s.match(/^\d+\D+(\d+)/); if(p&&Number(p[1])>=60) return null; const t=parseTime(s); return t!=null&&t>=120&&t<=1200?t:null; }
+function tIyv(v){ const t=num(v); return t!=null&&t>=7&&t<=60?t:null; }
+const rep=v=>{ const n=num(v); return n!=null&&n>=0?n:null; };
+const LEE={klis:tKlis,iyv:tIyv,flex:rep,abd:rep,wells:num};
 function station(err,over,maxv=10){ return clamp(maxv-0.5*(num(err)||0)-(over?5:0),0,maxv); }
 
 /* Calcula todos los puntajes de una evaluación */
@@ -402,13 +430,13 @@ function compute(ev, sx){
   }
   // Condicionales
   const d=ev.cond||{}; const di=[];
-  if(d.on!==false){
-    const kt=parseTime(d.klis);
+  if(d.on!==false&&sexoOk(sx)){
+    const kt=tKlis(d.klis), iy=tIyv(d.iyv);
     di.push({k:"klis",pts:P.klis(kt,sx),raw:kt==null?"—":fmtTime(kt)});
     di.push({k:"flex",pts:P.flex(num(d.flex),sx),raw:num(d.flex)==null?"—":num(d.flex)+" rep."});
-    di.push({k:"abd",pts:P.abd(num(d.abd)),raw:num(d.abd)==null?"—":num(d.abd)+" rep."});
+    di.push({k:"abd",pts:P.abd(num(d.abd),sx),raw:num(d.abd)==null?"—":num(d.abd)+" rep."});
     di.push({k:"wells",pts:P.wells(num(d.wells),sx),raw:num(d.wells)==null?"—":num(d.wells)+" cm"});
-    di.push({k:"iyv",pts:P.iyv(num(d.iyv),sx),raw:num(d.iyv)==null?"—":num(d.iyv).toFixed(2).replace(".",",")+" s"});
+    di.push({k:"iyv",pts:P.iyv(iy,sx),raw:iy==null?"—":iy.toFixed(2).replace(".",",")+" s"});
   }
   // Natación
   const n=ev.nat||{}; const ni=[];
@@ -525,6 +553,9 @@ const LocalStore={
   async getConfig(){ return {...DEFAULT_CONFIG,...this._load().config}; },
   async saveConfig(c){ this._load().config=c; this._save(); },
   async changeCoach(user,pass){ const d=this._load(); if(user) d.coach.user=user.trim().toLowerCase(); if(pass){ d.coach.pass=pass; d.coach.propia=true; } this._save(); },
+  async enviarInsc(o){ const id=uid(); this._put("inscripciones",id,{...o,id,creado:Date.now()}); },
+  async listInsc(){ return JSON.parse(JSON.stringify(Object.values(this._load().inscripciones||{}))); },
+  async borrarInsc(id){ this._put("inscripciones",id,null); },
   async getAcceso(id){ const a=this._load().alumnos.find(x=>x.id===id); return a&&a.pass||null; },
   async guardarAcceso(){},
   async cambiarClave(a,n){ this._load().alumnos.find(x=>x.id===a.id).pass=n; this._save(); },
@@ -558,6 +589,10 @@ const FireStore={
   },
   async logout(){ await this.m.auth.signOut(this.auth); },
   /* accesos/{id}: sólo lo lee el entrenador. Permite mostrar y cambiar la contraseña de un alumno. */
+  /* cualquiera puede enviar una inscripción, pero sólo el entrenador puede leerlas */
+  enviarInsc(o){ return this._put("inscripciones",uid()+uid(),{...o,creado:this.m.fs.serverTimestamp()}); },
+  async listInsc(){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,"inscripciones")); return s.docs.map(d=>{ const v=d.data(); return {...v,id:d.id,creado:v.creado&&v.creado.toMillis?v.creado.toMillis():0}; }); },
+  borrarInsc(id){ return this.m.fs.deleteDoc(this.m.fs.doc(this.db,"inscripciones",id)); },
   async getAcceso(id){ const x=await this._get("accesos",id); return x?x.pass:null; },
   guardarAcceso(a,pass){ return this._put("accesos",a.id,{usuario:a.usuario,pass}); },
   async _comoAlumno(a,fn){ const x=await this._get("accesos",a.id); if(!x) throw new Error("La app no conoce la contraseña anterior de este alumno. Para cambiarla, eliminá su usuario en Firebase (Authentication) y creá el alumno de nuevo.");
@@ -587,7 +622,7 @@ const FireStore={
     const ref=this.m.fs.doc(this.db,"alumnos",id);
     await this.m.fs.updateDoc(ref,{["evals."+mes]:ev?ev:this.m.fs.deleteField()});
   },
-  async deleteAlumno(id){ try{ await this._comoAlumno({id},u=>this.m.auth.deleteUser(u)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"accesos",id)); }catch(e){} for(const ex of Object.keys(EXAMENES)) for(const c of ["teoricas","correcciones"]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,id+"_"+ex)); for(const ex of Object.keys(EXAMENES)) for(const x of (await this.listInt(ex))[id]||[]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"intentos",id+"_"+ex+"_"+x.fecha)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"alumnos",id)); },
+  async deleteAlumno(id){ try{ await this._comoAlumno({id},u=>this.m.auth.deleteUser(u)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"accesos",id)); }catch(e){} for(const ex of Object.keys(EXAMENES)) for(const c of ["teoricas","correcciones"]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,id+"_"+ex)); for(const ex of Object.keys(EXAMENES)) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"claves",corId(id,ex))); for(const ex of Object.keys(EXAMENES)) for(const x of (await this.listInt(ex))[id]||[]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"intentos",id+"_"+ex+"_"+x.fecha)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"alumnos",id)); },
   async _get(c,k){ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,c,k)); return d.exists()?d.data():null; },
   async _put(c,k,v){ await this.m.fs.setDoc(this.m.fs.doc(this.db,c,k),v); },
   async _list(c,ex){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)), o={}; s.docs.forEach(d=>{ if(d.id.endsWith("_"+ex)) o[d.id.slice(0,-ex.length-1)]=d.data(); }); return o; },
@@ -622,7 +657,7 @@ async function go(view,params={}){ if(!await soltar()) return; Object.assign(S,p
 
 async function render(){
   destroyCharts();
-  if(!S.session){ return renderLogin(); }
+  if(!S.session){ if((S.insc||location.hash==="#inscripcion")&&!(Store.mode==="local"&&!LocalStore._load().coach)) return renderInscripcion(); return renderLogin(); }
   if(Store.mode==="local"&&S.session.role==="coach"&&!LocalStore.coachPropia()) return renderPrimera(true);
   if(S.view==="teoria") return renderTeoria();
   if(S.session.role==="alumno"&&S.view==="examen") return renderExamen();
@@ -698,8 +733,10 @@ function renderLogin(err=""){
         <div class="err" id="lerr">${esc(err)}</div>
         <button class="btn btn-p" style="justify-content:center;width:100%;font-size:16px;padding:13px">INGRESAR</button>
       </div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px;text-align:center"><div class="muted" style="margin-bottom:8px">¿Sos nuevo?</div><button type="button" class="btn btn-n" id="insc" style="width:100%;justify-content:center;padding:12px">Inscribirme</button></div>
     </form>
   </div></div>`;
+  app.querySelector("#insc").onclick=()=>{ S.insc=true; render(); };
   app.querySelector("#lf").onsubmit=async e=>{
     e.preventDefault(); const f=new FormData(e.target);
     try{ S.session=await Store.login(f.get("u"),f.get("p")); S.config=await Store.getConfig(); go("home"); }
@@ -712,7 +749,7 @@ function lastEval(a){ for(let i=MESES.length-1;i>=0;i--){ const m=MESES[i]; cons
 
 async function renderHome(){
   const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y)));
-  const q=S.q.toLowerCase();
+  const q=S.q.toLowerCase(), pend=await pendientesHTML(al);
   const list=al.filter(a=>!q||fullName(a).toLowerCase().includes(q)||(a.usuario||"").includes(q)||(a.dni||"").includes(q));
   let nEval=0; const avg={}; MESES.forEach(m=>{ const v=al.map(a=>res(a,m.k)).filter(Boolean).map(r=>r.pct); nEval+=v.length; avg[m.k]=v.length?v.reduce((s,x)=>s+x,0)/v.length:null; });
   const lastAvgM=[...MESES].reverse().find(m=>avg[m.k]!=null);
@@ -721,7 +758,7 @@ async function renderHome(){
       return `<td class="num"><button class="cell-btn ${r?"":"new"}" data-evm="${a.id}|${m.k}" title="${r?"Editar":"Cargar"} test de ${m.n}">${r?`<b>${f1(r.total)}</b><span class="small muted">/${r.max}</span> <span class="ed">Editar</span>`:"+ Cargar"}</button></td>`; }).join("");
     const le=lastEval(a);
     return `<tr>
-      <td><div class="row" style="flex-wrap:nowrap"><span class="avatar">${esc(initials(a))}</span><div><b>${esc(fullName(a))}</b><div class="small muted">@${esc(a.usuario)} · ${a.sexo==="F"?"Mujer":"Varón"}</div>${faltan(a).length?`<button class="mlink" style="margin-top:2px;text-align:left" data-ed="${a.id}">${faltan(a).length>3?`Faltan ${faltan(a).length} datos`:"Falta: "+faltan(a).join(", ")}</button>`:""}</div></div></td>
+      <td><div class="row" style="flex-wrap:nowrap"><span class="avatar">${esc(initials(a))}</span><div><b>${esc(fullName(a))}</b><div class="small muted">@${esc(a.usuario)} </div><div style="margin-top:3px">${sexPill(a)}</div>${faltan(a).length?`<button class="mlink" style="margin-top:2px;text-align:left" data-ed="${a.id}">${faltan(a).length>3?`Faltan ${faltan(a).length} datos`:"Falta: "+faltan(a).join(", ")}</button>`:""}</div></div></td>
       ${cells}
       <td>${le?pill(le.r.pct):pill(null)}</td>
       <td><div class="row" style="flex-wrap:nowrap">
@@ -735,6 +772,7 @@ async function renderHome(){
       <div><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Mis alumnos</h1><div class="muted small">${esc(S.config.temporada)}</div></div>
       <div class="row"><label class="btn btn-g">Importar alumnos<input type="file" id="impal" accept=".json,application/json" hidden></label><button class="btn btn-p" id="nuevo">+ Nuevo alumno</button></div>
     </div>
+    ${pend}
     <div class="grid g3">
       <div class="kpi accent"><div class="k">Alumnos</div><div class="v">${al.length}</div></div>
       <div class="kpi"><div class="k">Tests cargados</div><div class="v">${nEval}<small> / ${al.length*3}</small></div></div>
@@ -746,7 +784,9 @@ async function renderHome(){
       ${al.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alumno</th>${MESES.map(m=>`<th class="num">${m.n}</th>`).join("")}<th>Nivel</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">Sin resultados</td></tr>`}</tbody></table></div>`
       :`<div class="empty">Todavía no cargaste alumnos.<br><br><button class="btn btn-p" id="nuevo2">+ Crear el primero</button></div>`}
     </div>`,()=>{
-      const n=()=>go("alumno",{alumnoId:null});
+      const n=()=>go("alumno",{alumnoId:null,inscId:null});
+      app.querySelectorAll("[data-insc]").forEach(b=>b.onclick=()=>go("alumno",{alumnoId:null,inscId:b.dataset.insc}));
+      const lk=app.querySelector("#in-link"); if(lk) lk.onclick=async()=>toast(await copiar(location.origin+location.pathname+"#inscripcion")?"Enlace copiado ✔":"No se pudo copiar");
       app.querySelector("#impal").onchange=e=>{ const f=e.target.files[0]; if(f) importarAlumnos(f).finally(()=>{ e.target.value=""; }); };
       app.querySelector("#nuevo").onclick=n; const n2=app.querySelector("#nuevo2"); if(n2) n2.onclick=n;
       const qi=app.querySelector("#q"); if(qi){ qi.oninput=()=>{ S.q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(async()=>{ await renderHome(); const x=app.querySelector("#q"); x.focus(); x.setSelectionRange(x.value.length,x.value.length); },250); }; }
@@ -773,7 +813,7 @@ function tarjetaAcceso(a,pass,titulo,aviso=""){ return new Promise(fin=>{
       <div class="acc"><span>Usuario</span><b id="ac-u">${esc(a.usuario)}</b><span>Contraseña</span><b id="ac-p">${pass?esc(pass):"No está guardada"}</b></div>
       ${aviso?`<div class="tnote">${esc(aviso)}</div>`:""}
       ${Store.mode==="local"?`<div class="tnote">Modo demostración: este acceso sólo funciona en este navegador hasta que publiques la app.</div>`:""}
-      <div class="row" style="margin-top:14px">${pass?`<button class="btn btn-p" id="ac-c">Copiar</button><a class="btn btn-n" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Enviar por WhatsApp</a>`:""}<button class="btn btn-g" id="ac-g">Generar contraseña nueva</button><button class="btn btn-g" id="ac-x">Cerrar</button></div></div>`;
+      <div class="row" style="margin-top:14px">${pass?`<button class="btn btn-p" id="ac-c">Copiar</button><a class="btn btn-n" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${digitos(a.telefono).length===10?"549"+digitos(a.telefono):""}?text=${encodeURIComponent(msg)}">Enviar por WhatsApp</a>`:""}<button class="btn btn-g" id="ac-g">Generar contraseña nueva</button><button class="btn btn-g" id="ac-x">Cerrar</button></div></div>`;
     const c=w.querySelector("#ac-c"); if(c) c.onclick=async()=>toast(await copiar(msg)?"Acceso copiado ✔":"No se pudo copiar: anotalo de la pantalla");
     w.querySelector("#ac-x").onclick=()=>{ w.remove(); fin(); };
     w.querySelector("#ac-g").onclick=async e=>{ if(pass&&!await ask("La contraseña actual va a dejar de funcionar. ¿Generar una nueva?")) return; e.target.disabled=true; const n=genClave();
@@ -785,7 +825,7 @@ async function verAcceso(id){ const a=await Store.getAlumno(id); let p=null,av="
 /* ===================== Ficha de inscripción e importación ===================== */
 const FICHA=[["institucion","Se inscribe en"],["domicilio","Domicilio"],["telEmergencia","Teléfono de emergencia"],["obraSocial","Obra social"],["salud","Salud"],["fortalezas","Fortalezas y debilidades"],["motivacion","Qué lo o la motiva"]];
 const DATOS=["nombre","apellido","sexo","dni","nacimiento","telefono","email","inicio","objetivo",...FICHA.map(f=>f[0])];
-const FALTA=[["dni","DNI"],["nacimiento","fecha de nacimiento"],["telefono","teléfono"],["telEmergencia","teléfono de emergencia"],["domicilio","domicilio"],["obraSocial","obra social"],["salud","salud"]];
+const FALTA=[["sexo","varón o mujer"],["dni","DNI"],["nacimiento","fecha de nacimiento"],["telefono","teléfono"],["telEmergencia","teléfono de emergencia"],["domicilio","domicilio"],["obraSocial","obra social"],["salud","salud"]];
 const faltan=a=>FALTA.filter(([k])=>!String(a[k]||"").trim()).map(x=>x[1]);
 const mismoAlumno=(a,b)=>sinTilde(fullName(a))===sinTilde(fullName(b))||(!!a.email&&!!b.email&&a.email.trim().toLowerCase()===b.email.trim().toLowerCase());
 async function importarAlumnos(file){
@@ -800,7 +840,7 @@ async function importarAlumnos(file){
     try{
       const v=ya.find(y=>mismoAlumno(o,y));
       if(v){ const n={...v}; let c=false; DATOS.forEach(k=>{ if(o[k]&&!String(n[k]||"").trim()){ n[k]=o[k]; c=true; } }); if(c){ await Store.saveAlumno(n); completos++; } continue; }
-      const pass=genClave(); let s; for(let i=0;!s;i++){ const u=genUsuario(o.nombre,o.apellido,us); us.add(u); try{ s=await Store.saveAlumno({sexo:"M",...o,usuario:u},pass); }catch(e){ if(e.message!=="Ese usuario ya existe"||i>8) throw e; } }
+      const pass=genClave(); let s; for(let i=0;!s;i++){ const u=genUsuario(o.nombre,o.apellido,us); us.add(u); try{ s=await Store.saveAlumno({...o,sexo:sexoOk(o.sexo)?o.sexo:"",usuario:u},pass); }catch(e){ if(e.message!=="Ese usuario ya existe"||i>8) throw e; } }
       ya.push(s); let g=true; try{ await Store.guardarAcceso(s,pass); }catch(e){ g=false; } hechos.push({s,pass,g});
     }catch(e){ errores.push(fullName(o)+": "+e.message); } }
   await go("home"); toast("Importación terminada ✔");
@@ -814,18 +854,73 @@ async function importarAlumnos(file){
   const c=w.querySelector("#im-c"); if(c) c.onclick=async()=>toast(await copiar(hechos.map(h=>`${fullName(h.s)}\t${h.s.usuario}\t${h.pass}`).join("\n"))?"Lista copiada ✔":"No se pudo copiar: anotala de la pantalla");
 }
 
+/* ===================== Inscripción de alumnos nuevos ===================== */
+const INSC=["nombre","apellido","sexo","dni","nacimiento","telefono","email",...FICHA.map(f=>f[0])];
+const digitos=s=>String(s||"").replace(/\D/g,"");
+function salirInscripcion(){ if(location.hash==="#inscripcion") history.replaceState(null,"",location.pathname+location.search); S.insc=false; render(); }
+function renderInscripcion(){
+  const c=(k,t,x="",ay="")=>`<label class="f">${t}<input name="${k}" required maxlength="150" ${x}>${ay?`<span class="small" style="text-transform:none;font-weight:500;letter-spacing:0">${ay}</span>`:""}</label>`;
+  app.innerHTML=`<header class="topbar"><div class="in"><img src="${LOGO}" alt="Campus OPK"><div class="brand"><b>Campus OPK</b><small>Preparación física · Ingreso a Educación Física</small></div><div class="sp"></div><button class="tb-btn" id="in-v">Volver al inicio</button></div></header>
+  <main style="max-width:860px"><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Inscripción</h1>
+    <p class="muted" style="margin:4px 0 14px">Completá tus datos. Tu profesor los revisa y después te manda tu usuario y contraseña.</p>
+    ${Store.mode==="local"?`<div class="demo-banner"><b>Modo demostración:</b> esta inscripción queda sólo en este navegador. Tu profesor no la va a recibir hasta que publique la app.</div>`:""}
+    <form class="card" id="inf"><h3>Tus datos</h3>
+      <div class="grid g2">${c("nombre","Nombre",'autocomplete="given-name"')}${c("apellido","Apellido",'autocomplete="family-name"')}
+        <label class="f">Varón o mujer<select name="sexo" required><option value="">Elegir…</option><option value="M">Varón</option><option value="F">Mujer</option></select><span class="small" style="text-transform:none;font-weight:500;letter-spacing:0">Define la tabla de puntajes de los tests del ingreso.</span></label>
+        ${c("dni","DNI",'inputmode="numeric"',"Sólo números, sin puntos.")}
+        ${c("nacimiento","Fecha de nacimiento",'type="date"')}
+        ${c("telefono","Tu celular (WhatsApp)",'type="tel" autocomplete="tel"',"Sin 0 ni 15. Ejemplo: 2644123456. Ahí te llega el acceso.")}
+        ${c("email","Correo electrónico",'type="email" autocomplete="email"')}
+        ${c("institucion","¿En qué institución te inscribís?","","Ejemplo: ISEF.")}</div>
+      <h3 class="mt">Contacto y salud</h3>
+      <div class="grid g2">${c("domicilio","Domicilio")}${c("telEmergencia","Teléfono de un familiar (emergencias)",'type="tel"')}${c("obraSocial","Obra social","","Si no tenés, escribí: no tengo.")}</div>
+      <label class="f mt">Salud: enfermedades, alergias, lesiones o medicación<textarea name="salud" rows="3" required maxlength="1000" placeholder="Si no tenés nada, escribí: estoy sano o sana"></textarea></label>
+      <h3 class="mt">Sobre vos (opcional)</h3>
+      <div class="grid g2"><label class="f">Tus fortalezas y debilidades<textarea name="fortalezas" rows="3" maxlength="1000"></textarea></label><label class="f">¿Qué te motiva?<textarea name="motivacion" rows="3" maxlength="1000"></textarea></label></div>
+      <label class="chk mt" style="align-items:flex-start"><input type="checkbox" name="acepto" required style="flex:none"> <span>Acepto que Campus OPK use estos datos, incluidos los de salud, sólo para mi preparación. Si soy menor de edad, mi madre, padre o tutor está de acuerdo.</span></label>
+      <div class="err mt" id="inerr" role="alert"></div>
+      <button class="btn btn-p" id="in-e" style="font-size:16px;padding:13px 22px">Enviar inscripción</button>
+    </form></main>`;
+  window.scrollTo(0,0);
+  app.querySelector("#in-v").onclick=salirInscripcion;
+  app.querySelector("#inf").onsubmit=async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)), o={}, bt=app.querySelector("#in-e"); INSC.forEach(k=>o[k]=String(f[k]||"").trim());
+    o.dni=digitos(o.dni); o.telefono=digitos(o.telefono); const ed=age(o.nacimiento);
+    const er=(k,t)=>{ app.querySelector("#inerr").textContent=t; const x=e.target.elements[k]; if(x) x.focus(); };
+    if(!o.nombre||!o.apellido) return er("nombre","Completá tu nombre y apellido.");
+    if(![7,8].includes(o.dni.length)) return er("dni","Revisá el DNI: tiene que tener 7 u 8 números.");
+    if(!(ed>=12&&ed<=90)) return er("nacimiento","Revisá la fecha de nacimiento.");
+    if(o.telefono.length!==10) return er("telefono","Revisá tu celular: son 10 números, sin 0 ni 15. Ejemplo: 2644123456.");
+    if(digitos(o.telEmergencia).length<6) return er("telEmergencia","Revisá el teléfono de emergencia.");
+    if(!o.salud) return er("salud","Completá el dato de salud. Si no tenés nada, escribí: estoy sano o sana.");
+    app.querySelector("#inerr").textContent=""; bt.disabled=true; bt.textContent="Enviando…";
+    try{ await Store.enviarInsc(o); }catch(x){ bt.disabled=false; bt.textContent="Enviar inscripción"; return er("","No se pudo enviar. Revisá tu conexión y probá de nuevo: tus datos siguen en pantalla."); }
+    app.innerHTML=`<div class="login-wrap"><div class="login"><div class="hd"><img src="${LOGO}" alt="Campus OPK"><h1>¡Inscripción enviada!</h1></div><div class="bd" style="text-align:center"><p style="margin:0 0 16px">Gracias, ${esc(o.nombre)}. Tu profesor va a revisar tus datos y te va a mandar tu usuario y contraseña por WhatsApp al ${esc(o.telefono)}.</p><button class="btn btn-p" id="in-ok">Volver al inicio</button></div></div></div>`;
+    window.scrollTo(0,0); app.querySelector("#in-ok").onclick=salirInscripcion; };
+}
+/* Lista de pendientes en el panel del entrenador */
+async function pendientesHTML(al){ let xs=[]; try{ xs=await Store.listInsc(); }catch(e){ return `<div class="tnote" style="margin-bottom:14px"><b>No se pudieron leer las inscripciones.</b> Revisá la conexión y que las reglas de Firestore estén actualizadas.</div>`; }
+  const link=Store.mode==="firebase"&&/^http/.test(location.protocol)?`<button class="btn btn-g btn-sm" id="in-link">Copiar enlace de inscripción</button>`:"";
+  if(!xs.length) return link?`<div class="row" style="margin-bottom:14px">${link}</div>`:"";
+  return `<div class="card" style="margin-bottom:16px;border:2px solid var(--orange)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Inscripciones para revisar (${xs.length})</h3>${link}</div>
+    ${xs.sort((a,b)=>a.creado-b.creado).map(x=>`<div class="row" style="border-top:1px solid var(--line);padding:10px 0;margin-top:10px"><div style="flex:1;min-width:190px"><b>${esc(fullName(x))}</b> ${sexPill(x)}<div class="small muted">DNI ${esc(x.dni)} · Se inscribió el ${fmtDate(hoyLocal(x.creado))}${al.some(y=>mismoAlumno(x,y))?" · <b>Ya está en tu lista</b>":""}</div></div><button class="btn btn-p btn-sm" data-insc="${esc(x.id)}">Revisar</button></div>`).join("")}</div>`; }
+async function completarExistente(insc,y){ const n={...y}; INSC.forEach(k=>{ if(insc[k]&&!String(n[k]||"").trim()) n[k]=insc[k]; }); await Store.saveAlumno(n); await Store.borrarInsc(insc.id); }
+
 /* ===================== Alta / edición de alumno ===================== */
 async function renderAlumnoForm(){
-  const a=S.alumnoId?await Store.getAlumno(S.alumnoId):{sexo:"M",inicio:new Date().toISOString().slice(0,10),objetivo:"Ingreso ISEF San Juan"};
+  const insc=!S.alumnoId&&S.inscId?(await Store.listInsc()).find(x=>x.id===S.inscId):null, igual=insc?(await Store.listAlumnos()).find(y=>mismoAlumno(insc,y)):null;
+  if(!S.alumnoId&&S.inscId&&!insc) return go("home",{inscId:null});
+  const a=S.alumnoId?await Store.getAlumno(S.alumnoId):{sexo:"",inicio:new Date().toISOString().slice(0,10),objetivo:"Ingreso a Educación Física 2027",...(insc?Object.fromEntries(INSC.map(k=>[k,insc[k]||""])):{})};
   const nuevo=!a.id, fb=Store.mode==="firebase";
   shell(`
-    <div class="row" style="margin-bottom:14px"><button class="btn btn-g btn-sm" data-go="home">← Volver</button><h1 style="font-size:24px;text-transform:uppercase;color:var(--navy)">${nuevo?"Nuevo alumno":"Editar alumno"}</h1></div>
+    <div class="row" style="margin-bottom:14px"><button class="btn btn-g btn-sm" data-go="home">← Volver</button><h1 style="font-size:24px;text-transform:uppercase;color:var(--navy)">${insc?"Revisar inscripción":nuevo?"Nuevo alumno":"Editar alumno"}</h1></div>
+    ${insc?`<div class="tnote" style="margin-bottom:12px"><b>${esc(fullName(insc))} se inscribió el ${fmtDate(hoyLocal(insc.creado))}.</b> Revisá los datos y corregí lo que haga falta. Todavía no puede entrar.</div>`:""}
+    ${igual?`<div class="teo-cta"><div><b>${esc(fullName(igual))} ya está en tu lista.</b><br><span class="small">Podés usar esta inscripción para completar los datos que le faltan, sin crear otro usuario.</span></div><button class="btn btn-p" id="in-comp">Completar sus datos</button></div>`:""}
     <form id="af" class="card">
       <h3>Datos personales</h3>
       <div class="grid g3">
         <label class="f">Nombre<input name="nombre" required value="${esc(a.nombre)}"></label>
         <label class="f">Apellido<input name="apellido" required value="${esc(a.apellido)}"></label>
-        <label class="f">Sexo (define la tabla de puntajes)<select name="sexo"><option value="M" ${a.sexo!=="F"?"selected":""}>Varón</option><option value="F" ${a.sexo==="F"?"selected":""}>Mujer</option></select></label>
+        <label class="f">Sexo (define la tabla de puntajes)<select name="sexo" required>${sexoOk(a.sexo)?"":`<option value="">Elegir…</option>`}<option value="M" ${a.sexo==="M"?"selected":""}>Varón</option><option value="F" ${a.sexo==="F"?"selected":""}>Mujer</option></select></label>
         <label class="f">DNI<input name="dni" value="${esc(a.dni)}"></label>
         <label class="f">Fecha de nacimiento<input name="nacimiento" type="date" value="${esc(a.nacimiento)}"></label>
         <label class="f">Teléfono<input name="telefono" value="${esc(a.telefono)}"></label>
@@ -846,8 +941,8 @@ async function renderAlumnoForm(){
       :`<div class="row" style="align-items:flex-end"><label class="f" style="flex:1;min-width:190px;max-width:340px">Usuario<input name="usuario" required autocapitalize="none" value="${esc(a.usuario)}" ${fb?"readonly":""}></label><button type="button" class="btn btn-n" id="acc">Ver acceso o generar contraseña</button></div>`}
       <div class="err mt" id="aerr"></div>
       <div class="row mt" style="justify-content:space-between">
-        <div class="row"><button class="btn btn-p">${nuevo?"Crear alumno":"Guardar cambios"}</button><button type="button" class="btn btn-g" data-go="home">Cancelar</button></div>
-        ${nuevo?"":`<button type="button" class="btn btn-d" id="del">Eliminar alumno</button>`}
+        <div class="row"><button class="btn btn-p">${insc?"Aprobar y crear acceso":nuevo?"Crear alumno":"Guardar cambios"}</button><button type="button" class="btn btn-g" data-go="home">Cancelar</button></div>
+        ${insc?`<button type="button" class="btn btn-d" id="in-rech">Rechazar inscripción</button>`:nuevo?"":`<button type="button" class="btn btn-d" id="del">Eliminar alumno</button>`}
       </div>
     </form>`,()=>{
       const tomados=new Set(), F=app.querySelector("#af");
@@ -855,16 +950,21 @@ async function renderAlumnoForm(){
       const gb=app.querySelector("#gen"); if(gb) gb.onclick=async()=>{ if(!F.elements.nombre.value.trim()||!F.elements.apellido.value.trim()){ app.querySelector("#aerr").textContent="Completá primero el nombre y el apellido."; F.elements.nombre.focus(); return; } app.querySelector("#aerr").textContent=""; try{ await completar(true); }catch(x){ app.querySelector("#aerr").textContent="No se pudo generar. Revisá tu conexión."; } };
       const ab=app.querySelector("#acc"); if(ab) ab.onclick=()=>verAcceso(a.id);
       F.onsubmit=async e=>{
-        e.preventDefault(); const bt=e.submitter||e.target.querySelector(".btn-p"); bt.disabled=true;
+        e.preventDefault(); const bt=e.submitter||e.target.querySelector(".btn-p");
+        if(!nuevo&&sexoOk(a.sexo)&&F.elements.sexo.value!==a.sexo&&Object.keys(a.evals||{}).length&&!await ask(`Vas a pasar a ${fullName(a)} a la tabla de ${F.elements.sexo.value==="F"?"mujeres":"varones"}. Los puntajes de los tests ya cargados se van a recalcular. ¿Seguir?`)) return;
+        bt.disabled=true;
         try{
           if(nuevo) await completar(false);
           const f=Object.fromEntries(new FormData(e.target)); const pass=f.pass; delete f.pass;
           const s=await Store.saveAlumno({...a,...f},pass); let av="";
           if(nuevo){ try{ await Store.guardarAcceso(s,pass); }catch(x){ av="El alumno se creó, pero la contraseña no quedó guardada en tu panel. Anotala ahora y actualizá las reglas de Firestore."; } }
-          await go("home",{alumnoId:s.id});
-          if(nuevo) await tarjetaAcceso(s,pass,"Alumno creado",av); else toast("Cambios guardados ✔");
+          if(insc){ try{ await Store.borrarInsc(insc.id); }catch(x){ av+=" La inscripción no se pudo sacar de la lista: rechazala después."; } }
+          await go("home",{alumnoId:s.id,inscId:null});
+          if(nuevo) await tarjetaAcceso(s,pass,insc?"Inscripción aprobada":"Alumno creado",av); else toast("Cambios guardados ✔");
         }catch(x){ if(nuevo&&x.message==="Ese usuario ya existe") tomados.add(app.querySelector("[name=usuario]").value.trim().toLowerCase()); app.querySelector("#aerr").textContent=x.message+(x.message==="Ese usuario ya existe"&&nuevo?". Tocá “Generar usuario y contraseña” para probar con otro.":""); bt.disabled=false; }
       };
+      const rc=app.querySelector("#in-rech"); if(rc) rc.onclick=async()=>{ if(!await ask(`¿Rechazar la inscripción de ${fullName(insc)}? Sus datos se borran.`)) return; try{ await Store.borrarInsc(insc.id); toast("Inscripción rechazada"); go("home",{inscId:null}); }catch(x){ say("No se pudo borrar: "+x.message); } };
+      const cm=app.querySelector("#in-comp"); if(cm) cm.onclick=async()=>{ cm.disabled=true; try{ await completarExistente(insc,igual); await go("home",{inscId:null}); toast("Datos completados ✔"); await verAcceso(igual.id); }catch(x){ cm.disabled=false; say("No se pudo guardar: "+x.message); } };
       const d=app.querySelector("#del"); if(d) d.onclick=async()=>{ if(!await ask(`¿Eliminar a ${fullName(a)} y todas sus evaluaciones? No se puede deshacer.`)) return; await Store.deleteAlumno(a.id); toast("Alumno eliminado"); go("home"); };
     });
 }
@@ -878,6 +978,7 @@ async function renderEval(){
   const inp=(p,lab,attrs="")=>`<label class="f">${lab}<input data-f="${p}" value="${esc(g(p)??"")}" ${attrs}></label>`;
   const chk=(p,lab,def=false)=>{ const v=g(p); const on=v==null?def:!!v; return `<label class="chk"><input type="checkbox" data-f="${p}" ${on?"checked":""}> ${lab}</label>`; };
   const sel=(p,lab,opts,def)=>{ const v=g(p)??def; return `<label class="f">${lab}<select data-f="${p}">${opts.map(([val,t])=>`<option value="${val}" ${String(val)===String(v)?"selected":""}>${t}</option>`).join("")}</select></label>`; };
+  if(!sexoOk(a.sexo)) return shell(`<div class="card empty"><h3 style="justify-content:center">Falta definir si ${esc(fullName(a))} es varón o mujer</h3><p>Los puntajes cambian según el sexo. Completalo antes de cargar un test.</p><button class="btn btn-p" id="def">Completar datos</button> <button class="btn btn-g" data-go="home">Volver</button></div>`,()=>{ app.querySelector("#def").onclick=()=>go("alumno",{alumnoId:a.id}); });
   const sx=a.sexo==="F"?"mujeres":"varones";
   const isNew=!(a.evals&&a.evals[mes.k]);
   const blkOn=(bk)=>{ if(isNew) return false; const v=g(bk+".on"); return v!==false; };
@@ -887,7 +988,7 @@ async function renderEval(){
 
   shell(`
     <div class="row" style="margin-bottom:12px"><button class="btn btn-g btn-sm" id="back">← Volver</button>
-      <div><h1 style="font-size:24px;text-transform:uppercase;color:var(--navy)">${isNew?"Cargar":"Editar"} test de ${mes.n} · ${esc(fullName(a))}</h1><div class="small muted">Tabla de puntajes: ${sx}. Los puntajes se calculan automáticamente según el Curso de Ingreso.${isNew?' <b>Marcá “Evaluado” en cada área que tomes este mes.</b>':''}</div></div></div>
+      <div><h1 style="font-size:24px;text-transform:uppercase;color:var(--navy)">${isNew?"Cargar":"Editar"} test de ${mes.n} · ${esc(fullName(a))}</h1><div class="small muted">${sexPill(a)} Se puntúa con la tabla de <b>${sx}</b> del ISEF San Juan (Curso Introductorio 2027).${isNew?' <b>Marcá “Evaluado” en cada área que tomes este mes.</b>':''}</div></div></div>
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <div class="month-tabs">${MESES.map(m=>`<button data-mes="${m.k}" class="${m.k===mes.k?"on":""}">${m.n} ${a.evals&&a.evals[m.k]?'<span class="ok">✔</span>':""}</button>`).join("")}</div>
@@ -905,11 +1006,11 @@ async function renderEval(){
     </div></div>
 
     <div class="sec"><div class="hd"><h3>B · Capacidades condicionales</h3><div class="row">${chkHd("cond.on",blkOn("cond"))}<span class="sc" id="t-cond">0 / 50</span></div></div><div class="bd" data-blk="cond">
-      ${it("klis",ITEMS.cond[0].n+" · 10 pts",`<div class="row">${inp("cond.klis","Tiempo (min:seg, ej. 3:45)",'placeholder="3:45" inputmode="decimal"')}</div>`)}
-      ${it("flex",ITEMS.cond[1].n+" · 10 pts",`<div class="row">${inp("cond.flex","Repeticiones correctas",'type="number" min="0" inputmode="numeric"')}</div>`)}
-      ${it("abd",ITEMS.cond[2].n+" · 10 pts",`<div class="row">${inp("cond.abd","Repeticiones en 1 minuto",'type="number" min="0" inputmode="numeric"')}</div>`)}
-      ${it("wells",ITEMS.cond[3].n+" · 10 pts",`<div class="row">${inp("cond.wells","Alcance en cm",'type="number" step="0.5" inputmode="decimal"')}</div>`)}
-      ${it("iyv",ITEMS.cond[4].n+" · 10 pts",`<div class="row">${inp("cond.iyv","Tiempo en segundos (ej. 10,85)",'inputmode="decimal" placeholder="10,85"')}</div>`)}
+      ${it("klis",ITEMS.cond[0].n+" · 10 pts",`<div class="row">${inp("cond.klis","Tiempo (min:seg, ej. 3:45)",'placeholder="3:45" inputmode="decimal"')}</div><div class="lee" id="h-klis" role="status"></div>${baremo("klis",a.sexo)}`)}
+      ${it("flex",ITEMS.cond[1].n+" · 10 pts",`<div class="row">${inp("cond.flex","Repeticiones correctas",'type="number" min="0" inputmode="numeric"')}</div><div class="lee" id="h-flex" role="status"></div>${baremo("flex",a.sexo)}`)}
+      ${it("abd",ITEMS.cond[2].n+" · 10 pts",`<div class="row">${inp("cond.abd","Repeticiones en 1 minuto",'type="number" min="0" inputmode="numeric"')}</div><div class="lee" id="h-abd" role="status"></div>${baremo("abd",a.sexo)}`)}
+      ${it("wells",ITEMS.cond[3].n+" · 10 pts",`<div class="row">${inp("cond.wells","Alcance en cm",'type="number" step="0.5" inputmode="decimal"')}</div><div class="lee" id="h-wells" role="status"></div>${baremo("wells",a.sexo)}`)}
+      ${it("iyv",ITEMS.cond[4].n+" · 10 pts",`<div class="row">${inp("cond.iyv","Tiempo en segundos (ej. 10,85)",'inputmode="decimal" placeholder="10,85"')}</div><div class="lee" id="h-iyv" role="status"></div>${baremo("iyv",a.sexo)}`)}
     </div></div>
 
     <div class="sec"><div class="hd"><h3>C · Natación</h3><div class="row">${chkHd("nat.on",blkOn("nat"))}<span class="sc" id="t-nat">0 / 30</span></div></div><div class="bd" data-blk="nat">
@@ -942,6 +1043,9 @@ async function renderEval(){
         const o=collect(); const r=compute(o,a.sexo);
         BLOQUES.forEach(b=>{ const bl=r.blocks[b.k]; app.querySelector("#t-"+b.k).textContent=bl.done?`${f1(bl.total)} / ${b.max}`:"No evaluado"; app.querySelector(`[data-blk="${b.k}"]`).style.opacity=bl.done?1:.4;
           bl.items.forEach(i=>{ const el=app.querySelector("#p-"+i.k); if(el) el.textContent=i.pts==null?"—":`${f1(i.pts)} / ${i.max}`; }); });
+        r.blocks.cond.items.forEach(i=>{ const v=(o.cond[i.k]??"")+"", ok=LEE[i.k](v)!=null, h=app.querySelector("#h-"+i.k), hay=!!v.trim();
+          h.className="lee"+(hay&&!ok?" mal":""); h.textContent=!hay?"":ok?`${i.k==="klis"?fmtTime(tKlis(v)):v.trim()} → ${f1({klis:x=>P.klis(tKlis(x),a.sexo),flex:x=>P.flex(num(x),a.sexo),abd:x=>P.abd(num(x),a.sexo),wells:x=>P.wells(num(x),a.sexo),iyv:x=>P.iyv(tIyv(x),a.sexo)}[i.k](v))} puntos (tabla de ${sx})`:{klis:"No se entiende ese tiempo. Escribilo así: 3:45",iyv:"No se entiende ese tiempo. Escribilo así: 10,85"}[i.k]||"Revisá ese número";
+          app.querySelectorAll(`[data-bar="${i.k}"] .bar-c`).forEach(c=>c.classList.toggle("on",ok&&i.pts!=null&&Number(c.dataset.p)===i.pts)); });
         app.querySelector("#t-all").textContent=r.done?totTxt(r):"Sin áreas evaluadas";
         app.querySelector("#t-pill").innerHTML=pill(r.pct)+` <span class="small" style="color:#cfe0ec">${f1(r.pct)}%</span>`;
       };
@@ -949,7 +1053,7 @@ async function renderEval(){
       upd();
       app.querySelectorAll("[data-mes]").forEach(b=>b.onclick=()=>go("eval",{mes:b.dataset.mes}));
       app.querySelector("#back").onclick=()=>S.from==="report"?go("report",{alumnoId:a.id}):go("home");
-      const save=async(then)=>{ const o=collect(); if(!compute(o,a.sexo).done){ await say("Marcá “Evaluado” en al menos un área antes de guardar."); return; } try{ await Store.saveEval(a.id,mes.k,o); toast(`${mes.n} guardado ✔`); then&&then(); }catch(x){ await say("No se pudo guardar: "+x.message); } };
+      const save=async(then)=>{ const o=collect(); if(!compute(o,a.sexo).done){ await say("Marcá “Evaluado” en al menos un área antes de guardar."); return; } const mal=ITEMS.cond.filter(i=>o.cond.on!==false&&String(o.cond[i.k]??"").trim()&&LEE[i.k](o.cond[i.k])==null); if(mal.length){ await say("Revisá el valor de: "+mal.map(i=>i.n).join(", ")+"."); app.querySelector("#h-"+mal[0].k).scrollIntoView({block:"center"}); return; } try{ await Store.saveEval(a.id,mes.k,o); toast(`${mes.n} guardado ✔`); then&&then(); }catch(x){ await say("No se pudo guardar: "+x.message); } };
       app.querySelector("#save").onclick=()=>save(()=>go("report",{alumnoId:a.id}));
       const de=app.querySelector("#del-ev"); if(de) de.onclick=async()=>{ if(!await ask(`¿Borrar la toma de ${mes.n}?`)) return; await Store.saveEval(a.id,mes.k,null); toast("Toma eliminada"); go("eval",{mes:mes.k}); };
     });
@@ -996,7 +1100,7 @@ function reportHTML(a,coach){
     <div style="position:relative;z-index:1">
       <div class="sub">Informe de preparación física</div>
       <h1>${esc(fullName(a))}</h1>
-      <div class="meta">${a.sexo==="F"?"Mujer":"Varón"}${age(a.nacimiento)!=null?" · "+age(a.nacimiento)+" años":""}${a.dni?" · DNI "+esc(a.dni):""} · ${esc(S.config.entrenador)}</div>
+      <div class="meta">${sexTxt(a)}${age(a.nacimiento)!=null?" · "+age(a.nacimiento)+" años":""}${a.dni?" · DNI "+esc(a.dni):""} · ${esc(S.config.entrenador)}</div>
     </div>
   </div>
   <div class="card mt"><h3>Datos personales</h3><div class="ficha">${[["Nombre y apellido",fullName(a)],["DNI",a.dni],["Fecha de nacimiento",a.nacimiento&&fmtDate(a.nacimiento)],["Teléfono",a.telefono],["Email",a.email],["Inicio",a.inicio&&fmtDate(a.inicio)],["Objetivo",a.objetivo],["Usuario",a.usuario]].map(([k,v])=>`<div><span>${k}</span><b style="overflow-wrap:anywhere">${esc(v||"—")}</b></div>`).join("")}</div></div>
@@ -1023,6 +1127,7 @@ function reportHTML(a,coach){
 
   ${obs?`<div class="card mt"><h3>Comentario general</h3>${obs}</div>`:""}
   ${blocks}
+  ${sexoOk(a.sexo)?`<details class="card mt no-print"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">Ver tablas de puntaje de ${a.sexo==="F"?"mujeres":"varones"} (capacidades condicionales)</summary>${ITEMS.cond.map(i=>`<div style="margin-top:14px"><b>${i.n}</b>${baremo(i.k,a.sexo)}</div>`).join("")}</details>`:""}
   <div class="small muted mt">Máximo 150 pts: Coordinativas 70 + Condicionales 50 + Natación 30 (tablas del Curso de Ingreso). Niveles: Excelente ≥85% · Muy bueno ≥70% · En progreso ≥50% · A reforzar &lt;50%.</div>
   <div class="footer-print">Campus OPK · ${esc(S.config.entrenador)} · ${new Date().toLocaleDateString("es-AR")}</div>`;
 }
@@ -1103,6 +1208,8 @@ function exNota(ex,marks){
   EXAMENES[ex].qs.forEach(x=>{ let s=0,w=0; Object.entries(x.f).forEach(([id,p])=>{ w+=p; if(marks[id]==null) pend++; else s+=marks[id]*p; }); q[x.n]=s/w*x.max; tot+=q[x.n]; });
   return {total:Math.round(tot*100)/100,q,pend};
 }
+/* puntos que vale cada respuesta dentro de su consigna */
+const exVale=(ex,id)=>{ const q=EXAMENES[ex].qs.find(x=>id in x.f); return q.f[id]/Object.values(q.f).reduce((s,x)=>s+x,0)*q.max; };
 const f2=v=>(Math.round(v*100)/100).toLocaleString("es-AR",{maximumFractionDigits:2});
 
 /* ---------- Hoja de examen: mismo formato que la prueba impresa ----------
@@ -1111,11 +1218,11 @@ function examUI(ex,c){
   const E=EXAMENES[ex], R=c.resp||{}, v=id=>esc(R[id]||"");
   const tag=m=>m==null?["","?","Sin corregir"]:m===1?["k1","✓","Bien"]:m===0?["k0","✗","Mal"]:["k5","½","Regular"];
   const b=id=>{ if(!c.marks) return ""; const [k,s,t]=tag(c.marks[id]); return c.modo==="corregir"?`<button type="button" class="ex-b ${k}" data-ciclo="${id}" title="${t} (tocá para cambiar)" aria-label="${t}. Tocá para cambiar">${s}</button>`:`<span class="ex-b ${k}" title="${t}" role="img" aria-label="${t}">${s}</span>`; };
-  const cr=id=>c.correctas&&c.marks&&c.marks[id]!==1?`<span class="ex-cr"><b>Correcta:</b> ${esc(c.correctas[id])}</span>`:"";
+  const cr=(id,siempre)=>c.correctas&&c.marks&&(siempre||c.marks[id]!==1)?`<span class="ex-cr"><b>Correcta:</b> ${esc(c.correctas[id])}</span>`:"";
   const u={
     b,
     area:(id,lab,rows=3)=>{ const k=c.clave&&c.clave.campos[id];
-      const cor=!c.marks?"":c.modo==="corregir"?`${k&&k.modelo?`<div class="ex-mod"><b>Respuesta modelo:</b> ${esc(k.modelo)}</div>`:""}<div class="ex-3" data-tres="${id}">${[[1,"k1","Bien"],[.5,"k5","Regular"],[0,"k0","Mal"]].map(([m,kk,t])=>`<button type="button" class="${kk} ${c.marks[id]===m?"on":""}" data-m="${m}">${t}</button>`).join("")}</div>`:`<div class="ex-3">${b(id)}<span class="small muted">${tag(c.marks[id])[2]}</span></div>${cr(id)}`;
+      const cor=!c.marks?"":c.modo==="corregir"?`${k&&k.modelo?`<div class="ex-mod"><b>Respuesta modelo:</b> ${esc(k.modelo)}</div>`:""}<div class="ex-3" data-tres="${id}">${[[1,"k1","Bien"],[.5,"k5","Regular"],[0,"k0","Mal"]].map(([m,kk,t])=>`<button type="button" class="${kk} ${c.marks[id]===m?"on":""}" data-m="${m}">${t} · ${f2(m*exVale(ex,id))}</button>`).join("")}</div>`:`<div class="ex-3">${b(id)}<span class="small muted">${tag(c.marks[id])[2]}</span></div>${cr(id,true)}`;
       return (c.ro?`<div class="ex-ta" data-v="${id}">${v(id)||"&nbsp;"}</div>`:`<textarea data-x="${id}" rows="${rows}" maxlength="1500" aria-label="${esc(lab)}">${v(id)}</textarea>`)+cor; },
     inp:(id,lab)=>c.ro?`<span class="ex-f"><span class="ex-v" data-v="${id}">${v(id)||"&nbsp;"}</span>${b(id)}${cr(id)}</span>`:`<span class="ex-f"><input data-x="${id}" maxlength="120" autocomplete="off" aria-label="${esc(lab)}" value="${v(id)}">${b(id)}</span>`,
     sel:(id,lab,ops)=>c.ro?`<span class="ex-f"><span class="ex-v s" data-v="${id}">${v(id)||"&nbsp;"}</span>${b(id)}${cr(id)}</span>`:`<span class="ex-f"><select data-x="${id}" class="${R[id]?"":"vacio"}" aria-label="${esc(lab)}"><option value=""></option>${ops.map(o=>`<option ${String(R[id])===String(o)?"selected":""}>${o}</option>`).join("")}</select>${b(id)}</span>`,
@@ -1180,6 +1287,12 @@ const teoTitulo=`<h1 style="font-size:26px;text-transform:uppercase;color:var(--
 const teoResta=(ex,t,ahora)=>new Date(t.inicio).getTime()+EXAMENES[ex].minutos*6e4-ahora;
 const teoFin=(ex,t,ahora)=>!!t&&(t.estado==="entregada"||(t.estado==="borrador"&&teoResta(ex,t,ahora)<=0));
 const agrupaInt=(xs,ex)=>{ const o={}; xs.filter(x=>x.ex===ex).sort((a,b)=>a.fecha-b.fecha).forEach(x=>(o[x.uid]=o[x.uid]||[]).push(x)); return o; };
+/* Dos formas de publicar: sólo la nota, o el resultado final con las respuestas correctas.
+   Lo que está bien o mal se guarda aparte (sólo lo lee el entrenador) hasta que el resultado sea final. */
+const corFinal=c=>!!(c&&c.publicada&&(c.final||c.correctas));
+const corId=(id,ex)=>"m_"+id+"_"+ex;
+async function corGuardar(id,ex,c){ await Store.saveClave(corId(id,ex),{marks:c.marks}); await Store.saveCor(id,ex,c.final?c:{...c,marks:null,correctas:null}); }
+async function corLeer(id,ex){ const c=await Store.getCor(id,ex); if(c&&!c.marks){ const m=await Store.getClave(corId(id,ex)); c.marks=m?m.marks:null; } return c; }
 async function renderTeoria(){ S.config=await Store.getConfig(); return S.session.role==="coach"?teoriaCoach():teoriaAlumno(); }
 
 async function teoriaAlumno(){
@@ -1188,8 +1301,8 @@ async function teoriaAlumno(){
     const E=EXAMENES[ex], t=await Store.getTeo(id,ex), ahora=t&&t.estado==="borrador"?await Store.horaTeo(id,ex):0, on=teoOn(ex);
     const fin=teoFin(ex,t,ahora), curso=t&&t.estado==="borrador"&&!fin, otra=t&&t.estado==="permitida";
     let c=fin?await Store.getCor(id,ex):null; if(c&&!c.publicada) c=null;
-    const st=c?teoPill("lv-4","Corregida"):fin?teoPill("lv-3","Finalizada, en corrección"):curso?teoPill("lv-2",`En curso: te quedan ${Math.ceil(teoResta(ex,t,ahora)/6e4)} min`):otra?teoPill("lv-4","Tenés otra oportunidad"):on?teoPill("lv-4","Disponible"):teoPill("lv-0","No habilitada");
-    const bt=fin?(c?"Ver resultado":"Ver mis respuestas"):curso?"Continuar":otra||on?"Comenzar":"";
+    const st=c?teoPill("lv-4",corFinal(c)?"Resultado final":"Nota publicada"):fin?teoPill("lv-3","Finalizada, en corrección"):curso?teoPill("lv-2",`En curso: te quedan ${Math.ceil(teoResta(ex,t,ahora)/6e4)} min`):otra?teoPill("lv-4","Tenés otra oportunidad"):on?teoPill("lv-4","Disponible"):teoPill("lv-0","No habilitada");
+    const bt=fin?(corFinal(c)?"Ver prueba corregida":"Ver mis respuestas"):curso?"Continuar":otra||on?"Comenzar":"";
     cards.push(`<div class="card ex-card mt"><div class="tx"><h3>${E.titulo}</h3><p class="muted" style="margin:0 0 8px">${E.qs.length} consignas · 10 puntos · ${E.minutos} minutos</p>${st}${!t&&!on?`<p class="small muted" style="margin:8px 0 0">Tu profesor todavía no la habilitó.</p>`:""}</div>${c?`<div class="kpi accent" style="min-width:120px"><div class="k">Nota</div><div class="v">${f2(c.nota)}<small> / 10</small></div></div>`:""}${bt?`<button class="btn btn-p" data-ex="${ex}" ${bt==="Comenzar"?'data-ini="1"':""}>${bt}</button>`:""}</div>`);
   }
   shell(teoTitulo+cards.join(""),()=>app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=async()=>{ const ex=b.dataset.ex;
@@ -1209,13 +1322,17 @@ async function renderExamen(){
   const ahora=()=>base+Math.max(performance.now()-p0,Date.now()-d0);
   const fin=teoFin(ex,t,base);
   let cor=fin?await Store.getCor(a.id,ex):null; if(cor&&!cor.publicada) cor=null;
-  const total=exFields(ex).length;
+  const total=exFields(ex).length, final=corFinal(cor);
   shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><div style="flex:1"></div>${fin?`<button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button>`:""}</div>
     ${fin&&!cor?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>${t.estado==="entregada"?"Finalizada.":"Se terminó el tiempo."}</b> Tu profesor la está corrigiendo. Acá vas a ver la nota cuando la publique.</div>`:""}
     ${cor&&cor.coment?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>Comentario del profesor:</b> ${esc(cor.coment)}</div>`:""}
-    ${examUI(ex,{resp:t.resp,ro:fin,modo:fin?"resultado":"hacer",marks:cor?cor.marks:null,correctas:cor?cor.correctas:null,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:cor?cor.nota:null})}
+    ${cor&&!final?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>Tu nota: ${f2(cor.nota)} / 10.</b> Las respuestas correctas las vas a ver cuando tu profesor publique el resultado final.</div>`:""}
+    ${final&&cor.correctas?`<div class="month-tabs no-print" style="max-width:920px;margin:0 auto 12px"><button type="button" class="on" data-ver="mia">Mi prueba corregida</button><button type="button" data-ver="ok">Ver prueba correcta</button></div>`:""}
+    <div id="ex-caja">${examUI(ex,{resp:t.resp,ro:fin,modo:fin?"resultado":"hacer",marks:final?cor.marks:null,correctas:final?cor.correctas:null,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:cor?cor.nota:null})}</div>
     ${fin?"":`<div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Tiempo</div><div class="big ex-reloj" id="ex-t" role="timer"></div></div><div><div class="small" style="color:#FFD49A;font-weight:700">Respondidas</div><div class="big" id="ex-n"></div></div><div id="ex-st" class="small" role="status"></div><div class="sp"></div><button class="btn btn-p" id="ex-fin">Finalizar</button></div>`}`,()=>{
     const pr=app.querySelector("#ex-print"); if(pr) pr.onclick=()=>window.print();
+    if(final&&cor.correctas){ const caja=app.querySelector("#ex-caja"), mia=caja.innerHTML, ok=examUI(ex,{resp:cor.correctas,ro:true,modo:"resultado",nombre:"Prueba correcta",fecha:fmtDate(hoyLocal(cor.fecha))});
+      app.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{ caja.innerHTML=b.dataset.ver==="ok"?ok:mia; app.querySelectorAll("[data-ver]").forEach(x=>x.classList.toggle("on",x===b)); }); }
     if(fin) return;
     const st=app.querySelector("#ex-st"), n=app.querySelector("#ex-n"), rj=app.querySelector("#ex-t"); let timer=null, cola=Promise.resolve(), sucio=false, cerrado=false, aviso=teoResta(ex,t,ahora())<=3e5;
     const llenas=()=>exFields(ex).filter(id=>!exVacia(t.resp[id])).length;
@@ -1242,9 +1359,9 @@ async function renderExamen(){
 
 /* ---------- Panel del entrenador ---------- */
 async function teoriaCoach(){
-  const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(); let h="";
+  const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(), C0={}; let h="";
   for(const ex of Object.keys(EXAMENES)){
-    const E=EXAMENES[ex], [T,C,I,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.getClave(ex)]), on=teoOn(ex);
+    const E=EXAMENES[ex], [T,C,I,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.getClave(ex)]), on=teoOn(ex); C0[ex]=C;
     h+=`<div class="card mt"><div class="ex-card"><div class="tx"><h3>${E.titulo}</h3><p class="muted small" style="margin:0 0 8px">${E.minutos} minutos · una oportunidad por alumno</p>${on?teoPill("lv-4","Habilitada para los alumnos"):teoPill("lv-0","No habilitada")} ${k?teoPill("lv-4","Respuestas correctas guardadas"):teoPill("lv-2","Faltan las respuestas correctas")}</div>
       <button class="btn ${on?"btn-d":"btn-p"}" data-on="${ex}">${on?"Cerrar evaluación":"Habilitar para alumnos"}</button>
       ${k?`<button class="btn btn-n" data-resp="${ex}">Ver respuestas correctas</button>`:""}
@@ -1253,7 +1370,7 @@ async function teoriaCoach(){
       ${k?"":`<div class="tnote">Cargá el archivo “Clave de correccion - Prueba 1.json” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
       <div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Alumno</th><th>Estado</th><th class="num">Nota</th><th></th></tr></thead><tbody>
       ${al.map(a=>{ const t=T[a.id], c=C[a.id], fin=teoFin(ex,t,ya), ant=I[a.id]||[];
-        const s=!t?teoPill("lv-0","Sin empezar"):t.estado==="permitida"?teoPill("lv-2","Otra oportunidad dada"):!fin?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,t,ya)/6e4)} min`):c&&c.publicada?teoPill("lv-4","Nota publicada"):c?teoPill("lv-3","Corrección sin publicar"):teoPill("lv-1","Para corregir");
+        const s=!t?teoPill("lv-0","Sin empezar"):t.estado==="permitida"?teoPill("lv-2","Otra oportunidad dada"):!fin?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,t,ya)/6e4)} min`):c&&c.publicada?(corFinal(c)?teoPill("lv-4","Resultado final publicado"):teoPill("lv-3","Sólo nota publicada")):c?teoPill("lv-3","Corrección sin publicar"):teoPill("lv-1","Para corregir");
         const det=[t&&t.intento>1?`Intento ${t.intento}`:"",fin?(t.estado==="entregada"?`Finalizó el ${fmtDate(hoyLocal(t.entregada))}`:"Se le terminó el tiempo"):""].filter(Boolean).join(" · ");
         return `<tr><td><b>${esc(fullName(a))}</b>${det?`<div class="small muted">${det}</div>`:""}${ant.map(x=>`<button class="mlink" style="margin-right:10px" data-int="${a.id}|${ex}|${x.fecha}">Ver intento ${x.teo.intento||1}${x.cor?" (nota "+f2(x.cor.nota)+")":""}</button>`).join("")}</td><td>${s}</td><td class="num"><b>${fin&&c?f2(c.nota):"—"}</b></td><td class="num">${fin?`<button class="btn btn-n btn-sm" data-cor="${a.id}|${ex}">${c?"Ver corrección":"Corregir"}</button> <button class="btn btn-g btn-sm" data-otra="${a.id}|${ex}">Dar otra oportunidad</button>`:""}</td></tr>`; }).join("")||`<tr><td colspan="4" class="empty">Todavía no cargaste alumnos.</td></tr>`}</tbody></table></div></div>`;
   }
@@ -1270,9 +1387,10 @@ async function teoriaCoach(){
         await Store.saveClave(k.examen,k); toast("Respuestas correctas guardadas ✔"); renderTeoria(); }catch(e){ await say(e.message); i.value=""; } });
     app.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>{ const [id,ex]=b.dataset.cor.split("|"); go("corregir",{alumnoId:id,ex}); });
     app.querySelectorAll("[data-otra]").forEach(b=>b.onclick=async()=>{ const [id,ex]=b.dataset.otra.split("|");
-      const m=await modal(`Va a tener otros ${EXAMENES[ex].minutos} minutos, que empiezan cuando toque Comenzar. Este intento y su nota quedan guardados para vos. ¿Cómo sigue?`,[["Cancelar","btn-g",null],["Continuar con sus respuestas","btn-n","sigue"],["Empezar de cero","btn-p","cero"]]);
+      const vio=corFinal(C0[ex][id]);
+      const m=await modal(`${vio?"Ojo: ya le publicaste el resultado final, así que vio las respuestas correctas. ":""}Va a tener otros ${EXAMENES[ex].minutos} minutos, que empiezan cuando toque Comenzar. Este intento y su nota quedan guardados para vos. ¿Cómo sigue?`,[["Cancelar","btn-g",null],["Continuar con sus respuestas","btn-n","sigue"],["Empezar de cero","btn-p","cero"]]);
       if(!m) return;
-      try{ const t=await Store.getTeo(id,ex), cor=await Store.getCor(id,ex);
+      try{ const t=await Store.getTeo(id,ex), cor=await corLeer(id,ex);
         await Store.saveInt(id,ex,{uid:id,ex,fecha:Date.now(),teo:t,cor}); await Store.delCor(id,ex);
         await Store.permitirTeo(id,ex,{estado:"permitida",resp:m==="sigue"?t.resp:{},intento:(t.intento||1)+1}); toast("Otra oportunidad dada ✔"); renderTeoria(); }catch(e){ say("No se pudo guardar: "+e.message); } });
   });
@@ -1295,21 +1413,23 @@ async function renderIntento(){
 }
 
 async function renderCorregir(){
-  const ex=S.ex,id=S.alumnoId; const [a,t,cor,k]=await Promise.all([Store.getAlumno(id),Store.getTeo(id,ex),Store.getCor(id,ex),Store.getClave(ex)]);
+  const ex=S.ex,id=S.alumnoId; const [a,t,cor,k]=await Promise.all([Store.getAlumno(id),Store.getTeo(id,ex),corLeer(id,ex),Store.getClave(ex)]);
   if(!a||!t) return go("teoria");
   const marks=exMarks(ex,t.resp||{},k,cor&&cor.marks);
   shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Corregir: ${esc(fullName(a))}</h1></div>
     <div class="tnote no-print" style="max-width:920px;margin:0 auto 12px">${k?"La app ya corrigió los números y los nombres.":"Falta cargar la clave: por ahora se corrige todo a mano."} Tocá un círculo (✓ ½ ✗) para cambiarlo. En las respuestas para explicar, elegí Bien, Regular o Mal.</div>
     ${examUI(ex,{resp:t.resp,ro:true,modo:"corregir",marks,clave:k,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:null})}
     <label class="f mt" style="max-width:920px;margin-left:auto;margin-right:auto">Comentario para el alumno<textarea id="ex-com" rows="2">${esc(cor&&cor.coment||"")}</textarea></label>
-    ${k?`<label class="chk mt" style="max-width:920px;margin-left:auto;margin-right:auto"><input type="checkbox" id="ex-ver" ${cor&&cor.correctas?"checked":""}> Al publicar, mostrarle también las respuestas correctas (no lo marques si le vas a dar otra oportunidad)</label>`:""}
-    <div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Nota</div><div class="big" id="ex-nota"></div></div><div class="small" id="ex-pend" role="status"></div><div class="sp"></div><button class="btn btn-g btn-sm" id="ex-bor">${cor&&cor.publicada?"Guardar y ocultar nota":"Guardar sin publicar"}</button><button class="btn btn-p" id="ex-pub">Publicar nota</button></div>`,()=>{
+    <div class="tnote" style="max-width:920px;margin:12px auto 0"><b>Publicar sólo la nota:</b> ve su nota, tu comentario y lo que respondió, sin saber qué estuvo bien o mal. Usalo si le vas a dar otra oportunidad.<br><b>Publicar resultado final:</b> además ve su prueba corregida y la prueba correcta completa, para comparar y guardar.</div>
+    <div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Nota</div><div class="big" id="ex-nota"></div></div><div class="small" id="ex-pend" role="status"></div><div class="sp"></div><button class="btn btn-g btn-sm" id="ex-bor">${cor&&cor.publicada?"Guardar y ocultar nota":"Guardar sin publicar"}</button><button class="btn btn-g" id="ex-pub">Publicar sólo la nota</button><button class="btn btn-p" id="ex-final">Publicar resultado final</button></div>`,()=>{
     const upd=()=>{ const r=exNota(ex,marks); app.querySelector("#ex-nota").textContent=f2(r.total)+" / 10"; app.querySelector("#ex-pend").textContent=r.pend?`Falta corregir: ${r.pend}`:"Todo corregido ✔"; EXAMENES[ex].qs.forEach(q=>{ app.querySelector("#ex-p"+q.n).textContent=f2(r.q[q.n])+" / "+f2(q.max)+" pt"; }); }; upd();
     app.querySelectorAll("[data-ciclo]").forEach(b=>b.onclick=()=>{ const i=b.dataset.ciclo, m=marks[i]===1?.5:marks[i]===.5?0:1; marks[i]=m; b.className="ex-b "+(m===1?"k1":m===0?"k0":"k5"); b.textContent=m===1?"✓":m===0?"✗":"½"; const tx=m===1?"Bien":m===0?"Mal":"Regular"; b.title=tx+" (tocá para cambiar)"; b.setAttribute("aria-label",tx+". Tocá para cambiar"); upd(); });
     app.querySelectorAll("[data-tres]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ marks[g.dataset.tres]=Number(b.dataset.m); g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); upd(); }));
-    const save=async pub=>{ const r=exNota(ex,marks); if(pub&&r.pend){ await say(`Todavía hay ${r.pend} ${r.pend===1?"respuesta":"respuestas"} sin corregir (marcadas con ? o sin elegir Bien, Regular o Mal).`); return; }
-      try{ await Store.saveCor(id,ex,{marks,nota:r.total,coment:app.querySelector("#ex-com").value.trim(),publicada:pub,correctas:k&&app.querySelector("#ex-ver").checked?exCorrectas(ex,k):null,fecha:new Date().toISOString()}); toast(pub?"Nota publicada ✔":"Corrección guardada ✔"); go("teoria"); }catch(e){ say("No se pudo guardar: "+e.message); } };
-    app.querySelector("#ex-pub").onclick=()=>save(true); app.querySelector("#ex-bor").onclick=()=>save(false);
+    const save=async(pub,final=false)=>{ const r=exNota(ex,marks); if(pub&&r.pend){ await say(`Todavía hay ${r.pend} ${r.pend===1?"respuesta":"respuestas"} sin corregir (marcadas con ? o sin elegir Bien, Regular o Mal).`); return; }
+      if(final&&!k){ await say("Para mostrar la prueba correcta, primero cargá la clave en Evaluaciones teóricas."); return; }
+      if(final&&!await modal("El alumno va a ver todas las respuestas correctas y podría compartirlas. Conviene hacerlo cuando ya rindieron todos y no le vas a dar otra oportunidad. ¿Publicar el resultado final?",[["Cancelar","btn-g",false],["Publicar resultado final","btn-p",true]])) return;
+      try{ await corGuardar(id,ex,{marks,final,nota:r.total,coment:app.querySelector("#ex-com").value.trim(),publicada:pub,correctas:final?exCorrectas(ex,k):null,fecha:new Date().toISOString()}); toast(final?"Resultado final publicado ✔":pub?"Nota publicada ✔":"Corrección guardada ✔"); go("teoria"); }catch(e){ say("No se pudo guardar: "+e.message); } };
+    app.querySelector("#ex-pub").onclick=()=>save(true); app.querySelector("#ex-final").onclick=()=>save(true,true); app.querySelector("#ex-bor").onclick=()=>save(false);
   });
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&S.oculta) S.oculta(); if(!document.hidden&&S.tic) S.tic(); });
