@@ -297,6 +297,23 @@ button.ex-b{cursor:pointer}
   .ex-q{break-inside:avoid}
 }
 
+.sp{flex:1}
+.alu{border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:10px 12px}
+.alu-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.alu-h>b{min-width:170px}
+.int{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.ed-q select,.ed-q .chk input,.ed-op input[data-op]{border:1px solid #CBD4DD;border-radius:9px;padding:7px 9px;background:#fff}
+.ed-q .chk input[data-k]{height:36px}
+.ed-op{display:flex;gap:9px;align-items:center;margin-top:6px}
+.ed-op input[data-op]{flex:1;min-width:0}
+.ed-op input[type=radio],.chk input[type=radio],.ex-op input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--orange)}
+.ex-ops{display:flex;flex-direction:column;gap:4px;padding-left:37px}
+.ex-op{display:flex;gap:9px;align-items:center;padding:5px 8px;border-radius:8px}
+label.ex-op{cursor:pointer}
+label.ex-op:hover{background:#F3F5F8}
+.ex-op.sel{background:#E5F0FB;color:#0B3D91;font-weight:700}
+.ex-ops .ex-f{justify-content:flex-start;margin-top:3px}
+
 /* ---------- Print ---------- */
 @media print{
   @page{size:A4;margin:12mm}
@@ -537,20 +554,24 @@ const LocalStore={
     this._save(); return a;
   },
   async saveEval(id,mes,ev){ const d=this._load(); const a=d.alumnos.find(x=>x.id===id); a.evals=a.evals||{}; if(ev) a.evals[mes]=ev; else delete a.evals[mes]; this._save(); },
-  async deleteAlumno(id){ const d=this._load(); d.alumnos=d.alumnos.filter(x=>x.id!==id); Object.keys(EXAMENES).forEach(ex=>["teoricas","correcciones"].forEach(c=>{ if(d[c]) delete d[c][id+"_"+ex]; })); Object.keys(d.intentos||{}).forEach(k=>{ if(d.intentos[k].uid===id) delete d.intentos[k]; }); this._save(); },
+  async deleteAlumno(id){ const d=this._load(); d.alumnos=d.alumnos.filter(x=>x.id!==id); Object.keys(EXAMENES).forEach(ex=>{ ["teoricas","correcciones"].forEach(c=>{ if(d[c]) delete d[c][id+"_"+ex]; }); if(d.claves){ delete d.claves[corId(id,ex)]; delete d.claves[valId(id,ex)]; } }); Object.keys(d.intentos||{}).forEach(k=>{ if(d.intentos[k].uid===id) delete d.intentos[k]; }); this._save(); },
   _get(c,k){ const v=(this._load()[c]||{})[k]; return v?JSON.parse(JSON.stringify(v)):null; },
   _put(c,k,v){ const d=this._load(); d[c]=d[c]||{}; if(v) d[c][k]=JSON.parse(JSON.stringify(v)); else delete d[c][k]; try{ localStorage.setItem(LS_KEY,JSON.stringify(d)); }catch(e){} },
   _list(c,ex){ const o={}; Object.entries(this._load()[c]||{}).forEach(([k,v])=>{ if(k.endsWith("_"+ex)) o[k.slice(0,-ex.length-1)]=v; }); return JSON.parse(JSON.stringify(o)); },
   async getTeo(id,ex){ return this._get("teoricas",id+"_"+ex); }, async listTeo(ex){ return this._list("teoricas",ex); },
   async empezarTeo(id,ex){ const v=await this.getTeo(id,ex); this._put("teoricas",id+"_"+ex,{estado:"borrador",resp:v?v.resp:{},intento:v?v.intento:1,inicio:Date.now()}); },
   async horaTeo(){ return Date.now(); },
-  async guardarTeo(id,ex,resp,fin){ const v=await this.getTeo(id,ex); this._put("teoricas",id+"_"+ex,{...v,resp,...(fin?{estado:"entregada",entregada:Date.now()}:{})}); },
+  async guardarTeo(id,ex,resp,fin){ const v=await this.getTeo(id,ex); if(!v||v.estado!=="borrador") throw Object.assign(new Error("La prueba ya está cerrada."),{code:"permission-denied"}); this._put("teoricas",id+"_"+ex,{...v,resp,...(fin?{estado:"entregada",entregada:Date.now()}:{})}); },
   async permitirTeo(id,ex,v){ this._put("teoricas",id+"_"+ex,v); },
   async saveInt(id,ex,v){ this._put("intentos",id+"_"+ex+"_"+v.fecha,v); },
   async listInt(ex){ return agrupaInt(Object.values(this._load().intentos||{}),ex); },
   async getCor(id,ex){ return this._get("correcciones",id+"_"+ex); }, async saveCor(id,ex,v){ this._put("correcciones",id+"_"+ex,v); }, async delCor(id,ex){ this._put("correcciones",id+"_"+ex,null); }, async listCor(ex){ return this._list("correcciones",ex); },
   async getClave(ex){ return this._get("claves",ex); }, async saveClave(ex,v){ this._put("claves",ex,v); },
-  async getConfig(){ return {...DEFAULT_CONFIG,...this._load().config}; },
+  async delClave(k){ this._put("claves",k,null); }, async listClaves(ex){ return this._list("claves",ex); },
+  async delTeo(id,ex){ this._put("teoricas",id+"_"+ex,null); }, async delInt(id,ex,f){ this._put("intentos",id+"_"+ex+"_"+f,null); },
+  async getExamen(ex){ return this._get("examenes",ex); }, async saveExamen(ex,v){ this._put("examenes",ex,v); }, async delExamen(ex){ this._put("examenes",ex,null); },
+  async saveTeo(ex,v){ const c=this._load().config, t={...(c.teo||{})}; if(v) t[ex]={...(t[ex]||{}),...v}; else delete t[ex]; c.teo=t; this._save(); },
+  async getConfig(){ return conEx({...DEFAULT_CONFIG,...JSON.parse(JSON.stringify(this._load().config))}); },
   async saveConfig(c){ this._load().config=c; this._save(); },
   async changeCoach(user,pass){ const d=this._load(); if(user) d.coach.user=user.trim().toLowerCase(); if(pass){ d.coach.pass=pass; d.coach.propia=true; } this._save(); },
   async enviarInsc(o){ const id=uid(); this._put("inscripciones",id,{...o,id,creado:Date.now()}); },
@@ -622,7 +643,7 @@ const FireStore={
     const ref=this.m.fs.doc(this.db,"alumnos",id);
     await this.m.fs.updateDoc(ref,{["evals."+mes]:ev?ev:this.m.fs.deleteField()});
   },
-  async deleteAlumno(id){ try{ await this._comoAlumno({id},u=>this.m.auth.deleteUser(u)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"accesos",id)); }catch(e){} for(const ex of Object.keys(EXAMENES)) for(const c of ["teoricas","correcciones"]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,id+"_"+ex)); for(const ex of Object.keys(EXAMENES)) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"claves",corId(id,ex))); for(const ex of Object.keys(EXAMENES)) for(const x of (await this.listInt(ex))[id]||[]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"intentos",id+"_"+ex+"_"+x.fecha)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"alumnos",id)); },
+  async deleteAlumno(id){ try{ await this._comoAlumno({id},u=>this.m.auth.deleteUser(u)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"accesos",id)); }catch(e){} for(const ex of Object.keys(EXAMENES)) for(const c of ["teoricas","correcciones"]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,id+"_"+ex)); for(const ex of Object.keys(EXAMENES)) for(const k of [corId(id,ex),valId(id,ex)]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"claves",k)); for(const ex of Object.keys(EXAMENES)) for(const x of (await this.listInt(ex))[id]||[]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"intentos",id+"_"+ex+"_"+x.fecha)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"alumnos",id)); },
   async _get(c,k){ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,c,k)); return d.exists()?d.data():null; },
   async _put(c,k,v){ await this.m.fs.setDoc(this.m.fs.doc(this.db,c,k),v); },
   async _list(c,ex){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)), o={}; s.docs.forEach(d=>{ if(d.id.endsWith("_"+ex)) o[d.id.slice(0,-ex.length-1)]=d.data(); }); return o; },
@@ -640,9 +661,15 @@ const FireStore={
   async getCor(id,ex){ try{ return await this._get("correcciones",id+"_"+ex); }catch(e){ if(e.code==="permission-denied") return null; throw e; } }, /* sin permiso = nota todavía no publicada */
   saveCor(id,ex,v){ return this._put("correcciones",id+"_"+ex,v); }, delCor(id,ex){ return this.m.fs.deleteDoc(this.m.fs.doc(this.db,"correcciones",id+"_"+ex)); }, listCor(ex){ return this._list("correcciones",ex); },
   getClave(ex){ return this._get("claves",ex); }, saveClave(ex,v){ return this._put("claves",ex,v); },
-  async getConfig(){ try{ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,"config","general")); return {...DEFAULT_CONFIG,...(d.exists()?d.data():{})}; }catch(e){ return {...DEFAULT_CONFIG}; } },
-  async saveConfig(c){ await this.m.fs.setDoc(this.m.fs.doc(this.db,"config","general"),c); },
-  async exportAll(){ const al=await this.listAlumnos(); const extra={}; for(const c of ["teoricas","correcciones","claves","intentos"]){ const q=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)); extra[c]={}; q.docs.forEach(d=>{ extra[c][d.id]=d.data(); }); } return JSON.stringify({config:await this.getConfig(),alumnos:al,...extra},null,2); }
+  _del(c,k){ return this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,k)); },
+  delClave(k){ return this._del("claves",k); }, listClaves(ex){ return this._list("claves",ex); },
+  delTeo(id,ex){ return this._del("teoricas",id+"_"+ex); }, delInt(id,ex,f){ return this._del("intentos",id+"_"+ex+"_"+f); },
+  getExamen(ex){ return this._get("examenes",ex); }, saveExamen(ex,v){ return this._put("examenes",ex,v); }, delExamen(ex){ return this._del("examenes",ex); },
+  /* cambia sólo ese examen: no pisa el resto de la configuración */
+  saveTeo(ex,v){ return this.m.fs.setDoc(this.m.fs.doc(this.db,"config","general"),{teo:{[ex]:v||this.m.fs.deleteField()}},{merge:true}); },
+  async getConfig(){ try{ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,"config","general")); return conEx({...DEFAULT_CONFIG,...(d.exists()?d.data():{})}); }catch(e){ return {...DEFAULT_CONFIG,...S.config}; } },
+  async saveConfig(c){ const {teo,...r}=c; await this.m.fs.setDoc(this.m.fs.doc(this.db,"config","general"),r,{merge:true}); },
+  async exportAll(){ const al=await this.listAlumnos(); const extra={}; for(const c of ["teoricas","correcciones","claves","intentos","examenes"]){ let q; try{ q=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)); }catch(e){ if(c==="examenes") continue; throw e; } extra[c]={}; q.docs.forEach(d=>{ extra[c][d.id]=d.data(); }); } return JSON.stringify({config:await this.getConfig(),alumnos:al,...extra},null,2); }
 };
 
 const Store = FIREBASE_CONFIG ? FireStore : LocalStore;
@@ -660,25 +687,27 @@ async function render(){
   if(!S.session){ if((S.insc||location.hash==="#inscripcion")&&!(Store.mode==="local"&&!LocalStore._load().coach)) return renderInscripcion(); return renderLogin(); }
   if(Store.mode==="local"&&S.session.role==="coach"&&!LocalStore.coachPropia()) return renderPrimera(true);
   if(S.view==="teoria") return renderTeoria();
-  if(S.session.role==="alumno"&&S.view==="examen") return renderExamen();
+  if(S.session.role==="alumno"&&(S.view==="examen"||S.view==="resultado")) return conAviso(S.view==="examen"?renderExamen:renderResultado);
   if(S.session.role==="alumno"){ const a=await Store.getAlumno(S.session.id); return shell(a?teoCta()+reportHTML(a,false):`<div class="card empty">No se encontró tu ficha. Consultá con tu entrenador.</div>`, ()=>a&&mountReportCharts(a)); }
   switch(S.view){
     case "home": return renderHome();
     case "alumno": return renderAlumnoForm();
     case "eval": return renderEval();
     case "report": { const a=await Store.getAlumno(S.alumnoId); return shell(reportHTML(a,true),()=>mountReportCharts(a)); }
-    case "previa": return renderPrevia();
-    case "corregir": return renderCorregir();
-    case "respuestas": return renderRespuestas();
-    case "intento": return renderIntento();
+    case "previa": return conAviso(renderPrevia);
+    case "editor": return renderEditor();
+    case "corregir": return conAviso(renderCorregir);
+    case "respuestas": return conAviso(renderRespuestas);
     case "config": return renderConfig();
     default: return renderHome();
   }
 }
 
+async function conAviso(f){ try{ await f(); }catch(e){ await say("No se pudo abrir: "+(e.code==="permission-denied"?"Firebase no dio permiso. Si recién se agregaron exámenes, hay que actualizar las reglas de Firestore.":e.message)); go("teoria"); } }
+
 function shell(content,after){
   const coach=S.session.role==="coach";
-  const tab=(v,l)=>`<button class="${S.view===v||(v==='home'&&['alumno','eval','report'].includes(S.view))||(v==='teoria'&&['examen','previa','corregir','respuestas','intento'].includes(S.view))?'on':''}" data-go="${v}">${l}</button>`;
+  const tab=(v,l)=>`<button class="${S.view===v||(v==='home'&&['alumno','eval','report'].includes(S.view))||(v==='teoria'&&['examen','resultado','previa','corregir','respuestas','editor'].includes(S.view))?'on':''}" data-go="${v}">${l}</button>`;
   app.innerHTML=`
   <header class="topbar"><div class="in">
     <img src="${LOGO}" alt="Campus OPK">
@@ -1197,7 +1226,7 @@ function exAuto(v,k){
   if(!k||k.m==="open") return null;
   if(k.m==="igual") return String(v)===String(k.v)?1:0;
   const t=exNorm(v);
-  if(k.m==="txt") return k.v.some(x=>t===x||(x.length>5&&exDist(t,x)<=1))?1:0;
+  if(k.m==="txt") return k.v.some(x=>t===x||(x.length>5&&!/^[\d +\-]+$/.test(x)&&exDist(t,x)<=1))?1:0;
   if(k.m==="todas") return k.v.every(x=>t.includes(x))?1:0;
   if(k.m==="alguna") return k.v.some(x=>t.includes(x))?1:0;
   return null;
@@ -1226,11 +1255,12 @@ function examUI(ex,c){
       return (c.ro?`<div class="ex-ta" data-v="${id}">${v(id)||"&nbsp;"}</div>`:`<textarea data-x="${id}" rows="${rows}" maxlength="1500" aria-label="${esc(lab)}">${v(id)}</textarea>`)+cor; },
     inp:(id,lab)=>c.ro?`<span class="ex-f"><span class="ex-v" data-v="${id}">${v(id)||"&nbsp;"}</span>${b(id)}${cr(id)}</span>`:`<span class="ex-f"><input data-x="${id}" maxlength="120" autocomplete="off" aria-label="${esc(lab)}" value="${v(id)}">${b(id)}</span>`,
     sel:(id,lab,ops)=>c.ro?`<span class="ex-f"><span class="ex-v s" data-v="${id}">${v(id)||"&nbsp;"}</span>${b(id)}${cr(id)}</span>`:`<span class="ex-f"><select data-x="${id}" class="${R[id]?"":"vacio"}" aria-label="${esc(lab)}"><option value=""></option>${ops.map(o=>`<option ${String(R[id])===String(o)?"selected":""}>${o}</option>`).join("")}</select>${b(id)}</span>`,
+    radio:(id,lab,ops)=>`<div class="ex-ops" role="radiogroup" aria-label="${esc(lab)}">${ops.map(([o,t])=>c.ro?`<div class="ex-op ${R[id]===o?"sel":""}"><span aria-hidden="true">${R[id]===o?"●":"○"}</span><span>${esc(t)}</span></div>`:`<label class="ex-op"><input type="radio" name="r-${id}" data-x="${id}" value="${o}" ${R[id]===o?"checked":""}><span>${esc(t)}</span></label>`).join("")}${c.ro&&(c.marks)?`<span class="ex-f">${b(id)}${exVacia(R[id])?`<span class="small muted">Sin responder</span>`:""}${cr(id)}</span>`:""}</div>`,
     q:(n,tit,txt)=>{ const q=E.qs.find(x=>x.n===n); return `<div class="ex-t"><span class="n">${n}</span><p class="d"><b>${tit}</b> ${txt}</p><span class="pt" id="ex-p${n}">${c.marks?f2(exNota(ex,c.marks).q[n])+" / ":""}${f2(q.max)} pt</span></div>`; },
     fila:(t,w)=>`<div class="ex-r"><span class="l">${t}</span><span class="w">${w}</span></div>`
   };
   return `<div class="ex" id="ex">
-    <div class="ex-hd"><img src="${LOGO}" alt="Campus OPK"><div><h1>${E.titulo}</h1><p>${E.sub}</p>
+    <div class="ex-hd"><img src="${LOGO}" alt="Campus OPK"><div><h1>${esc(E.titulo)}</h1><p>${E.sub}</p>
       <div class="m"><span>Profesor: <b>${esc(S.config.entrenador)}</b></span><span>Alumno: <b>${esc(c.nombre)}</b></span><span>Fecha: <b>${esc(c.fecha)}</b></span><span>Nota: <b>${c.nota!=null?f2(c.nota)+" / 10":"—"}</b></span></div></div></div>
     ${E.html(u)}
   </div>`;
@@ -1278,69 +1308,150 @@ function examT1(u){
   </div>`;
 }
 
+/* ---------- Exámenes creados por el entrenador ----------
+   El índice (título, minutos, habilitado) está en config.teo; las consignas en "examenes" y las respuestas correctas en "claves". */
+const cfgEx=ex=>(S.config.teo&&S.config.teo[ex])||{};
+const exVisibles=()=>Object.keys(EXAMENES).filter(ex=>!cfgEx(ex).oculta);
+function conEx(c){ const T=c.teo||{};
+  Object.keys(EXAMENES).forEach(k=>{ if(EXAMENES[k].custom&&!T[k]) delete EXAMENES[k]; });
+  Object.entries(T).forEach(([k,x])=>{ if(x.custom) EXAMENES[k]={qs:null,...(EXAMENES[k]||{}),custom:true,titulo:x.titulo,sub:"Ingreso a la carrera de Educación Física",minutos:x.minutos,cant:x.cant,html:u=>examCustom(k,u)}; });
+  return c; }
+const LETRAS="ABCDEFGH";
+/* Los puntos que puso el entrenador se llevan siempre a una nota sobre 10 */
+async function cargaEx(ex){ const E=EXAMENES[ex]; if(!E) throw new Error("Ese examen ya no existe."); if(!E.custom) return E;
+  const d=await Store.getExamen(ex); if(!d) throw new Error("No se encontraron las consignas de este examen.");
+  const sum=d.qs.reduce((s,q)=>s+q.pts,0);
+  E.qs=d.qs.map((q,i)=>({...q,n:i+1,max:q.pts/sum*10,f:{[q.id]:1}})); return E; }
+function examCustom(ex,u){ return EXAMENES[ex].qs.map(q=>`<div class="ex-q full">${u.q(q.n,"",`<span style="white-space:pre-line">${esc(q.txt)}</span>`)}${
+  q.t==="om"?u.radio(q.id,"Consigna "+q.n,q.ops.map((o,i)=>[LETRAS[i],LETRAS[i]+") "+o])):
+  q.t==="vf"?u.radio(q.id,"Consigna "+q.n,[["Verdadero","Verdadero"],["Falso","Falso"]]):
+  q.t==="corta"?u.inp(q.id,"Consigna "+q.n):u.area(q.id,"Consigna "+q.n,4)}</div>`).join(""); }
+
+/* ---------- Intentos ----------
+   Cada intento tiene su corrección: {marks,nota,coment,ver,fecha}. ver: 0 = el alumno no ve nada, 1 = ve la nota, 2 = ve la nota y la corrección.
+   Todo eso lo lee sólo el entrenador. Lo que ve el alumno se copia en "correcciones". */
+const valId=(id,ex)=>"v_"+id+"_"+ex;
+function armaIntentos(ex,t,ints,m,c,v,ahora){
+  const act=t&&(t.estado==="borrador"||t.estado==="entregada")?t.intento||1:0;
+  const xs=[...new Map((ints||[]).map(x=>[x.teo.intento||1,{n:x.teo.intento||1,teo:x.teo,cor:x.cor||null,arch:x}])).values()].filter(x=>x.n!==act);
+  if(act){
+    let cor=null; if(m&&m.nota!=null) cor=m; else if(c&&c.nota!=null&&!c.intentos) cor={marks:c.marks||(m&&m.marks)||{},nota:c.nota,coment:c.coment||"",fecha:c.fecha,ver:c.publicada?(corFinal(c)?2:1):0};
+    const fin=teoFin(ex,t,ahora); xs.push({n:t.intento||1,teo:t,cor:fin?cor:null,curso:!fin,actual:true}); }
+  xs.sort((a,b)=>a.n-b.n);
+  const con=xs.filter(x=>x.cor), fijo=!!(v&&con.some(x=>x.n===v.vale));
+  return {t,xs,fijo,vale:fijo?v.vale:con.length?con[con.length-1].n:null,sig:Math.max(0,...xs.map(x=>x.n))+1};
+}
+async function estadoDe(id,ex){ const [t,I,m,c,v]=await Promise.all([Store.getTeo(id,ex),Store.listInt(ex),Store.getClave(corId(id,ex)),Store.getCor(id,ex),Store.getClave(valId(id,ex))]); const e=armaIntentos(ex,t,I[id],m,c,v,Date.now()), x=e.xs.find(y=>y.actual&&y.cor);
+  if(x&&!(m&&m.nota!=null)) await Store.saveClave(corId(id,ex),x.cor); /* corrección hecha con la versión anterior: se pasa al formato nuevo antes de tocar nada */
+  return e; }
+/* Vuelve a armar lo que ve el alumno, sólo con los intentos permitidos */
+async function publicar(id,ex){
+  const e=await estadoDe(id,ex), vis=e.xs.filter(x=>x.cor&&x.cor.ver>0);
+  if(!vis.length) return Store.delCor(id,ex);
+  let correctas=null; if(vis.some(x=>x.cor.ver===2)){ await cargaEx(ex); const k=await Store.getClave(ex); if(k) correctas=exCorrectas(ex,k); }
+  await Store.saveCor(id,ex,{publicada:true,vale:e.vale,correctas,intentos:vis.map(x=>({n:x.n,nota:x.cor.nota,coment:x.cor.coment||"",fecha:x.teo.entregada||x.teo.inicio||null,resp:x.teo.resp||{},final:x.cor.ver===2,marks:x.cor.ver===2?x.cor.marks:null}))});
+}
+async function ponCor(id,ex,n,patch){
+  const e=await estadoDe(id,ex), x=e.xs.find(y=>y.n===n); if(!x||x.curso) throw new Error("Ese intento ya no está disponible.");
+  const o={marks:{},nota:0,coment:"",ver:0,fecha:new Date().toISOString(),...(x.cor||{}),...patch}, cor={marks:o.marks,nota:o.nota,coment:o.coment,ver:o.ver||0,fecha:o.fecha||null};
+  if(!e.fijo) await Store.saveClave(valId(id,ex),{vale:e.vale||n});
+  if(x.actual) await Store.saveClave(corId(id,ex),cor); else await Store.saveInt(id,ex,{...x.arch,cor});
+  await publicar(id,ex);
+}
+async function eliminarIntento(id,ex,n){
+  const e=await estadoDe(id,ex), x=e.xs.find(y=>y.n===n); if(!x) return;
+  if(x.actual){ const q=e.xs.filter(y=>y!==x); await Store.permitirTeo(id,ex,{estado:"bloqueada",resp:{},intento:Math.max(0,...q.map(y=>y.n))+1}); await Store.delClave(corId(id,ex)); await Store.delCor(id,ex); }
+  else await Store.delInt(id,ex,x.arch.fecha);
+  if(e.fijo&&e.vale===n) await Store.delClave(valId(id,ex));
+  await publicar(id,ex);
+}
+/* Borra todo lo que rindieron los alumnos en un examen. Si queda en la lista, nadie puede volver a entrar hasta que lo tildes. */
+async function vaciarEx(ex,bloquear){
+  const [T,C,I,M]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex)]);
+  for(const id of Object.keys(C)) await Store.delCor(id,ex);
+  for(const xs of Object.values(I)) for(const x of xs) await Store.delInt(x.uid,ex,x.fecha);
+  for(const k of Object.keys(M)) await Store.delClave(k+"_"+ex);
+  for(const id of new Set([...Object.keys(T),...Object.keys(I)])) await (bloquear?Store.permitirTeo(id,ex,{estado:"bloqueada",resp:{},intento:1}):Store.delTeo(id,ex));
+}
+
 /* ---------- Portada de la sección ---------- */
 const hoyLocal=v=>{ if(!v) return ""; const d=new Date(v); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
-const teoOn=ex=>!!(S.config.teo&&S.config.teo[ex]&&S.config.teo[ex].on);
+const teoOn=ex=>!!(cfgEx(ex).on&&!cfgEx(ex).oculta);
 const teoPill=(c,t)=>`<span class="pill ${c}"><span class="dot"></span>${t}</span>`;
 const teoTitulo=`<h1 style="font-size:26px;text-transform:uppercase;color:var(--navy);margin-bottom:14px">Evaluaciones teóricas</h1>`;
 /* ms que le quedan al alumno / ¿terminó? (por el botón Finalizar o porque se cumplió el tiempo) */
 const teoResta=(ex,t,ahora)=>new Date(t.inicio).getTime()+EXAMENES[ex].minutos*6e4-ahora;
 const teoFin=(ex,t,ahora)=>!!t&&(t.estado==="entregada"||(t.estado==="borrador"&&teoResta(ex,t,ahora)<=0));
 const agrupaInt=(xs,ex)=>{ const o={}; xs.filter(x=>x.ex===ex).sort((a,b)=>a.fecha-b.fecha).forEach(x=>(o[x.uid]=o[x.uid]||[]).push(x)); return o; };
-/* Dos formas de publicar: sólo la nota, o el resultado final con las respuestas correctas.
-   Lo que está bien o mal se guarda aparte (sólo lo lee el entrenador) hasta que el resultado sea final. */
 const corFinal=c=>!!(c&&c.publicada&&(c.final||c.correctas));
 const corId=(id,ex)=>"m_"+id+"_"+ex;
-async function corGuardar(id,ex,c){ await Store.saveClave(corId(id,ex),{marks:c.marks}); await Store.saveCor(id,ex,c.final?c:{...c,marks:null,correctas:null}); }
-async function corLeer(id,ex){ const c=await Store.getCor(id,ex); if(c&&!c.marks){ const m=await Store.getClave(corId(id,ex)); c.marks=m?m.marks:null; } return c; }
+/* Lo publicado para el alumno (también entiende lo que se publicó antes de que hubiera varios intentos) */
+async function pubLeer(id,ex,t){ const c=await Store.getCor(id,ex); if(!c||!c.publicada) return {intentos:[]}; if(c.intentos) return c;
+  const n=t&&t.intento||1; return {vale:n,correctas:c.correctas||null,intentos:[{n,nota:c.nota,coment:c.coment||"",fecha:t&&(t.entregada||t.inicio)||c.fecha,resp:t&&t.resp||{},final:corFinal(c),marks:c.marks||null}]}; }
 async function renderTeoria(){ S.config=await Store.getConfig(); return S.session.role==="coach"?teoriaCoach():teoriaAlumno(); }
+const exVolver=`<button class="btn btn-g btn-sm" data-go="teoria">← Volver</button>`;
+const exImprimir=()=>{ const p=app.querySelector("#ex-print"); if(p) p.onclick=()=>window.print(); };
 
 async function teoriaAlumno(){
   const id=S.session.id, cards=[];
-  for(const ex of Object.keys(EXAMENES)){
-    const E=EXAMENES[ex], t=await Store.getTeo(id,ex), ahora=t&&t.estado==="borrador"?await Store.horaTeo(id,ex):0, on=teoOn(ex);
-    const fin=teoFin(ex,t,ahora), curso=t&&t.estado==="borrador"&&!fin, otra=t&&t.estado==="permitida";
-    let c=fin?await Store.getCor(id,ex):null; if(c&&!c.publicada) c=null;
-    const st=c?teoPill("lv-4",corFinal(c)?"Resultado final":"Nota publicada"):fin?teoPill("lv-3","Finalizada, en corrección"):curso?teoPill("lv-2",`En curso: te quedan ${Math.ceil(teoResta(ex,t,ahora)/6e4)} min`):otra?teoPill("lv-4","Tenés otra oportunidad"):on?teoPill("lv-4","Disponible"):teoPill("lv-0","No habilitada");
-    const bt=fin?(corFinal(c)?"Ver prueba corregida":"Ver mis respuestas"):curso?"Continuar":otra||on?"Comenzar":"";
-    cards.push(`<div class="card ex-card mt"><div class="tx"><h3>${E.titulo}</h3><p class="muted" style="margin:0 0 8px">${E.qs.length} consignas · 10 puntos · ${E.minutos} minutos</p>${st}${!t&&!on?`<p class="small muted" style="margin:8px 0 0">Tu profesor todavía no la habilitó.</p>`:""}</div>${c?`<div class="kpi accent" style="min-width:120px"><div class="k">Nota</div><div class="v">${f2(c.nota)}<small> / 10</small></div></div>`:""}${bt?`<button class="btn btn-p" data-ex="${ex}" ${bt==="Comenzar"?'data-ini="1"':""}>${bt}</button>`:""}</div>`);
+  for(const ex of exVisibles()){
+    const E=EXAMENES[ex], t=await Store.getTeo(id,ex), ahora=t&&t.estado==="borrador"?await Store.horaTeo(id,ex):0, on=teoOn(ex), P=await pubLeer(id,ex,t);
+    const fin=teoFin(ex,t,ahora), curso=t&&t.estado==="borrador"&&!fin, puede=t?t.estado==="permitida":on, n=t&&t.intento||1, ya=fin&&P.intentos.some(x=>x.n===n);
+    if(E.custom&&!t&&!on&&!P.intentos.length) continue;
+    const st=curso?teoPill("lv-2",`En curso: te quedan ${Math.ceil(teoResta(ex,t,ahora)/6e4)} min`):puede?teoPill("lv-4",n>1?`Podés hacer el intento ${n}`:"Disponible"):fin&&!ya?teoPill("lv-3","Finalizada, en corrección"):P.intentos.length?teoPill("lv-4","Nota publicada"):teoPill("lv-0","No habilitada");
+    const vale=P.intentos.find(x=>x.n===P.vale);
+    cards.push(`<div class="card mt"><div class="ex-card"><div class="tx"><h3>${esc(E.titulo)}</h3><p class="muted" style="margin:0 0 8px">${E.custom?E.cant:E.qs.length} consignas · 10 puntos · ${E.minutos} minutos</p>${st}${!curso&&!puede&&!fin&&!P.intentos.length?`<p class="small muted" style="margin:8px 0 0">Tu profesor todavía no te la habilitó.</p>`:""}</div>
+      ${vale?`<div class="kpi accent" style="min-width:130px"><div class="k">Tu nota</div><div class="v">${f2(vale.nota)}<small> / 10</small></div>${P.intentos.length>1||vale.n>1?`<div class="s">Intento ${vale.n}</div>`:""}</div>`:""}
+      ${curso||puede?`<button class="btn btn-p" data-ex="${ex}" ${puede?'data-ini="1"':""}>${curso?"Continuar":"Comenzar"}</button>`:fin&&!ya?`<button class="btn btn-g" data-ex="${ex}">Ver mis respuestas</button>`:""}</div>
+      ${P.intentos.map(x=>`<div class="int"><b>Intento ${x.n}</b><span class="small muted">${fmtDate(hoyLocal(x.fecha))}</span><b>${f2(x.nota)} / 10</b>${x.n===P.vale?teoPill("lv-4","Es la que vale"):""}<span class="sp"></span><button class="btn btn-n btn-sm" data-res="${ex}|${x.n}">${x.final?"Ver prueba corregida":"Ver mis respuestas"}</button></div>`).join("")}</div>`);
   }
-  shell(teoTitulo+cards.join(""),()=>app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=async()=>{ const ex=b.dataset.ex;
+  shell(teoTitulo+(cards.join("")||`<div class="card empty">Todavía no hay evaluaciones para vos.</div>`),()=>{
+    app.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{ const [ex,n]=b.dataset.res.split("|"); go("resultado",{ex,intento:Number(n)}); });
+    app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=async()=>{ const ex=b.dataset.ex;
     if(b.dataset.ini){
-      if(!await modal(`Vas a tener ${EXAMENES[ex].minutos} minutos y una sola oportunidad. El tiempo sigue corriendo aunque cierres la página. ¿Comenzar ahora?`,[["Todavía no","btn-g",false],["Comenzar","btn-p",true]])) return;
+      if(!await modal(`Vas a tener ${EXAMENES[ex].minutos} minutos. El tiempo sigue corriendo aunque cierres la página, y sólo podés volver a rendir si tu profesor te lo permite. ¿Comenzar ahora?`,[["Todavía no","btn-g",false],["Comenzar","btn-p",true]])) return;
       b.disabled=true;
       try{ await Store.empezarTeo(id,ex); }catch(e){ await say("No se pudo comenzar. Revisá tu conexión y que la evaluación siga habilitada."); return renderTeoria(); }
     }
-    go("examen",{ex}); }));
+    go("examen",{ex}); }); });
+}
+
+/* ---------- El alumno ve un intento publicado ---------- */
+async function renderResultado(){
+  const ex=S.ex, id=S.session.id, [a,t]=await Promise.all([Store.getAlumno(id),Store.getTeo(id,ex)]), P=await pubLeer(id,ex,t), x=P.intentos.find(y=>y.n===S.intento); if(!x) return go("teoria");
+  await cargaEx(ex); const ok=x.final&&P.correctas, W='style="max-width:920px;margin:0 auto 12px"';
+  shell(`<div class="row no-print" ${W}>${exVolver}<b>Intento ${x.n}</b>${x.n===P.vale?teoPill("lv-4","Es la que vale"):""}<div style="flex:1"></div><button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button></div>
+    ${x.coment?`<div class="tnote" ${W}><b>Comentario del profesor:</b> ${esc(x.coment)}</div>`:""}
+    ${x.final?"":`<div class="tnote" ${W}><b>Nota: ${f2(x.nota)} / 10.</b> La corrección la vas a ver cuando tu profesor la publique.</div>`}
+    ${ok?`<div class="month-tabs no-print" ${W}><button type="button" class="on" data-ver="mia">Mi prueba corregida</button><button type="button" data-ver="ok">Ver prueba correcta</button></div>`:""}
+    <div id="ex-caja">${examUI(ex,{resp:x.resp,ro:true,modo:"resultado",marks:x.final?x.marks:null,correctas:ok?P.correctas:null,nombre:fullName(a),fecha:fmtDate(hoyLocal(x.fecha)),nota:x.nota})}</div>`,()=>{ exImprimir();
+    if(ok){ const caja=app.querySelector("#ex-caja"), mia=caja.innerHTML, bien=examUI(ex,{resp:P.correctas,ro:true,modo:"resultado",nombre:"Prueba correcta",fecha:"—"});
+      app.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{ caja.innerHTML=b.dataset.ver==="ok"?bien:mia; app.querySelectorAll("[data-ver]").forEach(z=>z.classList.toggle("on",z===b)); }); } });
 }
 
 /* ---------- El alumno resuelve ---------- */
 async function renderExamen(){
   const ex=S.ex, a=await Store.getAlumno(S.session.id), t=await Store.getTeo(a.id,ex);
-  if(!t||t.estado==="permitida") return go("teoria");
+  if(!t||!["borrador","entregada"].includes(t.estado)) return go("teoria");
+  await cargaEx(ex);
   const base=t.estado==="borrador"?await Store.horaTeo(a.id,ex):0, p0=performance.now(), d0=Date.now();
   const ahora=()=>base+Math.max(performance.now()-p0,Date.now()-d0);
-  const fin=teoFin(ex,t,base);
-  let cor=fin?await Store.getCor(a.id,ex):null; if(cor&&!cor.publicada) cor=null;
-  const total=exFields(ex).length, final=corFinal(cor);
-  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><div style="flex:1"></div>${fin?`<button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button>`:""}</div>
-    ${fin&&!cor?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>${t.estado==="entregada"?"Finalizada.":"Se terminó el tiempo."}</b> Tu profesor la está corrigiendo. Acá vas a ver la nota cuando la publique.</div>`:""}
-    ${cor&&cor.coment?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>Comentario del profesor:</b> ${esc(cor.coment)}</div>`:""}
-    ${cor&&!final?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>Tu nota: ${f2(cor.nota)} / 10.</b> Las respuestas correctas las vas a ver cuando tu profesor publique el resultado final.</div>`:""}
-    ${final&&cor.correctas?`<div class="month-tabs no-print" style="max-width:920px;margin:0 auto 12px"><button type="button" class="on" data-ver="mia">Mi prueba corregida</button><button type="button" data-ver="ok">Ver prueba correcta</button></div>`:""}
-    <div id="ex-caja">${examUI(ex,{resp:t.resp,ro:fin,modo:fin?"resultado":"hacer",marks:final?cor.marks:null,correctas:final?cor.correctas:null,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:cor?cor.nota:null})}</div>
+  const fin=teoFin(ex,t,base), total=exFields(ex).length;
+  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px">${exVolver}<div style="flex:1"></div>${fin?`<button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button>`:""}</div>
+    ${fin?`<div class="tnote" style="max-width:920px;margin:0 auto 12px"><b>${t.estado==="entregada"?"Finalizada.":"Se terminó el tiempo."}</b> Vas a ver la nota cuando tu profesor la publique.</div>`:""}
+    <div id="ex-caja">${examUI(ex,{resp:t.resp,ro:fin,modo:fin?"resultado":"hacer",nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio))})}</div>
     ${fin?"":`<div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Tiempo</div><div class="big ex-reloj" id="ex-t" role="timer"></div></div><div><div class="small" style="color:#FFD49A;font-weight:700">Respondidas</div><div class="big" id="ex-n"></div></div><div id="ex-st" class="small" role="status"></div><div class="sp"></div><button class="btn btn-p" id="ex-fin">Finalizar</button></div>`}`,()=>{
-    const pr=app.querySelector("#ex-print"); if(pr) pr.onclick=()=>window.print();
-    if(final&&cor.correctas){ const caja=app.querySelector("#ex-caja"), mia=caja.innerHTML, ok=examUI(ex,{resp:cor.correctas,ro:true,modo:"resultado",nombre:"Prueba correcta",fecha:fmtDate(hoyLocal(cor.fecha))});
-      app.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{ caja.innerHTML=b.dataset.ver==="ok"?ok:mia; app.querySelectorAll("[data-ver]").forEach(x=>x.classList.toggle("on",x===b)); }); }
+    exImprimir();
     if(fin) return;
     const st=app.querySelector("#ex-st"), n=app.querySelector("#ex-n"), rj=app.querySelector("#ex-t"); let timer=null, cola=Promise.resolve(), sucio=false, cerrado=false, aviso=teoResta(ex,t,ahora())<=3e5;
     const llenas=()=>exFields(ex).filter(id=>!exVacia(t.resp[id])).length;
     const cuenta=()=>{ n.textContent=llenas()+" / "+total; }; cuenta();
     const guardar=()=>{ clearTimeout(timer); timer=null; if(!sucio||cerrado) return cola; sucio=false; const copia={...t.resp};
-      cola=cola.then(()=>Store.guardarTeo(a.id,ex,copia)).then(()=>{ if(!sucio) st.textContent="Respuestas guardadas ✔"; },()=>{ sucio=true; st.textContent="No se pudo guardar. Revisá tu conexión: vuelvo a intentar."; if(!cerrado&&!timer) timer=setTimeout(guardar,5000); }); return cola; };
+      cola=cola.then(()=>Store.guardarTeo(a.id,ex,copia)).then(()=>{ if(!sucio) st.textContent="Respuestas guardadas ✔"; },e=>{ if(e.code==="permission-denied") return expulsado(); sucio=true; st.textContent="No se pudo guardar. Revisá tu conexión: vuelvo a intentar."; if(!cerrado&&!timer) timer=setTimeout(guardar,5000); }); return cola; };
     app.querySelectorAll("[data-x]").forEach(el=>el.oninput=()=>{ t.resp[el.dataset.x]=el.value; if(el.tagName==="SELECT") el.classList.toggle("vacio",!el.value); sucio=true; cuenta(); st.textContent="Guardando…"; clearTimeout(timer); timer=setTimeout(guardar,700); });
     const cerrar=()=>{ cerrado=true; clearTimeout(timer); clearInterval(S.reloj); S.flush=null; S.oculta=null; S.tic=null; };
+    /* El profesor cortó o eliminó la prueba mientras se rendía */
+    const expulsado=()=>{ if(cerrado) return; cerrar(); app.querySelectorAll("[data-x],#ex-fin").forEach(e=>e.disabled=true); say("Tu profesor cerró esta prueba. Consultale si tenés dudas.").then(()=>{ if(S.view==="examen") go("teoria"); }); };
     S.flush=async()=>{ await guardar(); if(sucio&&!cerrado&&!await modal("Tus últimas respuestas no se pudieron guardar. Si salís ahora, se pierden.",[["Salir igual","btn-d",true],["Quedarme","btn-p",false]])) return false; cerrar(); return true; };
     S.oculta=()=>{ if(sucio) guardar(); };
     const finalizar=async()=>{ clearTimeout(timer); await cola; clearTimeout(timer); timer=null; await Store.guardarTeo(a.id,ex,{...t.resp},true); };
@@ -1352,83 +1463,170 @@ async function renderExamen(){
     clearInterval(S.reloj); S.reloj=setInterval(S.tic,1000); S.tic();
     app.querySelector("#ex-fin").onclick=async()=>{ const f=total-llenas();
       if(!await modal(`${f?`Te ${f===1?"falta 1 respuesta":"faltan "+f+" respuestas"}. `:""}Después de finalizar no vas a poder cambiar nada ni volver a entrar. ¿Finalizar la prueba?`,[["Seguir revisando","btn-g",false],["Finalizar","btn-p",true]])||cerrado) return;
-      try{ await finalizar(); }catch(e){ if(!cerrado) await say("No se pudo finalizar. Revisá tu conexión y probá de nuevo: tus respuestas siguen en pantalla."); return; }
+      try{ await finalizar(); }catch(e){ if(e.code==="permission-denied") return expulsado(); if(!cerrado) await say("No se pudo finalizar. Revisá tu conexión y probá de nuevo: tus respuestas siguen en pantalla."); return; }
       if(cerrado) return; cerrar(); toast("Prueba finalizada ✔"); go("teoria"); };
   });
 }
 
 /* ---------- Panel del entrenador ---------- */
 async function teoriaCoach(){
-  const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(), C0={}; let h="";
-  for(const ex of Object.keys(EXAMENES)){
-    const E=EXAMENES[ex], [T,C,I,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.getClave(ex)]), on=teoOn(ex); C0[ex]=C;
-    h+=`<div class="card mt"><div class="ex-card"><div class="tx"><h3>${E.titulo}</h3><p class="muted small" style="margin:0 0 8px">${E.minutos} minutos · una oportunidad por alumno</p>${on?teoPill("lv-4","Habilitada para los alumnos"):teoPill("lv-0","No habilitada")} ${k?teoPill("lv-4","Respuestas correctas guardadas"):teoPill("lv-2","Faltan las respuestas correctas")}</div>
-      <button class="btn ${on?"btn-d":"btn-p"}" data-on="${ex}">${on?"Cerrar evaluación":"Habilitar para alumnos"}</button>
-      ${k?`<button class="btn btn-n" data-resp="${ex}">Ver respuestas correctas</button>`:""}
-      <button class="btn btn-g" data-prev="${ex}">Vista previa</button>
-      <label class="btn ${k?"btn-g":"btn-n"}">${k?"Cambiar clave":"Cargar clave"}<input type="file" data-clave="${ex}" accept=".json,application/json" hidden></label></div>
+  const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(), D={}; let h="";
+  for(const ex of exVisibles()){
+    const E=EXAMENES[ex], [T,C,I,M,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex),Store.getClave(ex)]), on=teoOn(ex);
+    D[ex]={}; al.forEach(a=>D[ex][a.id]=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya));
+    const hay=al.some(a=>D[ex][a.id].xs.length);
+    h+=`<div class="card mt" data-card="${ex}"><div class="ex-card"><div class="tx"><h3>${esc(E.titulo)}</h3><p class="muted small" style="margin:0 0 8px">${E.custom?E.cant:E.qs.length} consignas · ${E.minutos} minutos</p><label class="chk"><input type="checkbox" data-on="${ex}" ${on?"checked":""}> <b>Habilitada para todos</b></label></div>
+      ${k?`<button class="btn btn-n btn-sm" data-resp="${ex}">Respuestas correctas</button>`:""}<button class="btn btn-g btn-sm" data-prev="${ex}">Vista previa</button>
+      ${E.custom?`<button class="btn btn-g btn-sm" data-edit="${ex}">Editar</button><button class="btn btn-g btn-sm" data-dup="${ex}">Duplicar</button>`:`<label class="btn btn-sm ${k?"btn-g":"btn-n"}">${k?"Cambiar clave":"Cargar clave"}<input type="file" data-clave="${ex}" accept=".json,application/json" hidden></label>`}
+      ${hay?`<button class="btn btn-d btn-sm" data-vac="${ex}">Eliminar todos los intentos</button>`:""}<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar examen</button></div>
       ${k?"":`<div class="tnote">Cargá el archivo “Clave de correccion - Prueba 1.json” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
-      <div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Alumno</th><th>Estado</th><th class="num">Nota</th><th></th></tr></thead><tbody>
-      ${al.map(a=>{ const t=T[a.id], c=C[a.id], fin=teoFin(ex,t,ya), ant=I[a.id]||[];
-        const s=!t?teoPill("lv-0","Sin empezar"):t.estado==="permitida"?teoPill("lv-2","Otra oportunidad dada"):!fin?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,t,ya)/6e4)} min`):c&&c.publicada?(corFinal(c)?teoPill("lv-4","Resultado final publicado"):teoPill("lv-3","Sólo nota publicada")):c?teoPill("lv-3","Corrección sin publicar"):teoPill("lv-1","Para corregir");
-        const det=[t&&t.intento>1?`Intento ${t.intento}`:"",fin?(t.estado==="entregada"?`Finalizó el ${fmtDate(hoyLocal(t.entregada))}`:"Se le terminó el tiempo"):""].filter(Boolean).join(" · ");
-        return `<tr><td><b>${esc(fullName(a))}</b>${det?`<div class="small muted">${det}</div>`:""}${ant.map(x=>`<button class="mlink" style="margin-right:10px" data-int="${a.id}|${ex}|${x.fecha}">Ver intento ${x.teo.intento||1}${x.cor?" (nota "+f2(x.cor.nota)+")":""}</button>`).join("")}</td><td>${s}</td><td class="num"><b>${fin&&c?f2(c.nota):"—"}</b></td><td class="num">${fin?`<button class="btn btn-n btn-sm" data-cor="${a.id}|${ex}">${c?"Ver corrección":"Corregir"}</button> <button class="btn btn-g btn-sm" data-otra="${a.id}|${ex}">Dar otra oportunidad</button>`:""}</td></tr>`; }).join("")||`<tr><td colspan="4" class="empty">Todavía no cargaste alumnos.</td></tr>`}</tbody></table></div></div>`;
+      <div class="row" style="margin-top:14px;justify-content:space-between"><b style="color:var(--navy)">Alumnos</b>${al.length?`<div class="row"><button class="btn btn-g btn-sm" data-todos="${ex}|1">Tildar todos</button><button class="btn btn-g btn-sm" data-todos="${ex}|0">Destildar todos</button></div>`:""}</div>
+      ${al.map(a=>{ const e=D[ex][a.id], t=e.t, cur=e.xs.find(x=>x.curso), puede=!!cur||(t?t.estado==="permitida":on), V=e.xs.find(x=>x.n===e.vale), sig=t&&t.intento||1, K=`${a.id}|${ex}`;
+        return `<div class="alu" data-alu="${K}"><div class="alu-h"><b>${esc(fullName(a))}</b><label class="chk"><input type="checkbox" data-puede="${K}" ${puede?"checked":""}> Puede rendir</label><span class="small muted">${cur?"":puede?(sig>1?`Tiene permitido el intento ${sig}`:"Todavía no empezó"):e.xs.length?"":"No puede entrar"}</span><span class="sp"></span>${V?`<span>Nota que vale: <b>${f2(V.cor.nota)}</b></span>`:""}</div>
+        ${e.xs.map(x=>{ const q=`${K}|${x.n}`, c=x.cor; return `<div class="int"><b>Intento ${x.n}</b><span class="small muted">${fmtDate(hoyLocal(x.teo.entregada||x.teo.inicio))}</span>
+          ${x.curso?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,x.teo,ya)/6e4)} min`):c?`<b>${f2(c.nota)} / 10</b><label class="chk"><input type="radio" name="vale-${a.id}-${ex}" data-vale="${q}" ${x.n===e.vale?"checked":""}> Es la que vale</label><label class="chk"><input type="checkbox" data-nota="${q}" ${c.ver>0?"checked":""}> Ve la nota</label><label class="chk"><input type="checkbox" data-corr="${q}" ${c.ver===2?"checked":""}> Ve la corrección</label>`:teoPill("lv-1","Para corregir")}
+          <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</div>`;
   }
-  shell(teoTitulo+h,()=>{
-    app.querySelectorAll("[data-on]").forEach(b=>b.onclick=async()=>{ const ex=b.dataset.on, on=!teoOn(ex); const c={...S.config,teo:{...(S.config.teo||{}),[ex]:{on}}};
-      if(!on&&!await ask("Nadie más va a poder comenzarla. Los que ya empezaron pueden terminar dentro de su tiempo. ¿Cerrar la evaluación?")) return;
-      try{ await Store.saveConfig(c); S.config=c; toast(on?"Evaluación habilitada ✔":"Evaluación cerrada"); renderTeoria(); }catch(e){ say("No se pudo guardar: "+e.message); } });
-    app.querySelectorAll("[data-prev]").forEach(b=>b.onclick=()=>go("previa",{ex:b.dataset.prev}));
-    app.querySelectorAll("[data-resp]").forEach(b=>b.onclick=()=>go("respuestas",{ex:b.dataset.resp}));
-    app.querySelectorAll("[data-int]").forEach(b=>b.onclick=()=>{ const [id,ex,f]=b.dataset.int.split("|"); go("intento",{alumnoId:id,ex,intento:Number(f)}); });
-    app.querySelectorAll("[data-clave]").forEach(i=>i.onchange=async()=>{ const f=i.files[0]; if(!f) return;
+  const guard=Object.keys(EXAMENES).filter(ex=>cfgEx(ex).oculta);
+  if(guard.length) h+=`<div class="card mt"><h3>Exámenes guardados</h3>${guard.map(ex=>`<div class="int"><b>${esc(EXAMENES[ex].titulo)}</b><span class="small muted">Los alumnos no lo ven</span><span class="sp"></span><button class="btn btn-n btn-sm" data-vuelve="${ex}">Volver a agregar</button>${EXAMENES[ex].custom?`<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar</button>`:""}</div>`).join("")}</div>`;
+  shell(`<div class="row" style="justify-content:space-between">${teoTitulo}<button class="btn btn-p" id="ex-nuevo">+ Agregar examen</button></div>`+(h||`<div class="card empty">No hay exámenes. Agregá uno para empezar.</div>`),()=>{
+    const $=(s,f)=>app.querySelectorAll(s).forEach(f), P=s=>s.split("|"), nom=id=>fullName(al.find(a=>a.id===id));
+    /* Hace el cambio y vuelve a dibujar sin mover la pantalla. Si no hay conexión, avisa y las tildes vuelven a como estaban. */
+    const hacer=async(fn,msg)=>{ const y=window.scrollY; app.querySelectorAll("main button,main input").forEach(b=>b.disabled=true); try{ await fn(); if(msg) toast(msg); }catch(e){ await say("No se pudo guardar: "+(e.code==="permission-denied"?"Firebase no dio permiso. Actualizá las reglas de Firestore.":e.message)); } await renderTeoria(); window.scrollTo(0,y); };
+    const no=()=>{ const y=window.scrollY; renderTeoria().then(()=>window.scrollTo(0,y)); };
+    app.querySelector("#ex-nuevo").onclick=()=>go("editor",{edit:exBlanco()});
+    $("[data-on]",b=>b.onchange=()=>{ const on=b.checked; hacer(()=>Store.saveTeo(b.dataset.on,{on}),on?"Habilitada: pueden rendir los que no están destildados ✔":"Cerrada: sólo pueden rendir los que tildaste uno por uno"); });
+    $("[data-prev]",b=>b.onclick=()=>go("previa",{ex:b.dataset.prev}));
+    $("[data-resp]",b=>b.onclick=()=>go("respuestas",{ex:b.dataset.resp}));
+    $("[data-clave]",i=>i.onchange=async()=>{ const f=i.files[0]; if(!f) return;
       try{ let k; try{ k=JSON.parse(await f.text()); }catch(e){ throw new Error("Ese archivo no es una clave de corrección."); }
         if(!k||!EXAMENES[k.examen]||k.examen!==i.dataset.clave||!k.campos||exFields(k.examen).some(id=>!k.campos[id])) throw new Error("Ese archivo no es la clave de esta evaluación.");
         await Store.saveClave(k.examen,k); toast("Respuestas correctas guardadas ✔"); renderTeoria(); }catch(e){ await say(e.message); i.value=""; } });
-    app.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>{ const [id,ex]=b.dataset.cor.split("|"); go("corregir",{alumnoId:id,ex}); });
-    app.querySelectorAll("[data-otra]").forEach(b=>b.onclick=async()=>{ const [id,ex]=b.dataset.otra.split("|");
-      const vio=corFinal(C0[ex][id]);
-      const m=await modal(`${vio?"Ojo: ya le publicaste el resultado final, así que vio las respuestas correctas. ":""}Va a tener otros ${EXAMENES[ex].minutos} minutos, que empiezan cuando toque Comenzar. Este intento y su nota quedan guardados para vos. ¿Cómo sigue?`,[["Cancelar","btn-g",null],["Continuar con sus respuestas","btn-n","sigue"],["Empezar de cero","btn-p","cero"]]);
-      if(!m) return;
-      try{ const t=await Store.getTeo(id,ex), cor=await corLeer(id,ex);
-        await Store.saveInt(id,ex,{uid:id,ex,fecha:Date.now(),teo:t,cor}); await Store.delCor(id,ex);
-        await Store.permitirTeo(id,ex,{estado:"permitida",resp:m==="sigue"?t.resp:{},intento:(t.intento||1)+1}); toast("Otra oportunidad dada ✔"); renderTeoria(); }catch(e){ say("No se pudo guardar: "+e.message); } });
+    $("[data-cor]",b=>b.onclick=()=>{ const [id,ex,n]=P(b.dataset.cor); go("corregir",{alumnoId:id,ex,intento:Number(n)}); });
+
+    /* Permiso para rendir, alumno por alumno */
+    const permitir=async(id,ex,de0)=>{ const e=await estadoDe(id,ex), t=e.t, cur=e.xs.find(x=>x.actual); if(cur&&cur.curso) return;
+      if(cur){ await Store.saveInt(id,ex,{uid:id,ex,fecha:Date.now(),teo:t,cor:cur.cor}); await Store.permitirTeo(id,ex,{estado:"permitida",resp:de0?{}:t.resp||{},intento:e.sig}); await Store.delClave(corId(id,ex)); return publicar(id,ex); }
+      await Store.permitirTeo(id,ex,{estado:"permitida",resp:t&&t.resp||{},intento:t&&t.intento||e.sig}); };
+    const quitar=async(id,ex)=>{ const e=await estadoDe(id,ex), t=e.t, cur=e.xs.find(x=>x.actual);
+      if(cur) return cur.curso?Store.guardarTeo(id,ex,t.resp||{},true):null;
+      await Store.permitirTeo(id,ex,{estado:"bloqueada",resp:t&&t.resp||{},intento:t&&t.intento||e.sig}); };
+    $("[data-puede]",b=>b.onchange=async()=>{ const [id,ex]=P(b.dataset.puede), e=D[ex][id], cur=e.xs.find(x=>x.actual);
+      if(!b.checked){ if(cur&&cur.curso&&!await ask(`${nom(id)} está rindiendo ahora. Si seguís, su prueba termina ya y queda lo que respondió hasta este momento. ¿Cortar la prueba?`)) return no(); return hacer(()=>quitar(id,ex),"No puede rendir"); }
+      let m="cero"; if(cur){ m=await modal(`${nom(id)} va a poder hacer el intento ${e.sig}, con otros ${EXAMENES[ex].minutos} minutos.${e.xs.some(x=>x.cor&&x.cor.ver===2)?" Ojo: ya vio las respuestas correctas.":""} Los intentos anteriores quedan guardados. ¿Cómo empieza?`,[["Cancelar","btn-g",null],["Con sus respuestas","btn-n","sigue"],["De cero","btn-p","cero"]]); if(!m) return no(); }
+      hacer(()=>permitir(id,ex,m==="cero"),"Puede rendir ✔"); });
+    $("[data-todos]",b=>b.onclick=async()=>{ const [ex,s]=P(b.dataset.todos), xs=al.map(a=>a.id);
+      if(s==="1"){ const ya=xs.filter(id=>D[ex][id].xs.some(x=>x.actual&&!x.curso)); let l=xs.filter(id=>!ya.includes(id));
+        if(ya.length){ const m=await modal(`${ya.length===1?"1 alumno ya rindió":ya.length+" alumnos ya rindieron"}. ¿También les das un intento más, desde cero?`,[["Cancelar","btn-g",null],["Sólo a los que no rindieron","btn-n","no"],["A todos","btn-p","si"]]); if(!m) return; if(m==="si") l=xs; }
+        return hacer(async()=>{ for(const id of l) await permitir(id,ex,true); },"Listo: pueden rendir ✔"); }
+      const c=xs.filter(id=>D[ex][id].xs.some(x=>x.curso)); if(!await ask(`Ningún alumno va a poder entrar a rendir.${c.length?` ${c.length===1?"1 está rindiendo ahora: su prueba termina":c.length+" están rindiendo ahora: su prueba termina"} con lo que respondió.`:""} ¿Destildar a todos?`)) return;
+      hacer(async()=>{ for(const id of xs) await quitar(id,ex); },"Nadie puede rendir"); });
+
+    /* Qué intento vale y qué ve el alumno */
+    $("[data-vale]",b=>b.onchange=()=>{ const [id,ex,n]=P(b.dataset.vale); hacer(async()=>{ await Store.saveClave(valId(id,ex),{vale:Number(n)}); await publicar(id,ex); },`Vale el intento ${n} ✔`); });
+    const ver=async(q,v)=>{ const [id,ex,n]=P(q), x=D[ex][id].xs.find(y=>y.n===Number(n));
+      if(v){ await cargaEx(ex); if(exNota(ex,x.cor.marks||{}).pend){ await say("A este intento le faltan respuestas por corregir. Terminá la corrección antes de mostrarla."); return no(); } }
+      if(v===2){ if(!await Store.getClave(ex)){ await say("Para mostrar la corrección, primero cargá la clave de este examen."); return no(); }
+        if(!await modal("Va a ver su prueba corregida y todas las respuestas correctas, y podría compartirlas. Conviene hacerlo cuando ya rindieron todos. ¿Mostrar la corrección?",[["Cancelar","btn-g",false],["Mostrar","btn-p",true]])) return no(); }
+      hacer(()=>ponCor(id,ex,Number(n),{ver:v}),["El alumno ya no ve este intento","El alumno ve la nota ✔","El alumno ve la nota y la corrección ✔"][v]); };
+    $("[data-nota]",b=>b.onchange=()=>ver(b.dataset.nota,b.checked?1:0));
+    $("[data-corr]",b=>b.onchange=()=>ver(b.dataset.corr,b.checked?2:1));
+    $("[data-del]",b=>b.onclick=async()=>{ const [id,ex,n]=P(b.dataset.del); if(await ask(`¿Eliminar el intento ${n} de ${nom(id)}, con sus respuestas y su nota? No se puede deshacer.`)) hacer(()=>eliminarIntento(id,ex,Number(n)),"Intento eliminado. Si querés que rinda de nuevo, tildá “Puede rendir”."); });
+
+    /* Exámenes */
+    $("[data-vac]",b=>b.onclick=async()=>{ const ex=b.dataset.vac; if(await ask(`¿Eliminar todos los intentos, respuestas y notas de “${EXAMENES[ex].titulo}”? El examen queda. No se puede deshacer.`)) hacer(()=>vaciarEx(ex,true),"Intentos eliminados"); });
+    $("[data-vuelve]",b=>b.onclick=()=>hacer(()=>Store.saveTeo(b.dataset.vuelve,{oculta:false}),"Examen agregado ✔"));
+    $("[data-elim]",b=>b.onclick=async()=>{ const ex=b.dataset.elim, E=EXAMENES[ex], g=cfgEx(ex).oculta;
+      const m=await modal(`¿Qué hacemos con “${E.titulo}”? Sacarlo de la lista conserva las notas y lo podés volver a agregar. Eliminar borra también todos los intentos y las notas, y no se puede deshacer.`,[["Cancelar","btn-g",null],...(g?[]:[["Sacar de la lista","btn-n","saca"]]),[E.custom?"Eliminar todo":"Eliminar intentos y notas","btn-d","borra"]]); if(!m) return;
+      hacer(async()=>{ await Store.saveTeo(ex,{on:false,oculta:true}); if(m==="saca") return; await vaciarEx(ex); if(E.custom){ await Store.delClave(ex); await Store.delExamen(ex); await Store.saveTeo(ex,null); } },m==="saca"?"Examen guardado fuera de la lista":"Examen eliminado"); });
+    const abrir=async(ex,dup)=>{ try{ const [d,k]=await Promise.all([Store.getExamen(ex),Store.getClave(ex)]); if(!d||!k) throw new Error("No se encontraron las consignas.");
+        go("editor",{edit:{ex:dup?null:ex,titulo:d.titulo+(dup?" (copia)":""),minutos:d.minutos,qs:d.qs.map(q=>{ const c=k.campos[q.id]; return {id:q.id,t:q.t,txt:q.txt,pts:q.pts,ops:q.t==="om"?[...q.ops]:["",""],ok:q.t==="om"?LETRAS.indexOf(c.v):q.t==="vf"?c.v:"",acep:c.orig||"",modelo:c.modelo||""}; })}}); }catch(e){ say("No se pudo abrir: "+e.message); } };
+    $("[data-dup]",b=>b.onclick=()=>abrir(b.dataset.dup,true));
+    $("[data-edit]",b=>b.onclick=async()=>{ const ex=b.dataset.edit; if(al.some(a=>D[ex][a.id].xs.length)) return say("Ya hay alumnos que rindieron este examen: si lo cambiás, sus notas dejan de coincidir. Usá Duplicar para hacer una versión nueva, o eliminá primero los intentos."); abrir(ex); });
   });
 }
 
-function renderPrevia(){
-  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><span class="small muted">Vista previa: así la ve el alumno. Lo que escribas acá no se guarda.</span><div style="flex:1"></div><button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button></div>${examUI(S.ex,{resp:{},modo:"hacer",nombre:"—",fecha:fmtDate(hoyLocal(Date.now()))})}`,()=>{ app.querySelector("#ex-print").onclick=()=>window.print(); });
+/* ---------- Crear o editar un examen ---------- */
+const TIPOS=[["om","Opción múltiple"],["vf","Verdadero o falso"],["corta","Respuesta corta"],["des","Para explicar"]];
+const preguntaNueva=(t="om")=>({id:"c"+uid(),t,txt:"",pts:1,ops:["","",""],ok:"",acep:"",modelo:""});
+const exBlanco=()=>({ex:null,titulo:"",minutos:60,qs:[preguntaNueva()]});
+function renderEditor(){
+  const X=S.edit; if(!X) return go("teoria");
+  const n2=v=>Number(String(v).replace(",","."));
+  let sucio=false;
+  shell(`<div style="max-width:860px;margin:0 auto"><div class="row" style="margin-bottom:12px">${exVolver}<h1 style="font-size:24px;color:var(--navy);text-transform:uppercase">${X.ex?"Editar examen":"Nuevo examen"}</h1></div>
+    <div class="card"><div class="row"><label class="f" style="flex:1;min-width:220px">Título<input id="ed-t" maxlength="120" value="${esc(X.titulo)}" placeholder="Ej.: Prueba 2: Sistema muscular"></label><label class="f" style="width:130px">Minutos<input id="ed-m" type="number" min="1" max="300" value="${esc(X.minutos)}"></label></div></div>
+    <div id="ed-qs"></div>
+    <div class="row mt"><span class="muted">Agregar consigna:</span>${TIPOS.map(([k,t])=>`<button type="button" class="btn btn-g btn-sm" data-mas="${k}">+ ${t}</button>`).join("")}</div>
+    <div class="sticky-total"><div class="small" id="ed-s"></div><div class="sp"></div><button class="btn btn-p" id="ed-ok">Guardar examen</button></div></div>`,()=>{
+    const caja=app.querySelector("#ed-qs"), suma=()=>{ const s=X.qs.reduce((a,q)=>a+(n2(q.pts)||0),0); app.querySelector("#ed-s").textContent=`${X.qs.length} ${X.qs.length===1?"consigna":"consignas"} · ${f2(s)} ${s===1?"punto":"puntos"}${s&&Math.abs(s-10)>.001?". La nota se calcula sola sobre 10.":""}`; };
+    const pinta=()=>{ caja.innerHTML=X.qs.map((q,i)=>`<div class="card mt ed-q" data-i="${i}"><div class="row"><b style="color:var(--navy);font-size:17px">${i+1}</b><select data-k="t" aria-label="Tipo de consigna ${i+1}">${TIPOS.map(([k,t])=>`<option value="${k}" ${k===q.t?"selected":""}>${t}</option>`).join("")}</select><label class="chk">Puntos <input data-k="pts" inputmode="decimal" style="width:64px" value="${esc(q.pts)}"></label><span class="sp"></span>
+        <button type="button" class="btn btn-g btn-sm" data-mv="-1" ${i?"":"disabled"} aria-label="Subir consigna ${i+1}">↑</button><button type="button" class="btn btn-g btn-sm" data-mv="1" ${i<X.qs.length-1?"":"disabled"} aria-label="Bajar consigna ${i+1}">↓</button><button type="button" class="btn btn-d btn-sm" data-quita="1">Eliminar</button></div>
+      <label class="f" style="margin-top:10px">Consigna<textarea data-k="txt" rows="2" maxlength="2000">${esc(q.txt)}</textarea></label>
+      ${q.t==="om"?`<div class="small muted" style="margin:10px 0 4px">Escribí las opciones y marcá la correcta.</div>${q.ops.map((o,j)=>`<div class="ed-op"><input type="radio" name="ok${i}" data-ok="${j}" ${q.ok===j?"checked":""} aria-label="La opción ${LETRAS[j]} es la correcta"><b>${LETRAS[j]}</b><input data-op="${j}" maxlength="300" value="${esc(o)}" aria-label="Opción ${LETRAS[j]}">${q.ops.length>2?`<button type="button" class="btn btn-g btn-sm" data-opx="${j}" aria-label="Quitar opción ${LETRAS[j]}">✕</button>`:""}</div>`).join("")}${q.ops.length<LETRAS.length?`<button type="button" class="mlink" data-opm="1">+ Agregar opción</button>`:""}`
+      :q.t==="vf"?`<div class="row" style="margin-top:10px"><span class="muted">La correcta es:</span>${["Verdadero","Falso"].map(v=>`<label class="chk"><input type="radio" name="ok${i}" data-ok="${v}" ${q.ok===v?"checked":""}> ${v}</label>`).join("")}</div>`
+      :q.t==="corta"?`<label class="f" style="margin-top:10px">Respuestas que valen, separadas por punto y coma<input data-k="acep" maxlength="600" value="${esc(q.acep)}" placeholder="Ej.: hipófisis; glándula pituitaria"></label><div class="small muted" style="margin-top:4px">No importan las tildes ni las mayúsculas.</div>`
+      :`<label class="f" style="margin-top:10px">Respuesta modelo (la usás vos para corregir)<textarea data-k="modelo" rows="2" maxlength="2000">${esc(q.modelo)}</textarea></label>`}</div>`).join(""); suma();
+      caja.querySelectorAll(".ed-q").forEach(c=>{ const i=Number(c.dataset.i), q=X.qs[i];
+        c.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{ sucio=true; q[e.dataset.k]=e.value; if(e.dataset.k==="t"){ q.ok=""; pinta(); } suma(); });
+        c.querySelectorAll("[data-op]").forEach(e=>e.oninput=()=>{ sucio=true; q.ops[e.dataset.op]=e.value; });
+        c.querySelectorAll("[data-ok]").forEach(e=>e.onchange=()=>{ sucio=true; q.ok=q.t==="om"?Number(e.dataset.ok):e.dataset.ok; });
+        c.querySelectorAll("[data-opx]").forEach(e=>e.onclick=()=>{ const j=Number(e.dataset.opx); sucio=true; q.ops.splice(j,1); if(q.ok===j) q.ok=""; else if(q.ok>j) q.ok--; pinta(); });
+        const m=c.querySelector("[data-opm]"); if(m) m.onclick=()=>{ sucio=true; q.ops.push(""); pinta(); };
+        c.querySelectorAll("[data-mv]").forEach(e=>e.onclick=()=>{ sucio=true; const j=i+Number(e.dataset.mv); [X.qs[i],X.qs[j]]=[X.qs[j],X.qs[i]]; pinta(); });
+        c.querySelector("[data-quita]").onclick=async()=>{ if((q.txt.trim()||q.ops.some(o=>o.trim()))&&!await ask(`¿Eliminar la consigna ${i+1}?`)) return; sucio=true; X.qs.splice(i,1); pinta(); }; }); };
+    pinta();
+    app.querySelector("#ed-t").oninput=e=>{ sucio=true; X.titulo=e.target.value; }; app.querySelector("#ed-m").oninput=e=>{ sucio=true; X.minutos=e.target.value; };
+    app.querySelectorAll("[data-mas]").forEach(b=>b.onclick=()=>{ sucio=true; X.qs.push(preguntaNueva(b.dataset.mas)); pinta(); caja.lastElementChild.querySelector("textarea").focus(); });
+    S.flush=async()=>!sucio||modal("Hay cambios sin guardar en este examen. ¿Salir igual?",[["Salir sin guardar","btn-d",true],["Seguir editando","btn-p",false]]);
+    app.querySelector("#ed-ok").onclick=async ev=>{
+      const mal=(t,i)=>{ say(t).then(()=>{ const c=i==null?null:caja.children[i]; if(c) c.scrollIntoView({block:"center"}); }); }, min=Number(X.minutos), qs=[], campos={};
+      if(!X.titulo.trim()) return mal("Escribí el título del examen."); if(!Number.isInteger(min)||min<1||min>300) return mal("Los minutos tienen que ser un número entero entre 1 y 300."); if(!X.qs.length) return mal("Agregá al menos una consigna.");
+      for(let i=0;i<X.qs.length;i++){ const q=X.qs[i], pts=n2(q.pts), N=`Consigna ${i+1}: `, o={id:q.id,t:q.t,txt:q.txt.trim(),pts};
+        if(!o.txt) return mal(N+"falta escribirla.",i); if(!(pts>0)) return mal(N+"los puntos tienen que ser mayores que cero.",i);
+        if(q.t==="om"){ const l=q.ops.map((t,j)=>({t:t.trim(),j})).filter(x=>x.t), k=l.findIndex(x=>x.j===q.ok); if(l.length<2) return mal(N+"escribí al menos dos opciones.",i); if(k<0) return mal(N+"marcá cuál es la opción correcta.",i); o.ops=l.map(x=>x.t); campos[q.id]={m:"igual",v:LETRAS[k]}; }
+        else if(q.t==="vf"){ if(!q.ok) return mal(N+"marcá si es verdadero o falso.",i); campos[q.id]={m:"igual",v:q.ok}; }
+        else if(q.t==="corta"){ const r=q.acep.split(";").map(x=>x.trim()).filter(x=>exNorm(x)); if(!r.length) return mal(N+"escribí al menos una respuesta que valga.",i); campos[q.id]={m:"txt",v:r.map(exNorm),r:r.join(" / "),orig:r.join("; ")}; }
+        else campos[q.id]={m:"open",modelo:q.modelo.trim()};
+        qs.push(o); }
+      ev.target.disabled=true;
+      try{ const ex=X.ex||"e"+uid();
+        if(X.ex){ const [T,I]=await Promise.all([Store.listTeo(ex),Store.listInt(ex)]); if(Object.keys(I).length||Object.values(T).some(t=>t.estado==="borrador"||t.estado==="entregada")) throw new Error("Un alumno ya empezó este examen. Volvé y usá Duplicar para hacer otra versión."); }
+        await Store.saveExamen(ex,{titulo:X.titulo.trim(),minutos:min,qs}); await Store.saveClave(ex,{examen:ex,campos}); await Store.saveTeo(ex,{custom:true,titulo:X.titulo.trim(),minutos:min,cant:qs.length,...(X.ex?{}:{on:false})});
+        S.flush=null; S.edit=null; await go("teoria"); toast(X.ex?"Examen guardado ✔":"Examen guardado. Habilitalo cuando quieras ✔"); }
+      catch(e){ ev.target.disabled=false; say("No se pudo guardar: "+(e.code==="permission-denied"?"Firebase no dio permiso. Actualizá las reglas de Firestore.":e.message)); } };
+  });
+}
+
+async function renderPrevia(){
+  await cargaEx(S.ex);
+  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px">${exVolver}<span class="small muted">Vista previa: así la ve el alumno. Lo que escribas acá no se guarda.</span><div style="flex:1"></div><button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button></div>${examUI(S.ex,{resp:{},modo:"hacer",nombre:"—",fecha:fmtDate(hoyLocal(Date.now()))})}`,exImprimir);
 }
 
 /* Respuestas correctas, sólo para el entrenador */
 async function renderRespuestas(){
-  const k=await Store.getClave(S.ex); if(!k) return go("teoria");
-  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><span class="small muted"><b>Respuestas correctas.</b> Sólo las ves vos.</span><div style="flex:1"></div><button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button></div>${examUI(S.ex,{resp:exCorrectas(S.ex,k),ro:true,modo:"resultado",nombre:"Hoja de respuestas",fecha:"—"})}`,()=>{ app.querySelector("#ex-print").onclick=()=>window.print(); });
-}
-/* Un intento anterior, guardado al dar otra oportunidad */
-async function renderIntento(){
-  const a=await Store.getAlumno(S.alumnoId), x=((await Store.listInt(S.ex))[S.alumnoId]||[]).find(y=>y.fecha===S.intento); if(!a||!x) return go("teoria");
-  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Intento ${x.teo.intento||1}: ${esc(fullName(a))}</h1></div>
-    ${examUI(S.ex,{resp:x.teo.resp,ro:true,modo:"resultado",marks:x.cor?x.cor.marks:null,nota:x.cor?x.cor.nota:null,nombre:fullName(a),fecha:fmtDate(hoyLocal(x.teo.entregada||x.teo.inicio))})}`);
+  await cargaEx(S.ex); const k=await Store.getClave(S.ex); if(!k) return go("teoria");
+  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px">${exVolver}<span class="small muted"><b>Respuestas correctas.</b> Sólo las ves vos.</span><div style="flex:1"></div><button class="btn btn-n btn-sm" id="ex-print">Imprimir / PDF</button></div>${examUI(S.ex,{resp:exCorrectas(S.ex,k),ro:true,modo:"resultado",nombre:"Hoja de respuestas",fecha:"—"})}`,exImprimir);
 }
 
 async function renderCorregir(){
-  const ex=S.ex,id=S.alumnoId; const [a,t,cor,k]=await Promise.all([Store.getAlumno(id),Store.getTeo(id,ex),corLeer(id,ex),Store.getClave(ex)]);
+  const ex=S.ex,id=S.alumnoId,n=S.intento; await cargaEx(ex); const [a,e,k]=await Promise.all([Store.getAlumno(id),estadoDe(id,ex),Store.getClave(ex)]);
+  const x=e.xs.find(y=>y.n===n), t=x&&!x.curso?x.teo:null, cor=x&&x.cor, ver=cor&&cor.ver||0;
   if(!a||!t) return go("teoria");
   const marks=exMarks(ex,t.resp||{},k,cor&&cor.marks);
-  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Corregir: ${esc(fullName(a))}</h1></div>
+  shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Corregir: ${esc(fullName(a))}, intento ${n}</h1></div>
     <div class="tnote no-print" style="max-width:920px;margin:0 auto 12px">${k?"La app ya corrigió los números y los nombres.":"Falta cargar la clave: por ahora se corrige todo a mano."} Tocá un círculo (✓ ½ ✗) para cambiarlo. En las respuestas para explicar, elegí Bien, Regular o Mal.</div>
     ${examUI(ex,{resp:t.resp,ro:true,modo:"corregir",marks,clave:k,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:null})}
     <label class="f mt" style="max-width:920px;margin-left:auto;margin-right:auto">Comentario para el alumno<textarea id="ex-com" rows="2">${esc(cor&&cor.coment||"")}</textarea></label>
-    <div class="tnote" style="max-width:920px;margin:12px auto 0"><b>Publicar sólo la nota:</b> ve su nota, tu comentario y lo que respondió, sin saber qué estuvo bien o mal. Usalo si le vas a dar otra oportunidad.<br><b>Publicar resultado final:</b> además ve su prueba corregida y la prueba correcta completa, para comparar y guardar.</div>
-    <div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Nota</div><div class="big" id="ex-nota"></div></div><div class="small" id="ex-pend" role="status"></div><div class="sp"></div><button class="btn btn-g btn-sm" id="ex-bor">${cor&&cor.publicada?"Guardar y ocultar nota":"Guardar sin publicar"}</button><button class="btn btn-g" id="ex-pub">Publicar sólo la nota</button><button class="btn btn-p" id="ex-final">Publicar resultado final</button></div>`,()=>{
+    <div class="tnote" style="max-width:920px;margin:12px auto 0">${["El alumno todavía no ve nada de este intento.","El alumno ve la nota de este intento.","El alumno ve la nota y la corrección de este intento."][ver]} También lo podés cambiar con las tildes de la lista.</div>
+    <div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Nota</div><div class="big" id="ex-nota"></div></div><div class="small" id="ex-pend" role="status"></div><div class="sp"></div><button class="btn btn-g btn-sm" id="ex-bor">${ver?"Guardar y ocultar":"Guardar sin mostrar"}</button><button class="btn btn-g" id="ex-pub">Mostrar sólo la nota</button><button class="btn btn-p" id="ex-final">Mostrar nota y corrección</button></div>`,()=>{
     const upd=()=>{ const r=exNota(ex,marks); app.querySelector("#ex-nota").textContent=f2(r.total)+" / 10"; app.querySelector("#ex-pend").textContent=r.pend?`Falta corregir: ${r.pend}`:"Todo corregido ✔"; EXAMENES[ex].qs.forEach(q=>{ app.querySelector("#ex-p"+q.n).textContent=f2(r.q[q.n])+" / "+f2(q.max)+" pt"; }); }; upd();
     app.querySelectorAll("[data-ciclo]").forEach(b=>b.onclick=()=>{ const i=b.dataset.ciclo, m=marks[i]===1?.5:marks[i]===.5?0:1; marks[i]=m; b.className="ex-b "+(m===1?"k1":m===0?"k0":"k5"); b.textContent=m===1?"✓":m===0?"✗":"½"; const tx=m===1?"Bien":m===0?"Mal":"Regular"; b.title=tx+" (tocá para cambiar)"; b.setAttribute("aria-label",tx+". Tocá para cambiar"); upd(); });
     app.querySelectorAll("[data-tres]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ marks[g.dataset.tres]=Number(b.dataset.m); g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); upd(); }));
     const save=async(pub,final=false)=>{ const r=exNota(ex,marks); if(pub&&r.pend){ await say(`Todavía hay ${r.pend} ${r.pend===1?"respuesta":"respuestas"} sin corregir (marcadas con ? o sin elegir Bien, Regular o Mal).`); return; }
       if(final&&!k){ await say("Para mostrar la prueba correcta, primero cargá la clave en Evaluaciones teóricas."); return; }
-      if(final&&!await modal("El alumno va a ver todas las respuestas correctas y podría compartirlas. Conviene hacerlo cuando ya rindieron todos y no le vas a dar otra oportunidad. ¿Publicar el resultado final?",[["Cancelar","btn-g",false],["Publicar resultado final","btn-p",true]])) return;
-      try{ await corGuardar(id,ex,{marks,final,nota:r.total,coment:app.querySelector("#ex-com").value.trim(),publicada:pub,correctas:final?exCorrectas(ex,k):null,fecha:new Date().toISOString()}); toast(final?"Resultado final publicado ✔":pub?"Nota publicada ✔":"Corrección guardada ✔"); go("teoria"); }catch(e){ say("No se pudo guardar: "+e.message); } };
+      if(final&&!await modal("El alumno va a ver todas las respuestas correctas y podría compartirlas. Conviene hacerlo cuando ya rindieron todos. ¿Mostrar la corrección?",[["Cancelar","btn-g",false],["Mostrar","btn-p",true]])) return;
+      try{ await ponCor(id,ex,n,{marks,nota:r.total,coment:app.querySelector("#ex-com").value.trim(),ver:final?2:pub?1:0,fecha:new Date().toISOString()}); toast(final?"El alumno ve la nota y la corrección ✔":pub?"El alumno ve la nota ✔":"Corrección guardada ✔"); go("teoria"); }catch(e){ say("No se pudo guardar: "+e.message); } };
     app.querySelector("#ex-pub").onclick=()=>save(true); app.querySelector("#ex-final").onclick=()=>save(true,true); app.querySelector("#ex-bor").onclick=()=>save(false);
   });
 }
