@@ -329,6 +329,47 @@ label.ex-op:hover{background:#F3F5F8}
   .g4{grid-template-columns:repeat(4,1fr)!important}
   .ficha{grid-template-columns:repeat(4,1fr)!important}
 }
+/* ---------- DNI, extracción, juegos y muro ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dn{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.dn .btn:focus-within{outline:3px solid var(--orange)}
+.dn-v{width:100%;aspect-ratio:1.58;border:2px dashed #B9C6D2;border-radius:12px;background:#F7F9FB;display:flex;align-items:center;justify-content:center;color:var(--ink-2);overflow:hidden}
+.dn-v button{border:0;padding:0;background:none;width:100%;height:100%;cursor:zoom-in}
+.dn-v img{width:100%;height:100%;object-fit:contain;display:block}
+.dn-s{font-weight:700;min-height:20px;margin-top:10px;color:var(--ink-2)}.dn-s.bien{color:#14653A}.dn-s.mal{color:#9B1820}
+.dn-t{margin-top:6px}
+.dn-r{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0;align-items:flex-start}.dn-r img{width:170px;border-radius:8px}
+.sel-c{width:20px;height:20px;accent-color:var(--orange);cursor:pointer}
+.tbl tr.sel td{background:var(--orange-l)}
+.fi .ficha .ancho{grid-column:1/-1}.fi-d{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fi-d img{width:100%;border-radius:8px}
+.ex .ex-p4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.muro{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.muro textarea{resize:vertical}
+.com{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}.com+.com{margin-top:0}
+.com p{margin:6px 0 8px;overflow-wrap:anywhere;white-space:pre-line}
+.reac{display:flex;gap:5px;flex-wrap:wrap}.reac button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 9px;min-height:32px;cursor:pointer;font-size:14px}
+.reac button:hover{border-color:var(--orange)}.reac button.on{background:var(--orange-l);border-color:var(--orange)}
+.rk{list-style:none;margin:0;padding:0}.rk li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px}.rk li:nth-child(odd){background:#F7F9FB}.rk li.yo{background:var(--orange-l);box-shadow:inset 0 0 0 2px var(--orange)}
+.rk-n{width:28px;text-align:center;font-weight:900}
+.jl{display:grid;gap:14px;margin-top:16px}
+.jc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}.jc.off{opacity:.75;border-style:dashed}
+.jc h3{margin-bottom:4px}.jc p{margin:0 0 8px}
+.jc-i svg,.jc-i img{display:block;width:100%;max-height:140px;object-fit:contain}
+.jc svg text,.jq svg text,.ed-q svg text{font-family:inherit;fill:#0E3248}
+.jq-h{margin-bottom:10px}.jq-i{margin:16px auto 0;max-width:400px}.jq-i svg,.jq-i img{display:block;width:100%;max-height:300px;object-fit:contain}
+.jq-p{font-family:inherit;font-size:21px;line-height:1.35;color:var(--navy);margin:18px 0 14px;outline:none}
+.jq-o{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jq-o button{border:2px solid #C9D6E0;background:#fff;border-radius:12px;padding:14px;font-weight:700;font-size:16px;cursor:pointer;min-height:58px;text-align:left}
+@media(hover:hover){.jq-o button:hover:enabled{border-color:var(--orange);background:var(--orange-l)}}
+.jq-o button.bien{background:var(--green);border-color:var(--green);color:#fff}.jq-o button.mal{background:#FDE5E6;border-color:var(--red);color:#9B1820}
+.jq-e{border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:16px}.jq-e>b{font-size:18px}.jq-e.si{background:#E3F4EA;color:#14653A}.jq-e.no{background:#FFF1DC;color:#7A4A05}
+.jq-tot{font-size:46px;font-weight:900;color:var(--orange-d);line-height:1.1}.jq-tot small{font-size:18px}
+#jq-z{outline:none}
+@media(max-width:960px){.jg{grid-template-columns:minmax(0,1fr)}.muro{position:static;max-height:none}}
+@media(max-width:560px){.nav .in{padding:0 4px;gap:0}.nav button{padding:11px 8px;font-size:12px;letter-spacing:0}.jc{grid-template-columns:minmax(0,1fr)}.jq-o{grid-template-columns:minmax(0,1fr)}.jc-i svg,.jc-i img{max-height:110px}}
+@media(max-width:760px){.ex .ex-p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.exn .ex-tb{font-size:11.5px}.exn .ex-tb select,.exn .ex-tb input{min-height:24px}.exn>svg{max-height:300px}.ex .ex-p4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.fi{break-after:page;break-inside:auto!important;border:0}.fi:last-child{break-after:auto}.fi-d img{max-height:75mm;object-fit:contain}}
 </style>
 </head>
 <body>
@@ -574,7 +615,7 @@ const LocalStore={
   async getConfig(){ return conEx({...DEFAULT_CONFIG,...JSON.parse(JSON.stringify(this._load().config))}); },
   async saveConfig(c){ this._load().config=c; this._save(); },
   async changeCoach(user,pass){ const d=this._load(); if(user) d.coach.user=user.trim().toLowerCase(); if(pass){ d.coach.pass=pass; d.coach.propia=true; } this._save(); },
-  async enviarInsc(o){ const id=uid(); this._put("inscripciones",id,{...o,id,creado:Date.now()}); },
+  async enviarInsc(o,id=uid()){ this._put("inscripciones",id,{...o,id,creado:Date.now()}); },
   async listInsc(){ return JSON.parse(JSON.stringify(Object.values(this._load().inscripciones||{}))); },
   async borrarInsc(id){ this._put("inscripciones",id,null); },
   async getAcceso(id){ const a=this._load().alumnos.find(x=>x.id===id); return a&&a.pass||null; },
@@ -611,7 +652,7 @@ const FireStore={
   async logout(){ await this.m.auth.signOut(this.auth); },
   /* accesos/{id}: sólo lo lee el entrenador. Permite mostrar y cambiar la contraseña de un alumno. */
   /* cualquiera puede enviar una inscripción, pero sólo el entrenador puede leerlas */
-  enviarInsc(o){ return this._put("inscripciones",uid()+uid(),{...o,creado:this.m.fs.serverTimestamp()}); },
+  enviarInsc(o,id=uid()+uid()){ return this._put("inscripciones",id,{...o,creado:this.m.fs.serverTimestamp()}); },
   async listInsc(){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,"inscripciones")); return s.docs.map(d=>{ const v=d.data(); return {...v,id:d.id,creado:v.creado&&v.creado.toMillis?v.creado.toMillis():0}; }); },
   borrarInsc(id){ return this.m.fs.deleteDoc(this.m.fs.doc(this.db,"inscripciones",id)); },
   async getAcceso(id){ const x=await this._get("accesos",id); return x?x.pass:null; },
@@ -646,7 +687,9 @@ const FireStore={
   async deleteAlumno(id){ try{ await this._comoAlumno({id},u=>this.m.auth.deleteUser(u)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"accesos",id)); }catch(e){} for(const ex of Object.keys(EXAMENES)) for(const c of ["teoricas","correcciones"]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,c,id+"_"+ex)); for(const ex of Object.keys(EXAMENES)) for(const k of [corId(id,ex),valId(id,ex)]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"claves",k)); for(const ex of Object.keys(EXAMENES)) for(const x of (await this.listInt(ex))[id]||[]) await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"intentos",id+"_"+ex+"_"+x.fecha)); await this.m.fs.deleteDoc(this.m.fs.doc(this.db,"alumnos",id)); },
   async _get(c,k){ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,c,k)); return d.exists()?d.data():null; },
   async _put(c,k,v){ await this.m.fs.setDoc(this.m.fs.doc(this.db,c,k),v); },
-  async _list(c,ex){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)), o={}; s.docs.forEach(d=>{ if(d.id.endsWith("_"+ex)) o[d.id.slice(0,-ex.length-1)]=d.data(); }); return o; },
+  /* mientras se dibuja una pantalla con muchos exámenes, cada colección se lee una sola vez */
+  _lote:null, _docs(c){ const f=()=>this.m.fs.getDocs(this.m.fs.collection(this.db,c)); return this._lote?(this._lote[c]=this._lote[c]||f()):f(); },
+  async _list(c,ex){ const s=await this._docs(c), o={}; s.docs.forEach(d=>{ if(d.id.endsWith("_"+ex)) o[d.id.slice(0,-ex.length-1)]=d.data(); }); return o; },
   /* las horas las pone el servidor: cambiar el reloj del celular no da más tiempo */
   _ms(v){ if(v) ["inicio","visto","entregada"].forEach(k=>{ if(v[k]&&v[k].toMillis) v[k]=v[k].toMillis(); }); return v; },
   _ref(id,ex){ return this.m.fs.doc(this.db,"teoricas",id+"_"+ex); },
@@ -657,7 +700,7 @@ const FireStore={
   async guardarTeo(id,ex,resp,fin){ await this.m.fs.updateDoc(this._ref(id,ex),{resp,...(fin?{estado:"entregada",entregada:this.m.fs.serverTimestamp()}:{})}); },
   permitirTeo(id,ex,v){ return this._put("teoricas",id+"_"+ex,v); },
   saveInt(id,ex,v){ return this._put("intentos",id+"_"+ex+"_"+v.fecha,v); },
-  async listInt(ex){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,"intentos")); return agrupaInt(s.docs.map(d=>d.data()),ex); },
+  async listInt(ex){ const s=await this._docs("intentos"); return agrupaInt(s.docs.map(d=>d.data()),ex); },
   async getCor(id,ex){ try{ return await this._get("correcciones",id+"_"+ex); }catch(e){ if(e.code==="permission-denied") return null; throw e; } }, /* sin permiso = nota todavía no publicada */
   saveCor(id,ex,v){ return this._put("correcciones",id+"_"+ex,v); }, delCor(id,ex){ return this.m.fs.deleteDoc(this.m.fs.doc(this.db,"correcciones",id+"_"+ex)); }, listCor(ex){ return this._list("correcciones",ex); },
   getClave(ex){ return this._get("claves",ex); }, saveClave(ex,v){ return this._put("claves",ex,v); },
@@ -669,16 +712,16 @@ const FireStore={
   saveTeo(ex,v){ return this.m.fs.setDoc(this.m.fs.doc(this.db,"config","general"),{teo:{[ex]:v||this.m.fs.deleteField()}},{merge:true}); },
   async getConfig(){ try{ const d=await this.m.fs.getDoc(this.m.fs.doc(this.db,"config","general")); return conEx({...DEFAULT_CONFIG,...(d.exists()?d.data():{})}); }catch(e){ return {...DEFAULT_CONFIG,...S.config}; } },
   async saveConfig(c){ const {teo,...r}=c; await this.m.fs.setDoc(this.m.fs.doc(this.db,"config","general"),r,{merge:true}); },
-  async exportAll(){ const al=await this.listAlumnos(); const extra={}; for(const c of ["teoricas","correcciones","claves","intentos","examenes"]){ let q; try{ q=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)); }catch(e){ if(c==="examenes") continue; throw e; } extra[c]={}; q.docs.forEach(d=>{ extra[c][d.id]=d.data(); }); } return JSON.stringify({config:await this.getConfig(),alumnos:al,...extra},null,2); }
+  async exportAll(){ const al=await this.listAlumnos(); const extra={}; for(const c of ["teoricas","correcciones","claves","intentos","examenes","dni","juegos","puntajes","muro"]){ let q; try{ q=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)); }catch(e){ if(["examenes","dni","juegos","puntajes","muro"].includes(c)) continue; throw e; } extra[c]={}; q.docs.forEach(d=>{ extra[c][d.id]=d.data(); }); } return JSON.stringify({config:await this.getConfig(),alumnos:al,...extra},null,2); }
 };
 
 const Store = FIREBASE_CONFIG ? FireStore : LocalStore;
 
 /* ===================== Estado y navegación ===================== */
-const S={session:null,view:"login",config:{...DEFAULT_CONFIG},alumnoId:null,mes:"dic",charts:[],q:""};
+const S={sel:new Set(),session:null,view:"login",config:{...DEFAULT_CONFIG},alumnoId:null,mes:"dic",charts:[],q:""};
 const app=document.getElementById("app");
 
-async function soltar(){ if(S.flush){ if(await S.flush()===false) return false; S.flush=null; S.oculta=null; } clearInterval(S.reloj); S.tic=null; return true; }
+async function soltar(){ if(S.flush){ if(await S.flush()===false) return false; S.flush=null; S.oculta=null; } if(S.callar){ S.callar(); S.callar=null; } clearInterval(S.reloj); S.tic=null; return true; }
 function destroyCharts(){ S.charts.forEach(c=>{try{c.destroy()}catch(e){}}); S.charts=[]; }
 async function go(view,params={}){ if(!await soltar()) return; Object.assign(S,params); S.view=view; await render(); window.scrollTo({top:0}); }
 
@@ -687,6 +730,7 @@ async function render(){
   if(!S.session){ if((S.insc||location.hash==="#inscripcion")&&!(Store.mode==="local"&&!LocalStore._load().coach)) return renderInscripcion(); return renderLogin(); }
   if(Store.mode==="local"&&S.session.role==="coach"&&!LocalStore.coachPropia()) return renderPrimera(true);
   if(S.view==="teoria") return renderTeoria();
+  if(S.view==="juegos"||S.view==="jugar") return conAviso(S.view==="juegos"?renderJuegos:renderJugar,"home");
   if(S.session.role==="alumno"&&(S.view==="examen"||S.view==="resultado")) return conAviso(S.view==="examen"?renderExamen:renderResultado);
   if(S.session.role==="alumno"){ const a=await Store.getAlumno(S.session.id); return shell(a?teoCta()+reportHTML(a,false):`<div class="card empty">No se encontró tu ficha. Consultá con tu entrenador.</div>`, ()=>a&&mountReportCharts(a)); }
   switch(S.view){
@@ -697,17 +741,19 @@ async function render(){
     case "previa": return conAviso(renderPrevia);
     case "editor": return renderEditor();
     case "corregir": return conAviso(renderCorregir);
+    case "juegoed": return renderJuegoEd();
+    case "fichas": return renderFichas();
     case "respuestas": return conAviso(renderRespuestas);
     case "config": return renderConfig();
     default: return renderHome();
   }
 }
 
-async function conAviso(f){ try{ await f(); }catch(e){ await say("No se pudo abrir: "+(e.code==="permission-denied"?"Firebase no dio permiso. Si recién se agregaron exámenes, hay que actualizar las reglas de Firestore.":e.message)); go("teoria"); } }
+async function conAviso(f,vuelve="teoria"){ try{ await f(); }catch(e){ await say("No se pudo abrir: "+(e.code==="permission-denied"?"Firebase no dio permiso. Si recién se agregaron exámenes, hay que actualizar las reglas de Firestore.":e.message)); go(vuelve); } }
 
 function shell(content,after){
   const coach=S.session.role==="coach";
-  const tab=(v,l)=>`<button class="${S.view===v||(v==='home'&&['alumno','eval','report'].includes(S.view))||(v==='teoria'&&['examen','resultado','previa','corregir','respuestas','editor'].includes(S.view))?'on':''}" data-go="${v}">${l}</button>`;
+  const tab=(v,l)=>`<button class="${S.view===v||(v==='home'&&['alumno','eval','report','fichas'].includes(S.view))||(v==='juegos'&&['jugar','juegoed'].includes(S.view))||(v==='teoria'&&['examen','resultado','previa','corregir','respuestas','editor'].includes(S.view))?'on':''}" data-go="${v}">${l}</button>`;
   app.innerHTML=`
   <header class="topbar"><div class="in">
     <img src="${LOGO}" alt="Campus OPK">
@@ -716,12 +762,12 @@ function shell(content,after){
     <div class="who">${coach?`<b>${esc(S.config.entrenador)}</b>Entrenador`:`<b id="who-name">Alumno</b>Acceso de consulta`}</div>
     <button class="tb-btn" id="logout">Salir</button>
   </div></header>
-  <nav class="nav"><div class="in">${tab("home",coach?"Alumnos":"Mi planilla")}${tab("teoria","Evaluaciones teóricas")}${coach?tab("config","Configuración"):""}</div></nav>
+  <nav class="nav"><div class="in">${tab("home",coach?"Alumnos":"Mi planilla")}${tab("teoria","Evaluaciones teóricas")}${tab("juegos","Juegos")}${coach?tab("config","Configuración"):""}</div></nav>
   <main>
     ${Store.mode==="local"?`<div class="demo-banner no-print"><b>Modo demostración:</b> los datos quedan en este navegador hasta publicar la app (ver guía).</div>`:""}
     ${content}
   </main>`;
-  app.querySelector("#logout").onclick=async()=>{ if(!await soltar()) return; await Store.logout(); S.session=null; render(); };
+  app.querySelector("#logout").onclick=async()=>{ if(!await soltar()) return; await Store.logout(); S.sel.clear(); S.fichas=null; S.session=null; render(); };
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   if(after) after();
 }
@@ -786,7 +832,8 @@ async function renderHome(){
     const cells=MESES.map(m=>{ const r=res(a,m.k);
       return `<td class="num"><button class="cell-btn ${r?"":"new"}" data-evm="${a.id}|${m.k}" title="${r?"Editar":"Cargar"} test de ${m.n}">${r?`<b>${f1(r.total)}</b><span class="small muted">/${r.max}</span> <span class="ed">Editar</span>`:"+ Cargar"}</button></td>`; }).join("");
     const le=lastEval(a);
-    return `<tr>
+    return `<tr class="${S.sel.has(a.id)?"sel":""}">
+      <td><input type="checkbox" class="sel-c" data-sel="${a.id}" ${S.sel.has(a.id)?"checked":""} aria-label="Tildar a ${esc(fullName(a))}"></td>
       <td><div class="row" style="flex-wrap:nowrap"><span class="avatar">${esc(initials(a))}</span><div><b>${esc(fullName(a))}</b><div class="small muted">@${esc(a.usuario)} </div><div style="margin-top:3px">${sexPill(a)}</div>${faltan(a).length?`<button class="mlink" style="margin-top:2px;text-align:left" data-ed="${a.id}">${faltan(a).length>3?`Faltan ${faltan(a).length} datos`:"Falta: "+faltan(a).join(", ")}</button>`:""}</div></div></td>
       ${cells}
       <td>${le?pill(le.r.pct):pill(null)}</td>
@@ -799,7 +846,7 @@ async function renderHome(){
   shell(`
     <div class="row" style="justify-content:space-between;margin-bottom:14px">
       <div><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Mis alumnos</h1><div class="muted small">${esc(S.config.temporada)}</div></div>
-      <div class="row"><label class="btn btn-g">Importar alumnos<input type="file" id="impal" accept=".json,application/json" hidden></label><button class="btn btn-p" id="nuevo">+ Nuevo alumno</button></div>
+      <div class="row"><label class="btn btn-g">Importar alumnos o DNI<input type="file" id="impal" accept=".json,application/json" hidden></label><button class="btn btn-p" id="nuevo">+ Nuevo alumno</button></div>
     </div>
     ${pend}
     <div class="grid g3">
@@ -808,15 +855,18 @@ async function renderHome(){
       <div class="kpi"><div class="k">Promedio del grupo</div><div class="v">${lastAvgM?f1(avg[lastAvgM.k]):"—"}<small> %</small></div><div class="s">${lastAvgM?lastAvgM.n:"Sin datos todavía"}</div></div>
     </div>
     <div class="card mt">
-      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Alumnos y tests</h3><input class="search" id="q" placeholder="Buscar alumno" value="${esc(S.q)}"></div>
-      <div class="small muted" style="margin-bottom:8px">Tocá el puntaje de un mes para <b>editar</b> ese test, o “+ Cargar” para tomarlo.</div>
-      ${al.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alumno</th>${MESES.map(m=>`<th class="num">${m.n}</th>`).join("")}<th>Nivel</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">Sin resultados</td></tr>`}</tbody></table></div>`
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Alumnos y tests</h3><span class="sp"></span><button class="btn btn-n btn-sm" id="extraer"></button><input class="search" id="q" placeholder="Buscar alumno" value="${esc(S.q)}"></div>
+      <div class="small muted" style="margin-bottom:8px">Tocá el puntaje de un mes para <b>editar</b> ese test, o “+ Cargar” para tomarlo. Para <b>extraer información</b>, tildá uno, varios o todos.</div>
+      ${al.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th><input type="checkbox" class="sel-c" id="sel-t" aria-label="Tildar a todos"></th><th>Alumno</th>${MESES.map(m=>`<th class="num">${m.n}</th>`).join("")}<th>Nivel</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="7" class="empty">Sin resultados</td></tr>`}</tbody></table></div>`
       :`<div class="empty">Todavía no cargaste alumnos.<br><br><button class="btn btn-p" id="nuevo2">+ Crear el primero</button></div>`}
     </div>`,()=>{
       const n=()=>go("alumno",{alumnoId:null,inscId:null});
       app.querySelectorAll("[data-insc]").forEach(b=>b.onclick=()=>go("alumno",{alumnoId:null,inscId:b.dataset.insc}));
       const lk=app.querySelector("#in-link"); if(lk) lk.onclick=async()=>toast(await copiar(location.origin+location.pathname+"#inscripcion")?"Enlace copiado ✔":"No se pudo copiar");
       app.querySelector("#impal").onchange=e=>{ const f=e.target.files[0]; if(f) importarAlumnos(f).finally(()=>{ e.target.value=""; }); };
+      S.sel.forEach(id=>{ if(!al.some(a=>a.id===id)) S.sel.delete(id); });
+      const cs=[...app.querySelectorAll("[data-sel]")], ct=app.querySelector("#sel-t"), bx=app.querySelector("#extraer"), mira=()=>{ cs.forEach(c=>{ c.checked=S.sel.has(c.dataset.sel); c.closest("tr").classList.toggle("sel",c.checked); }); const n=cs.filter(c=>c.checked).length; if(ct){ ct.checked=!!n&&n===cs.length; ct.indeterminate=n>0&&n<cs.length; } bx.textContent=`Extraer información (${S.sel.size||"todos"})`; };
+      cs.forEach(c=>c.onchange=()=>{ c.checked?S.sel.add(c.dataset.sel):S.sel.delete(c.dataset.sel); mira(); }); if(ct) ct.onchange=()=>{ cs.forEach(c=>ct.checked?S.sel.add(c.dataset.sel):S.sel.delete(c.dataset.sel)); mira(); }; mira(); bx.onclick=()=>extraer([...S.sel]);
       app.querySelector("#nuevo").onclick=n; const n2=app.querySelector("#nuevo2"); if(n2) n2.onclick=n;
       const qi=app.querySelector("#q"); if(qi){ qi.oninput=()=>{ S.q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(async()=>{ await renderHome(); const x=app.querySelector("#q"); x.focus(); x.setSelectionRange(x.value.length,x.value.length); },250); }; }
       app.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>go("report",{alumnoId:b.dataset.rep}));
@@ -855,10 +905,11 @@ async function verAcceso(id){ const a=await Store.getAlumno(id); let p=null,av="
 const FICHA=[["institucion","Se inscribe en"],["domicilio","Domicilio"],["telEmergencia","Teléfono de emergencia"],["obraSocial","Obra social"],["salud","Salud"],["fortalezas","Fortalezas y debilidades"],["motivacion","Qué lo o la motiva"]];
 const DATOS=["nombre","apellido","sexo","dni","nacimiento","telefono","email","inicio","objetivo",...FICHA.map(f=>f[0])];
 const FALTA=[["sexo","varón o mujer"],["dni","DNI"],["nacimiento","fecha de nacimiento"],["telefono","teléfono"],["telEmergencia","teléfono de emergencia"],["domicilio","domicilio"],["obraSocial","obra social"],["salud","salud"]];
-const faltan=a=>FALTA.filter(([k])=>!String(a[k]||"").trim()).map(x=>x[1]);
+const faltan=a=>[...FALTA.filter(([k])=>!String(a[k]||"").trim()).map(x=>x[1]),...(a.dniFoto?[]:["foto del DNI"])];
 const mismoAlumno=(a,b)=>sinTilde(fullName(a))===sinTilde(fullName(b))||(!!a.email&&!!b.email&&a.email.trim().toLowerCase()===b.email.trim().toLowerCase());
 async function importarAlumnos(file){
   let d; try{ d=JSON.parse(await file.text()); }catch(e){} 
+  if(d&&d.tipo==="dni-campus-opk"&&Array.isArray(d.dnis)) return importarDni(d);
   if(!d||d.tipo!=="alumnos-campus-opk"||!Array.isArray(d.alumnos)) return say("Ese archivo no es una lista de alumnos de Campus OPK.");
   const lista=d.alumnos.map(x=>{ const o={}; DATOS.forEach(k=>{ if(typeof x[k]==="string"&&x[k].trim()) o[k]=x[k].trim(); }); return o; }).filter(o=>o.nombre&&o.apellido);
   const ya=await Store.listAlumnos(), nuevos=lista.filter(o=>!ya.some(y=>mismoAlumno(o,y)));
@@ -893,7 +944,8 @@ function renderInscripcion(){
   <main style="max-width:860px"><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Inscripción</h1>
     <p class="muted" style="margin:4px 0 14px">Completá tus datos. Tu profesor los revisa y después te manda tu usuario y contraseña.</p>
     ${Store.mode==="local"?`<div class="demo-banner"><b>Modo demostración:</b> esta inscripción queda sólo en este navegador. Tu profesor no la va a recibir hasta que publique la app.</div>`:""}
-    <form class="card" id="inf"><h3>Tus datos</h3>
+    <form class="card" id="inf"><h3>1. Foto de tu DNI</h3><p class="muted" style="margin:0 0 12px">Subí el frente y el dorso. Leemos los datos y completamos el formulario por vos. Sacá la foto con buena luz, de cerca y sin reflejos.</p><div id="in-dni"></div>
+      <h3 class="mt">2. Tus datos</h3>
       <div class="grid g2">${c("nombre","Nombre",'autocomplete="given-name"')}${c("apellido","Apellido",'autocomplete="family-name"')}
         <label class="f">Varón o mujer<select name="sexo" required><option value="">Elegir…</option><option value="M">Varón</option><option value="F">Mujer</option></select><span class="small" style="text-transform:none;font-weight:500;letter-spacing:0">Define la tabla de puntajes de los tests del ingreso.</span></label>
         ${c("dni","DNI",'inputmode="numeric"',"Sólo números, sin puntos.")}
@@ -901,20 +953,22 @@ function renderInscripcion(){
         ${c("telefono","Tu celular (WhatsApp)",'type="tel" autocomplete="tel"',"Sin 0 ni 15. Ejemplo: 2644123456. Ahí te llega el acceso.")}
         ${c("email","Correo electrónico",'type="email" autocomplete="email"')}
         ${c("institucion","¿En qué institución te inscribís?","","Ejemplo: ISEF.")}</div>
-      <h3 class="mt">Contacto y salud</h3>
+      <h3 class="mt">3. Contacto y salud</h3>
       <div class="grid g2">${c("domicilio","Domicilio")}${c("telEmergencia","Teléfono de un familiar (emergencias)",'type="tel"')}${c("obraSocial","Obra social","","Si no tenés, escribí: no tengo.")}</div>
       <label class="f mt">Salud: enfermedades, alergias, lesiones o medicación<textarea name="salud" rows="3" required maxlength="1000" placeholder="Si no tenés nada, escribí: estoy sano o sana"></textarea></label>
-      <h3 class="mt">Sobre vos (opcional)</h3>
+      <h3 class="mt">4. Sobre vos (opcional)</h3>
       <div class="grid g2"><label class="f">Tus fortalezas y debilidades<textarea name="fortalezas" rows="3" maxlength="1000"></textarea></label><label class="f">¿Qué te motiva?<textarea name="motivacion" rows="3" maxlength="1000"></textarea></label></div>
-      <label class="chk mt" style="align-items:flex-start"><input type="checkbox" name="acepto" required style="flex:none"> <span>Acepto que Campus OPK use estos datos, incluidos los de salud, sólo para mi preparación. Si soy menor de edad, mi madre, padre o tutor está de acuerdo.</span></label>
+      <label class="chk mt" style="align-items:flex-start"><input type="checkbox" name="acepto" required style="flex:none"> <span>Acepto que Campus OPK use estos datos, incluidos los de salud y las fotos de mi DNI, sólo para mi preparación. Si soy menor de edad, mi madre, padre o tutor está de acuerdo.</span></label>
       <div class="err mt" id="inerr" role="alert"></div>
       <button class="btn btn-p" id="in-e" style="font-size:16px;padding:13px 22px">Enviar inscripción</button>
     </form></main>`;
   window.scrollTo(0,0);
   app.querySelector("#in-v").onclick=salirInscripcion;
+  const dn=dniUI(app.querySelector("#in-dni"),app.querySelector("#inf"));
   app.querySelector("#inf").onsubmit=async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)), o={}, bt=app.querySelector("#in-e"); INSC.forEach(k=>o[k]=String(f[k]||"").trim());
     o.dni=digitos(o.dni); o.telefono=digitos(o.telefono); const ed=age(o.nacimiento);
     const er=(k,t)=>{ app.querySelector("#inerr").textContent=t; const x=e.target.elements[k]; if(x) x.focus(); };
+    if(!dn.fotos.frente||!dn.fotos.dorso){ er("",`Falta la foto del ${dn.fotos.frente?"dorso":"frente"} de tu DNI.`); return app.querySelector(`#in-dni [data-df="${dn.fotos.frente?"dorso":"frente"}"]`).focus(); }
     if(!o.nombre||!o.apellido) return er("nombre","Completá tu nombre y apellido.");
     if(![7,8].includes(o.dni.length)) return er("dni","Revisá el DNI: tiene que tener 7 u 8 números.");
     if(!(ed>=12&&ed<=90)) return er("nacimiento","Revisá la fecha de nacimiento.");
@@ -922,8 +976,10 @@ function renderInscripcion(){
     if(digitos(o.telEmergencia).length<6) return er("telEmergencia","Revisá el teléfono de emergencia.");
     if(!o.salud) return er("salud","Completá el dato de salud. Si no tenés nada, escribí: estoy sano o sana.");
     app.querySelector("#inerr").textContent=""; bt.disabled=true; bt.textContent="Enviando…";
-    try{ await Store.enviarInsc(o); }catch(x){ bt.disabled=false; bt.textContent="Enviar inscripción"; return er("","No se pudo enviar. Revisá tu conexión y probá de nuevo: tus datos siguen en pantalla."); }
-    app.innerHTML=`<div class="login-wrap"><div class="login"><div class="hd"><img src="${LOGO}" alt="Campus OPK"><h1>¡Inscripción enviada!</h1></div><div class="bd" style="text-align:center"><p style="margin:0 0 16px">Gracias, ${esc(o.nombre)}. Tu profesor va a revisar tus datos y te va a mandar tu usuario y contraseña por WhatsApp al ${esc(o.telefono)}.</p><button class="btn btn-p" id="in-ok">Volver al inicio</button></div></div></div>`;
+    /* la foto va aparte de los datos. Si las reglas de Firestore todavía no la aceptan, la inscripción se envía igual */
+    let sinFoto=false; const nid=uid()+uid();
+    try{ try{ await Store.saveDni(nid,dn.fotos); }catch(x){ if(x.code!=="permission-denied") throw x; sinFoto=true; } await Store.enviarInsc(o,nid); }catch(x){ bt.disabled=false; bt.textContent="Enviar inscripción"; return er("","No se pudo enviar. Revisá tu conexión y probá de nuevo: tus datos siguen en pantalla."); }
+    app.innerHTML=`<div class="login-wrap"><div class="login"><div class="hd"><img src="${LOGO}" alt="Campus OPK"><h1>¡Inscripción enviada!</h1></div><div class="bd" style="text-align:center"><p style="margin:0 0 16px">Gracias, ${esc(o.nombre)}. Tu profesor va a revisar tus datos y te va a mandar tu usuario y contraseña por WhatsApp al ${esc(o.telefono)}.</p>${sinFoto?`<p class="tnote" style="margin:0 0 16px">Tus datos llegaron, pero las fotos del DNI no. Mandáselas a tu profesor por WhatsApp.</p>`:""}<button class="btn btn-p" id="in-ok">Volver al inicio</button></div></div></div>`;
     window.scrollTo(0,0); app.querySelector("#in-ok").onclick=salirInscripcion; };
 }
 /* Lista de pendientes en el panel del entrenador */
@@ -932,20 +988,22 @@ async function pendientesHTML(al){ let xs=[]; try{ xs=await Store.listInsc(); }c
   if(!xs.length) return link?`<div class="row" style="margin-bottom:14px">${link}</div>`:"";
   return `<div class="card" style="margin-bottom:16px;border:2px solid var(--orange)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Inscripciones para revisar (${xs.length})</h3>${link}</div>
     ${xs.sort((a,b)=>a.creado-b.creado).map(x=>`<div class="row" style="border-top:1px solid var(--line);padding:10px 0;margin-top:10px"><div style="flex:1;min-width:190px"><b>${esc(fullName(x))}</b> ${sexPill(x)}<div class="small muted">DNI ${esc(x.dni)} · Se inscribió el ${fmtDate(hoyLocal(x.creado))}${al.some(y=>mismoAlumno(x,y))?" · <b>Ya está en tu lista</b>":""}</div></div><button class="btn btn-p btn-sm" data-insc="${esc(x.id)}">Revisar</button></div>`).join("")}</div>`; }
-async function completarExistente(insc,y){ const n={...y}; INSC.forEach(k=>{ if(insc[k]&&!String(n[k]||"").trim()) n[k]=insc[k]; }); await Store.saveAlumno(n); await Store.borrarInsc(insc.id); }
+async function pasaDni(de,a){ const f=await Store.getDni(de); if(!f) return false; await Store.saveDni(a,f); await Store.delDni(de); return true; }
+async function completarExistente(insc,y){ const n={...y}; try{ if(await pasaDni(insc.id,y.id)) n.dniFoto=true; }catch(e){} INSC.forEach(k=>{ if(insc[k]&&!String(n[k]||"").trim()) n[k]=insc[k]; }); await Store.saveAlumno(n); await Store.borrarInsc(insc.id); }
 
 /* ===================== Alta / edición de alumno ===================== */
 async function renderAlumnoForm(){
   const insc=!S.alumnoId&&S.inscId?(await Store.listInsc()).find(x=>x.id===S.inscId):null, igual=insc?(await Store.listAlumnos()).find(y=>mismoAlumno(insc,y)):null;
   if(!S.alumnoId&&S.inscId&&!insc) return go("home",{inscId:null});
   const a=S.alumnoId?await Store.getAlumno(S.alumnoId):{sexo:"",inicio:new Date().toISOString().slice(0,10),objetivo:"Ingreso a Educación Física 2027",...(insc?Object.fromEntries(INSC.map(k=>[k,insc[k]||""])):{})};
-  const nuevo=!a.id, fb=Store.mode==="firebase";
+  const nuevo=!a.id, fb=Store.mode==="firebase"; let dn0=null,dnErr=false; try{ if(a.id||insc) dn0=await Store.getDni(a.id||insc.id); }catch(e){ dnErr=true; }
   shell(`
     <div class="row" style="margin-bottom:14px"><button class="btn btn-g btn-sm" data-go="home">← Volver</button><h1 style="font-size:24px;text-transform:uppercase;color:var(--navy)">${insc?"Revisar inscripción":nuevo?"Nuevo alumno":"Editar alumno"}</h1></div>
     ${insc?`<div class="tnote" style="margin-bottom:12px"><b>${esc(fullName(insc))} se inscribió el ${fmtDate(hoyLocal(insc.creado))}.</b> Revisá los datos y corregí lo que haga falta. Todavía no puede entrar.</div>`:""}
     ${igual?`<div class="teo-cta"><div><b>${esc(fullName(igual))} ya está en tu lista.</b><br><span class="small">Podés usar esta inscripción para completar los datos que le faltan, sin crear otro usuario.</span></div><button class="btn btn-p" id="in-comp">Completar sus datos</button></div>`:""}
     <form id="af" class="card">
-      <h3>Datos personales</h3>
+      <h3>DNI</h3><div id="af-dni"></div><button type="button" class="btn btn-g btn-sm" id="af-lee" style="margin-top:8px">Leer el DNI y comparar</button>
+      <h3 class="mt">Datos personales</h3>
       <div class="grid g3">
         <label class="f">Nombre<input name="nombre" required value="${esc(a.nombre)}"></label>
         <label class="f">Apellido<input name="apellido" required value="${esc(a.apellido)}"></label>
@@ -974,7 +1032,9 @@ async function renderAlumnoForm(){
         ${insc?`<button type="button" class="btn btn-d" id="in-rech">Rechazar inscripción</button>`:nuevo?"":`<button type="button" class="btn btn-d" id="del">Eliminar alumno</button>`}
       </div>
     </form>`,()=>{
-      const tomados=new Set(), F=app.querySelector("#af");
+      const tomados=new Set(), F=app.querySelector("#af"), dn=dniUI(app.querySelector("#af-dni"),F,dn0,true), lb=app.querySelector("#af-lee");
+      if(dnErr) app.querySelector("#af-dni [data-ds]").textContent="No se pudieron leer las fotos. Revisá la conexión y que las reglas de Firestore estén actualizadas.";
+      lb.onclick=()=>dn.hay()?dn.leer():say("Primero subí la foto del DNI."); if(insc&&dn.hay()) dn.leer();
       const completar=async todo=>{ const u=F.elements.usuario,p=F.elements.pass; if(todo||!u.value.trim()){ const us=new Set((await Store.listAlumnos()).map(x=>(x.usuario||"").toLowerCase())); tomados.forEach(x=>us.add(x)); if(Store.mode==="local") us.add(LocalStore.coachUser().toLowerCase()); u.value=genUsuario(F.elements.nombre.value,F.elements.apellido.value,us); } if(todo||!p.value) p.value=genClave(); };
       const gb=app.querySelector("#gen"); if(gb) gb.onclick=async()=>{ if(!F.elements.nombre.value.trim()||!F.elements.apellido.value.trim()){ app.querySelector("#aerr").textContent="Completá primero el nombre y el apellido."; F.elements.nombre.focus(); return; } app.querySelector("#aerr").textContent=""; try{ await completar(true); }catch(x){ app.querySelector("#aerr").textContent="No se pudo generar. Revisá tu conexión."; } };
       const ab=app.querySelector("#acc"); if(ab) ab.onclick=()=>verAcceso(a.id);
@@ -987,14 +1047,15 @@ async function renderAlumnoForm(){
           const f=Object.fromEntries(new FormData(e.target)); const pass=f.pass; delete f.pass;
           const s=await Store.saveAlumno({...a,...f},pass); let av="";
           if(nuevo){ try{ await Store.guardarAcceso(s,pass); }catch(x){ av="El alumno se creó, pero la contraseña no quedó guardada en tu panel. Anotala ahora y actualizá las reglas de Firestore."; } }
+          if(dn.hay()&&(dn.cambio()||insc)){ try{ await Store.saveDni(s.id,dn.fotos); if(!s.dniFoto){ s.dniFoto=true; await Store.saveAlumno(s); } if(insc) await Store.delDni(insc.id); }catch(x){ av+=" Las fotos del DNI no se pudieron guardar. Actualizá las reglas de Firestore y subilas de nuevo."; } }
           if(insc){ try{ await Store.borrarInsc(insc.id); }catch(x){ av+=" La inscripción no se pudo sacar de la lista: rechazala después."; } }
           await go("home",{alumnoId:s.id,inscId:null});
-          if(nuevo) await tarjetaAcceso(s,pass,insc?"Inscripción aprobada":"Alumno creado",av); else toast("Cambios guardados ✔");
+          if(nuevo) await tarjetaAcceso(s,pass,insc?"Inscripción aprobada":"Alumno creado",av); else if(av) await say(av.trim()); else toast("Cambios guardados ✔");
         }catch(x){ if(nuevo&&x.message==="Ese usuario ya existe") tomados.add(app.querySelector("[name=usuario]").value.trim().toLowerCase()); app.querySelector("#aerr").textContent=x.message+(x.message==="Ese usuario ya existe"&&nuevo?". Tocá “Generar usuario y contraseña” para probar con otro.":""); bt.disabled=false; }
       };
-      const rc=app.querySelector("#in-rech"); if(rc) rc.onclick=async()=>{ if(!await ask(`¿Rechazar la inscripción de ${fullName(insc)}? Sus datos se borran.`)) return; try{ await Store.borrarInsc(insc.id); toast("Inscripción rechazada"); go("home",{inscId:null}); }catch(x){ say("No se pudo borrar: "+x.message); } };
+      const rc=app.querySelector("#in-rech"); if(rc) rc.onclick=async()=>{ if(!await ask(`¿Rechazar la inscripción de ${fullName(insc)}? Sus datos se borran.`)) return; try{ try{ await Store.delDni(insc.id); }catch(e){} await Store.borrarInsc(insc.id); toast("Inscripción rechazada"); go("home",{inscId:null}); }catch(x){ say("No se pudo borrar: "+x.message); } };
       const cm=app.querySelector("#in-comp"); if(cm) cm.onclick=async()=>{ cm.disabled=true; try{ await completarExistente(insc,igual); await go("home",{inscId:null}); toast("Datos completados ✔"); await verAcceso(igual.id); }catch(x){ cm.disabled=false; say("No se pudo guardar: "+x.message); } };
-      const d=app.querySelector("#del"); if(d) d.onclick=async()=>{ if(!await ask(`¿Eliminar a ${fullName(a)} y todas sus evaluaciones? No se puede deshacer.`)) return; await Store.deleteAlumno(a.id); toast("Alumno eliminado"); go("home"); };
+      const d=app.querySelector("#del"); if(d) d.onclick=async()=>{ if(!await ask(`¿Eliminar a ${fullName(a)} y todas sus evaluaciones? No se puede deshacer.`)) return; await limpiaExtra(a.id); await Store.deleteAlumno(a.id); toast("Alumno eliminado"); go("home"); };
     });
 }
 
@@ -1308,6 +1369,211 @@ function examT1(u){
   </div>`;
 }
 
+/* ===================== Láminas de los sistemas =====================
+   m = partes señaladas: [x,y del círculo, x,y de la parte]. En los exámenes llevan número; en los juegos, un signo "?". */
+const _N="#0E3248";
+const _musc=(d,c,w)=>`<path d="${d}" fill="none" stroke="${_N}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const _fle=(x1,y1,x2,y2,c,w=5)=>{ const a=Math.atan2(y2-y1,x2-x1), h=w*2.6, bx=x2-Math.cos(a)*h, by=y2-Math.sin(a)*h, p=(k,s)=>`${(bx+Math.cos(a+s*Math.PI/2)*k).toFixed(1)} ${(by+Math.sin(a+s*Math.PI/2)*k).toFixed(1)}`; return `<path d="M${x1} ${y1}L${bx.toFixed(1)} ${by.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${p(h*.72,1)}L${p(h*.72,-1)}Z" fill="${c}"/>`; };
+const _tx=(x,y,t,z=15,a="middle")=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" text-anchor="${a}">${t}</text>`;
+const _torso=`<path d="M136 20C142 6 160 0 178 2C204 4 218 22 216 46C215 62 210 70 206 80C205 92 210 98 226 102C262 108 290 116 298 146L306 262H286M136 20C131 30 130 36 128 42L118 56C116 60 120 62 126 62L125 70L128 76L127 88C130 96 142 94 152 93C154 102 150 104 134 107C96 112 66 120 58 150L50 262H70" fill="#FCE9D8" stroke="${_N}" stroke-width="2" stroke-linejoin="round"/>`;
+const _alv=(x,y,r)=>[[0,0],[-1.5,-.7],[1.5,-.6],[-1.2,1.1],[1.1,1.2],[0,-1.6],[0,2]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${r*1.05}" fill="#F7B8B0" stroke="${_N}" stroke-width="1.5"/>`).join("");
+const _torax=(x,ins)=>{ const w=ins?58:47, y=ins?142:122; return `<path d="M${x-w-10} 44C${x-w-22} 90 ${x-w-18} 130 ${x-w-14} 162H${x+w+14}C${x+w+18} 130 ${x+w+22} 90 ${x+w+10} 44C${x+40} 30 ${x+12} 30 ${x+9} 22V8H${x-9}V22C${x-12} 30 ${x-40} 30 ${x-w-10} 44Z" fill="#FCE9D8" stroke="${_N}" stroke-width="2"/><path d="M${x} 10V56M${x} 54L${x-16} 66M${x} 54L${x+16} 66" stroke="${_N}" stroke-width="7"/><path d="M${x} 10V56M${x} 54L${x-16} 66M${x} 54L${x+16} 66" stroke="#BFE3F5" stroke-width="4"/>
+  <path d="M${x-12} 46C${x-w+4} 44 ${x-w} 80 ${x-w+2} ${y-4}C${x-w*.6} ${y-10} ${x-20} ${y-14} ${x-12} ${y-12}ZM${x+12} 46C${x+w-4} 44 ${x+w} 80 ${x+w-2} ${y-4}C${x+w*.6} ${y-10} ${x+20} ${y-14} ${x+12} ${y-12}Z" fill="#F4A6A0" stroke="${_N}" stroke-width="1.8"/>
+  <path d="${ins?`M${x-w-12} 154C${x-30} 143 ${x+30} 143 ${x+w+12} 154`:`M${x-w-12} 154C${x-40} 112 ${x+40} 112 ${x+w+12} 154`}" fill="none" stroke="#C8202A" stroke-width="6" stroke-linecap="round"/>${ins?_fle(x,112,x,138,_N,4):_fle(x,152,x,130,_N,4)}`; };
+const _cuerpo=(x,muj)=>`<path d="M${x-9} 62V74C${x-30} 78 ${x-42} 84 ${x-45} 104L${x-54} 196L${x-46} 200L${x-32} 128L${x-(muj?25:29)} 170C${x-(muj?38:32)} 196 ${x-36} 214 ${x-34} 240L${x-27} 372H${x-7}L${x} 254L${x+7} 372H${x+27}L${x+34} 240C${x+36} 214 ${x+(muj?38:32)} 196 ${x+(muj?25:29)} 170L${x+32} 128L${x+46} 200L${x+54} 196L${x+45} 104C${x+42} 84 ${x+30} 78 ${x+9} 74V62" fill="#FCE9D8" stroke="${_N}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="${x}" cy="38" rx="22" ry="28" fill="#FCE9D8" stroke="${_N}" stroke-width="2"/>`;
+const _pan=(x,y)=>`<path d="M${x-15} ${y+4}C${x-14} ${y-6} ${x-2} ${y-5} ${x+4} ${y-4}C${x+12} ${y-4} ${x+18} ${y-8} ${x+20} ${y-4}C${x+14} ${y+5} ${x} ${y+5} ${x-6} ${y+9}C${x-12} ${y+12} ${x-16} ${y+9} ${x-15} ${y+4}Z" fill="#F7B267" stroke="${_N}" stroke-width="1.5"/>`;
+const _sup=(x,y)=>[-1,1].map(s=>`<path d="M${x+s*17} ${y}C${x+s*30} ${y-2} ${x+s*31} ${y+28} ${x+s*18} ${y+28}C${x+s*12} ${y+22} ${x+s*16} ${y+15} ${x+s*12} ${y+10}Z" fill="#C98B7A" stroke="${_N}" stroke-width="1.3"/><path d="M${x+s*10} ${y+5}L${x+s*19} ${y-11}L${x+s*28} ${y+6}C${x+s*22} ${y} ${x+s*16} ${y} ${x+s*10} ${y+5}Z" fill="#F7D33B" stroke="${_N}" stroke-width="1.4"/>`).join("");
+const _tir=(x,y)=>`<path d="M${x-10} ${y-7}C${x-3} ${y-3} ${x-3} ${y+1} ${x} ${y+1}C${x+3} ${y+1} ${x+3} ${y-3} ${x+10} ${y-7}C${x+12} ${y+2} ${x+9} ${y+9} ${x+5} ${y+8}C${x+2} ${y+5} ${x-2} ${y+5} ${x-5} ${y+8}C${x-9} ${y+9} ${x-12} ${y+2} ${x-10} ${y-7}Z" fill="#D9534F" stroke="${_N}" stroke-width="1.4"/>`;
+const DIB={
+  equilibrio:{n:"Balanza en equilibrio",v:[200,150],s:`<path d="M100 30V122" stroke="${_N}" stroke-width="7"/><path d="M62 134C62 120 138 120 138 134Z" fill="#F7991B" stroke="${_N}" stroke-width="2.4"/><path d="M30 38H170" stroke="${_N}" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="32" r="10" fill="#F7991B" stroke="${_N}" stroke-width="2.4"/><path d="M36 40L12 88H60ZM164 40L140 88H188Z" fill="none" stroke="${_N}" stroke-width="2"/><path d="M8 88H64C62 110 10 110 8 88ZM136 88H192C190 110 138 110 136 88Z" fill="#8FD9C4" stroke="${_N}" stroke-width="2.4"/><path d="M36 64C44 74 47 78 47 82A11 6 0 0 1 25 82C25 78 28 74 36 64Z" fill="#3D9BE9" stroke="${_N}" stroke-width="1.8"/><path d="M164 60C178 72 176 88 164 88C152 88 150 76 158 72C158 66 162 64 164 60Z" fill="#E8685F" stroke="${_N}" stroke-width="1.8"/>`,m:[]},
+  neurona:{n:"Neurona",v:[350,190],s:`<g fill="none" stroke="${_N}" stroke-width="7" stroke-linecap="round"><path d="M74 88L40 52M40 52L20 50M40 52L36 28M74 88L30 104M30 104L12 96M30 104L18 124M74 88L56 142M56 142L38 156M56 142L64 164M74 88L92 40M92 40L78 22M92 40L108 24"/></g><g fill="none" stroke="#B9A4E0" stroke-width="4" stroke-linecap="round"><path d="M74 88L40 52M40 52L20 50M40 52L36 28M74 88L30 104M30 104L12 96M30 104L18 124M74 88L56 142M56 142L38 156M56 142L64 164M74 88L92 40M92 40L78 22M92 40L108 24"/></g>${_musc("M90 92L290 104M290 104L318 74M290 104L330 104M290 104L316 134","#B9A4E0",4)}<path d="M74 56C84 70 102 74 104 90C102 108 84 108 72 122C64 108 44 108 44 90C46 74 66 74 74 56Z" fill="#B9A4E0" stroke="${_N}" stroke-width="2"/><circle cx="74" cy="90" r="11" fill="#5B3A94" stroke="${_N}" stroke-width="1.6"/><g fill="#FFD36B" stroke="${_N}" stroke-width="1.8">${[[126,94.5],[172,97.2],[218,100],[262,102.6]].map(([x,y])=>`<rect x="${x-18}" y="${y-9}" width="36" height="18" rx="9" transform="rotate(3.4 ${x} ${y})"/>`).join("")}</g><g fill="#C8202A" stroke="${_N}" stroke-width="1.4"><circle cx="319" cy="73" r="5.5"/><circle cx="332" cy="104" r="5.5"/><circle cx="317" cy="136" r="5.5"/></g>`,
+    m:[[195,30,195,98],[318,170,317,136],[126,158,74,110],[166,158,172,104],[14,14,36,32],[284,30,285,103.6]]},
+  sinapsis:{n:"Sinapsis",v:[340,170],s:`<path d="M2 58H96C112 58 120 22 150 22C176 22 178 134 150 134C120 134 112 100 96 100H2Z" fill="#CBB7E6" stroke="${_N}" stroke-width="2.2"/><path d="M338 48H262C240 48 238 16 214 18C200 20 204 60 204 78C204 98 200 138 214 140C238 140 240 110 262 110H338Z" fill="#BFE3F5" stroke="${_N}" stroke-width="2.2"/>${[[134,52],[146,78],[132,102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${_N}" stroke-width="1.8"/>${[[-4,-3],[4,-3],[0,5]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="3" fill="#C8202A"/>`).join("")}`).join("")}${[[180,46],[188,62],[179,76],[190,90],[181,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#C8202A"/>`).join("")}${_fle(18,79,72,79,"#E8830C",6)}${_fle(262,79,318,79,"#E8830C",6)}`,m:[[90,152,100,90],[186,154,185,116],[270,152,262,100],[90,14,130,48]]},
+  arbol:{n:"Organización del sistema nervioso",v:[340,176],s:`<path d="M170 30V46M90 58V46H250V58M90 88V106M46 118V106H134V118M250 88V106M206 118V106H294V118" fill="none" stroke="${_N}" stroke-width="2"/><g fill="#FFE3BD" stroke="${_N}" stroke-width="1.8"><rect x="76" y="2" width="188" height="28" rx="5"/></g><g fill="#fff" stroke="${_N}" stroke-width="1.8"><rect x="46" y="58" width="88" height="30" rx="5"/><rect x="206" y="58" width="88" height="30" rx="5"/><rect x="8" y="118" width="76" height="30" rx="5"/><rect x="96" y="118" width="76" height="30" rx="5"/><rect x="180" y="118" width="70" height="30" rx="5"/><rect x="258" y="118" width="74" height="30" rx="5"/></g>${_tx(170,22,"SISTEMA NERVIOSO",16)}${_tx(90,79,"1",17)}${_tx(250,79,"2",17)}${_tx(46,139,"3",17)}${_tx(134,139,"4",17)}${_tx(215,139,"5",17)}${_tx(295,139,"6",17)}<g font-size="12.5" text-anchor="middle"><text x="46" y="164">en el cráneo</text><text x="134" y="164">en la columna</text><text x="215" y="164">voluntario</text><text x="295" y="164">involuntario</text></g>`,m:[]},
+  encefalo:{n:"Encéfalo",v:[360,310],s:`<path d="M196 196C202 222 214 236 218 256L226 306H250C246 280 244 262 240 246C236 226 240 208 236 190Z" fill="#FFD36B" stroke="${_N}" stroke-width="2.2"/><path d="M222 262C230 266 238 265 244 262" stroke="${_N}" stroke-width="1.8" fill="none"/><path d="M190 42C120 24 56 62 48 124C44 156 62 178 100 176C124 170 146 154 178 146Z" fill="#8FD9C4"/><path d="M190 42C232 40 268 58 288 88L252 146L178 146Z" fill="#F29CB7"/><path d="M288 88C314 116 318 154 298 178L258 174L252 146Z" fill="#B9C2CB"/><path d="M100 176C124 168 146 154 178 146L252 146L258 174C246 200 200 212 160 210C126 210 98 200 100 176Z" fill="#8FB8F0"/><path d="M190 42C120 24 56 62 48 124C44 156 62 178 100 176C98 200 126 210 160 210C200 212 246 200 258 174L298 178C318 154 314 116 288 88C268 58 232 40 190 42ZM190 42L178 146M100 176C124 168 146 154 178 146H252L288 88M252 146L258 174" fill="none" stroke="${_N}" stroke-width="2.4" stroke-linejoin="round"/><g fill="none" stroke="${_N}" stroke-width="1.5" opacity=".55" stroke-linecap="round"><path d="M70 104q14 -14 26 -2t24 -8M72 138q18 -12 30 0t26 -8M108 62q4 16 18 14t20 14M150 58q0 16 14 20t2 24M130 118q16 -6 30 6M206 66q-6 18 10 24t2 26M238 64q-8 14 6 22t-4 28M196 124q16 -10 30 2M272 118q14 4 10 18t14 18M126 186q20 -12 38 -2t40 -10M150 200q24 4 44 -8M190 164q20 -6 44 2"/></g><path d="M240 186C262 176 300 180 306 200C308 226 280 240 258 236C240 232 230 204 240 186Z" fill="#E8685F" stroke="${_N}" stroke-width="2.2"/><path d="M240 196q34 -10 64 2M241 206q34 -10 64 2M245 217q30 -8 56 2M251 227q22 -6 40 1" fill="none" stroke="${_N}" stroke-width="1.4"/>`,
+    m:[[172,292,232,290],[340,60,294,130],[24,40,92,92],[340,250,292,212],[84,236,140,196],[262,18,232,78],[150,250,208,224]]},
+  medula:{n:"Médula espinal",v:[340,190],s:`${_musc("M196 66C222 40 236 44 256 60C272 78 288 92 334 94","#F6C07A",9)}${_musc("M196 124C224 146 262 122 290 96","#F6C07A",9)}<ellipse cx="248" cy="56" rx="17" ry="12" fill="#F7991B" stroke="${_N}" stroke-width="2"/><ellipse cx="122" cy="95" rx="92" ry="66" fill="#FFF6E4" stroke="${_N}" stroke-width="2.4"/><path d="M122 160V126" stroke="${_N}" stroke-width="2.4"/><path d="M122 82C108 80 96 56 78 48C70 56 92 80 94 95C92 108 70 118 76 138C96 142 106 116 122 108C138 116 148 142 168 138C174 118 152 108 150 95C152 80 174 56 166 48C148 56 136 80 122 82Z" fill="#A9B4BF" stroke="${_N}" stroke-width="2"/><circle cx="122" cy="95" r="4" fill="#fff" stroke="${_N}" stroke-width="1.4"/>${_fle(300,58,268,38,"#2463A8",4)}${_fle(236,158,276,136,"#C8202A",4)}`,m:[[212,20,222,46],[212,174,226,138],[22,22,88,92],[20,170,56,110]]},
+  sangre1:{n:"Glóbulos rojos",v:[100,80],s:`${[[30,28,20],[68,24,19],[50,56,21]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E0453C" stroke="${_N}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#F28B82"/>`).join("")}`,m:[]},
+  sangre2:{n:"Glóbulo blanco",v:[100,80],s:`<path d="M50 6C66 2 82 14 84 28C92 40 84 58 72 62C62 76 40 78 30 66C14 62 8 44 16 32C16 16 34 6 50 6Z" fill="#EAF1F8" stroke="${_N}" stroke-width="2"/><path d="M34 28C42 18 52 28 50 36C60 28 74 36 66 48C60 58 48 54 48 46C38 56 24 40 34 28Z" fill="#7B5CB8" stroke="${_N}" stroke-width="1.5"/>`,m:[]},
+  sangre3:{n:"Plaquetas",v:[100,80],s:`<g fill="#F9C46B" stroke="${_N}" stroke-width="1.6">${[[22,24],[50,16],[78,28],[36,48],[64,52],[20,64],[84,64]].map(([x,y],i)=>`<path transform="rotate(${i*50} ${x} ${y})" d="M${x-8} ${y}L${x-3} ${y-6}L${x+5} ${y-5}L${x+8} ${y+1}L${x+2} ${y+6}L${x-5} ${y+5}Z"/>`).join("")}</g>`,m:[]},
+  sangre4:{n:"Tubo con sangre separada",v:[100,80],s:`<path d="M36 6V62C36 78 64 78 64 62V6Z" fill="#FFF3B8"/><path d="M36 44V62C36 78 64 78 64 62V44Z" fill="#D4362E"/><path d="M36 40H64V45H36Z" fill="#fff"/><path d="M36 6V62C36 78 64 78 64 62V6M32 6H68" fill="none" stroke="${_N}" stroke-width="2.4"/><path d="M88 24H70" stroke="${_N}" stroke-width="2"/><path d="M66 24L75 19V29Z" fill="${_N}"/>`,m:[]},
+  corazon:{n:"Corazón",v:[360,350],s:`${_musc("M112 126V18","#5C8FD6",22)}${_musc("M112 214V330","#5C8FD6",22)}<path d="M128 100C96 100 84 130 86 170C86 230 120 300 190 326C262 300 290 226 278 160C272 118 244 100 216 104C190 92 160 92 128 100Z" fill="#E9A39B" stroke="${_N}" stroke-width="3"/>${_musc("M152 214C166 180 170 150 180 116C186 84 216 72 262 66","#5C8FD6",20)}${_musc("M222 206C214 150 196 120 200 76C204 34 262 28 282 60","#E0453C",22)}${_musc("M330 118H258M330 146H262","#E0453C",11)}<path d="M100 128C108 112 136 112 146 124C152 146 148 170 140 178H98C94 160 94 142 100 128Z" fill="#8FB8F0" stroke="${_N}" stroke-width="2"/><path d="M226 122C244 110 262 118 266 134C270 150 268 164 264 174H226C220 160 218 136 226 122Z" fill="#F28B82" stroke="${_N}" stroke-width="2"/><path d="M100 190H146C166 196 176 210 178 230V300C140 286 104 244 100 190Z" fill="#8FB8F0" stroke="${_N}" stroke-width="2"/><path d="M222 186H264C268 236 240 284 196 304V232C198 210 208 194 222 186Z" fill="#F28B82" stroke="${_N}" stroke-width="2"/><path d="M98 184L118 192L140 184M224 180L244 189L264 180" fill="none" stroke="#fff" stroke-width="4"/>`,
+    m:[[336,218,242,232],[60,56,108,56],[24,150,116,150],[190,333,187,290],[300,20,238,40],[24,246,132,232],[340,176,250,150],[340,84,300,117],[150,20,184,102]]},
+  circuito:{n:"Circulación menor y mayor",v:[340,250],s:`<rect x="1" y="1" width="338" height="122" rx="10" fill="#EAF4FB"/><rect x="1" y="128" width="338" height="121" rx="10" fill="#FDF1E3"/><text x="12" y="24" font-size="20" font-weight="700">A</text><text x="12" y="241" font-size="20" font-weight="700">B</text><g fill="none" stroke-width="11"><path d="M142 96C70 90 70 32 128 30" stroke="#2463A8"/><path d="M212 30C270 32 270 90 200 96" stroke="#D4362E"/><path d="M200 154C286 160 286 220 214 222" stroke="#D4362E"/><path d="M126 222C54 220 54 160 142 154" stroke="#2463A8"/></g><g><path d="M130 18L144 30L130 42Z" fill="#2463A8"/><path d="M206 84L192 96L206 108Z" fill="#D4362E"/><path d="M218 210L204 222L218 234Z" fill="#D4362E"/><path d="M136 142L150 154L136 166Z" fill="#2463A8"/></g><rect x="118" y="12" width="104" height="36" rx="8" fill="#F9C6D5" stroke="${_N}" stroke-width="2"/><rect x="118" y="204" width="104" height="36" rx="8" fill="#FCE9D8" stroke="${_N}" stroke-width="2"/><path d="M170 80C150 66 122 80 128 116C134 146 156 160 170 172C184 160 206 146 212 116C218 80 190 66 170 80Z" fill="#fff" stroke="${_N}" stroke-width="2.4"/><path d="M168 82C150 70 126 82 131 116C136 142 154 156 168 167Z" fill="#8FB8F0"/><path d="M172 82C190 70 214 82 209 116C204 142 186 156 172 167Z" fill="#F28B82"/>${_tx(170,36,"PULMONES",15)}${_tx(170,228,"CUERPO",15)}<g fill="#fff" stroke="${_N}" stroke-width="1.8"><circle cx="90" cy="62" r="13"/><circle cx="250" cy="62" r="13"/><circle cx="260" cy="188" r="13"/><circle cx="80" cy="188" r="13"/></g>${_tx(90,68,"1",17)}${_tx(250,68,"2",17)}${_tx(260,194,"3",17)}${_tx(80,194,"4",17)}`,m:[]},
+  digestivo:{n:"Aparato digestivo",v:[360,440],s:`<g transform="translate(5 0)">${_torso.replace("298 146L306 262H286","298 146L302 420H58").replace('M136 20C131 30','M136 20C131 30').replace("58 150L50 262H70","58 150L58 420")}</g><path d="M122 60C140 54 160 56 172 60L178 74C160 78 140 78 128 74Z" fill="#E8685F" stroke="${_N}" stroke-width="1.8"/><path d="M130 63H160M132 71H160" stroke="#fff" stroke-width="3" stroke-dasharray="4 2"/>${_musc("M176 62C188 66 190 78 189 92","#F6A29B",10)}${_musc("M189 98V196","#E9A39B",8)}<path d="M96 214C110 190 170 186 204 200C200 224 160 236 128 250C104 256 92 236 96 214Z" fill="#A4543F" stroke="${_N}" stroke-width="2"/><path d="M186 198C196 190 200 204 208 206C222 188 254 196 250 222C246 250 214 262 178 256L172 246C192 246 204 234 200 222C192 216 184 208 186 198Z" fill="#F6A29B" stroke="${_N}" stroke-width="2"/>${_musc("M174 252C152 250 146 262 150 280C154 290 170 288 178 286","#F7B267",10)}<path d="M160 272C176 262 206 270 238 252C246 254 240 266 226 272C204 282 180 276 164 284Z" fill="#FFE08A" stroke="${_N}" stroke-width="1.8"/><path d="M136 242C146 244 148 258 140 264C130 264 128 250 136 242Z" fill="#4C9A4E" stroke="${_N}" stroke-width="1.8"/>${_musc("M120 372V296C120 288 126 290 134 292H232C246 290 248 294 246 304V366C246 384 230 384 214 384C198 384 190 388 190 400","#C98BB0",17)}<g stroke="${_N}" stroke-width="1.3" opacity=".5"><path d="M112 310H128M112 328H128M112 346H128M150 284V300M170 284V300M190 284V300M210 284V300M238 312H254M238 330H254M238 348H254"/></g>${_musc("M140 312H222C232 312 232 326 222 326H144C134 326 134 340 144 340H220C230 340 230 354 220 354H146C136 354 136 368 146 368H200","#F7B267",9)}${_musc("M118 380C114 390 120 396 118 404","#C98BB0",5)}${_musc("M190 398V424","#8E3B6E",13)}`,
+    m:[[24,340,166,333],[336,190,226,226],[60,40,138,68],[24,200,120,222],[336,330,246,330],[336,410,192,414],[330,84,184,74],[336,136,190,140],[24,262,138,254],[336,262,222,268]]},
+  tramos:{n:"Longitud de dos partes del tubo digestivo",v:[340,140],s:`<path d="M50 8V108H336" fill="none" stroke="${_N}" stroke-width="1.8"/><g stroke="#C9D6E0" stroke-width="1.2">${[1,2,3,4,5,6,7].map(i=>`<path d="M${50+i*38} 8V108"/>`).join("")}</g><rect x="51" y="18" width="266" height="32" fill="#F7B267" stroke="${_N}" stroke-width="1.6"/><rect x="51" y="64" width="57" height="32" fill="#C98BB0" stroke="${_N}" stroke-width="1.6"/>${_tx(28,41,"A",18)}${_tx(28,87,"B",18)}<g font-size="14" text-anchor="middle">${[0,1,2,3,4,5,6,7].map(i=>`<text x="${50+i*38}" y="124">${i}</text>`).join("")}</g><text x="190" y="138" font-size="13" text-anchor="middle">metros</text>`,m:[]},
+  respiratorio:{n:"Aparato respiratorio",v:[360,350],s:`<g transform="translate(5 0)">${_torso.replace("L306 262H286","L300 300H60").replace("L50 262H70","L60 300")}</g><path d="M130 44C146 32 168 34 178 46L176 56H136Z" fill="#BFE3F5" stroke="${_N}" stroke-width="1.8"/><path d="M144 44H166M142 50H168" stroke="${_N}" stroke-width="1.3"/><path d="M132 66C146 62 164 63 174 66V72H134Z" fill="#E8685F" stroke="${_N}" stroke-width="1.4"/>${_musc("M182 46C190 58 190 72 188 88","#F6A29B",9)}<path d="M178 90H198L196 108H180Z" fill="#F7B267" stroke="${_N}" stroke-width="1.8"/><path d="M182 99H194" stroke="#fff" stroke-width="2.4"/>${_musc("M188 112V162M188 162L150 188M188 162L226 188","#CFEAF7",10)}<path d="M181 118H195M181 126H195M181 134H195M181 142H195M181 150H195" stroke="${_N}" stroke-width="1.5"/><path d="M168 136C130 124 98 160 92 210C88 240 88 262 92 268C120 252 150 254 170 262C174 222 176 176 168 136Z" fill="#F4A6A0" fill-opacity=".85" stroke="${_N}" stroke-width="2.2"/><path d="M208 136C246 124 278 160 284 210C288 240 288 262 284 268C258 252 228 252 214 260C200 240 214 222 206 206C202 176 202 156 208 136Z" fill="#F4A6A0" fill-opacity=".85" stroke="${_N}" stroke-width="2.2"/>${_musc("M174 172L148 188M202 172L228 188","#CFEAF7",9)}<g fill="none" stroke="${_N}" stroke-width="3.4" stroke-linecap="round"><path d="M148 188L122 192M148 188L132 220M132 220L114 232M132 220L146 240M228 188L254 192M228 188L244 220M244 220L262 234M244 220L234 238"/></g><path d="M78 288C120 254 160 258 188 270C216 256 258 254 300 288" fill="none" stroke="${_N}" stroke-width="9" stroke-linecap="round"/><path d="M78 288C120 254 160 258 188 270C216 256 258 254 300 288" fill="none" stroke="#C8202A" stroke-width="6" stroke-linecap="round"/><path d="M262 234L300 262" stroke="${_N}" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="312" cy="300" r="44" fill="#fff" stroke="${_N}" stroke-width="2"/>${_musc("M286 270L302 288","#CFEAF7",6)}${_alv(314,302,9.5)}`,
+    m:[[24,60,146,46],[336,30,188,66],[24,236,82,284],[336,120,192,132],[336,190,218,181],[230,332,322,314],[60,104,184,102],[232,300,292,277]]},
+  alveolo:{n:"Alvéolo y capilar",v:[340,200],s:`<path d="M170 4C230 4 262 34 262 70C262 104 226 124 170 124C114 124 78 104 78 70C78 34 110 4 170 4Z" fill="#EAF6FC" stroke="#E8685F" stroke-width="6"/><path d="M4 142C90 124 250 124 336 142V194C250 176 90 176 4 194Z" fill="#F9C6C0" stroke="${_N}" stroke-width="2"/>${[[40,164],[104,156],[236,156],[300,164]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="11" fill="#D4362E" stroke="${_N}" stroke-width="1.6"/>`).join("")}${_fle(140,66,140,152,"#D4362E",8)}${_fle(200,156,200,70,"#2463A8",8)}<g fill="#fff" stroke="${_N}" stroke-width="1.8"><circle cx="140" cy="60" r="13"/><circle cx="200" cy="158" r="13"/></g>${_tx(140,66,"1",17)}${_tx(200,164,"2",17)}${_tx(170,34,"ALVÉOLO (aire)",14)}<text x="6" y="126" font-size="13" font-weight="700">CAPILAR</text>`,m:[]},
+  ventilacion:{n:"Tórax en dos momentos de la respiración",v:[340,176],s:`${_torax(88,true)}${_torax(256,false)}${_tx(12,22,"A",19)}${_tx(180,22,"B",19)}`,m:[]},
+  endocrino:{n:"Glándulas endocrinas",v:[360,390],s:`${_cuerpo(110,true)}${_cuerpo(250,false)}${[110,250].map(x=>`<path d="M${x-15} 34C${x-15} 16 ${x+15} 16 ${x+15} 34C${x+14} 42 ${x-12} 42 ${x-15} 34Z" fill="#F9C6D5" stroke="${_N}" stroke-width="1.4"/><path d="M${x} 38V50" stroke="${_N}" stroke-width="3"/><circle cx="${x}" cy="33" r="6.5" fill="#7B5CB8" stroke="${_N}" stroke-width="1.2"/><circle cx="${x}" cy="51" r="5" fill="#1E8E4E" stroke="${_N}" stroke-width="1.2"/>${_tir(x,70)}${_sup(x,160)}${_pan(x,128)}`).join("")}<path d="M110 222C104 214 100 212 92 214M110 222C116 214 120 212 128 214M110 220V232" fill="none" stroke="${_N}" stroke-width="2.4"/><ellipse cx="91" cy="218" rx="7" ry="5" fill="#F29CB7" stroke="${_N}" stroke-width="1.5"/><ellipse cx="129" cy="218" rx="7" ry="5" fill="#F29CB7" stroke="${_N}" stroke-width="1.5"/><ellipse cx="244" cy="258" rx="5.5" ry="8" fill="#8FB8F0" stroke="${_N}" stroke-width="1.5"/><ellipse cx="256" cy="258" rx="5.5" ry="8" fill="#8FB8F0" stroke="${_N}" stroke-width="1.5"/>`,
+    m:[[180,120,122,126],[336,70,257,68],[24,254,89,219],[24,20,107,33],[336,300,258,260],[336,150,271,156],[180,30,247,51]]},
+  velocidad:{n:"Dos respuestas del cuerpo a lo largo del tiempo",v:[340,180],s:`<text x="6" y="14" font-size="14">Respuesta del órgano</text><path d="M30 22V150H334" fill="none" stroke="${_N}" stroke-width="1.8"/><path d="M34 148C42 148 44 40 56 40C68 40 70 146 84 148" fill="none" stroke="#7B5CB8" stroke-width="4"/><path d="M34 148C90 148 110 62 170 60C230 60 260 120 326 138" fill="none" stroke="#E8830C" stroke-width="4"/><g fill="#fff" stroke="${_N}" stroke-width="1.8"><circle cx="84" cy="44" r="12"/><circle cx="196" cy="44" r="12"/></g>${_tx(84,50,"A",16)}${_tx(196,50,"B",16)}<g font-size="14"><text x="34" y="168">estímulo</text><text x="334" y="168" text-anchor="end">más tiempo</text></g>`,m:[]},
+  hormona:{n:"Nivel de T3 y T4 en la sangre",v:[340,180],s:`<text x="6" y="14" font-size="14">T3 y T4 en la sangre</text><rect x="42" y="66" width="292" height="40" fill="#D6F0DF"/><path d="M42 22V152H334" fill="none" stroke="${_N}" stroke-width="1.8"/><text x="236" y="84" font-size="14" text-anchor="middle">nivel normal</text><path d="M46 88C76 88 82 36 108 36C136 36 140 90 168 104C196 122 206 138 230 138C262 138 268 88 326 86" fill="none" stroke="#E8830C" stroke-width="3.6"/><g fill="#fff" stroke="${_N}" stroke-width="1.8"><circle cx="108" cy="36" r="12"/><circle cx="230" cy="138" r="12"/></g>${_tx(108,42,"A",16)}${_tx(230,144,"B",16)}<text x="334" y="170" font-size="14" text-anchor="end">tiempo</text>`,m:[]}
+};
+/* o.nums: números de examen · o.p: señala una sola parte con "?" */
+function dib(k,o={}){ const d=DIB[k]; if(!d) return ""; const [w,h]=d.v, ms=o.nums?d.m.slice(0,o.nums===true?99:o.nums).map((x,i)=>[x,i+1]):o.p!=null&&d.m[o.p]?[[d.m[o.p],"?"]]:[];
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ms.length?`Lámina: ${o.nums?d.n+" con partes numeradas":"una parte señalada con un signo de pregunta"}`:d.n}">${d.s}${ms.map(([[x,y,a,b],t])=>`<path d="M${x} ${y}L${a} ${b}" stroke="${_N}" stroke-width="1.5"/><circle cx="${a}" cy="${b}" r="3.2" fill="${_N}" stroke="#fff" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="12.5" fill="${t==="?"?"#F7991B":"#fff"}" stroke="${_N}" stroke-width="1.8"/>${_tx(x,y+6,t,17)}`).join("")}</svg>`; }
+
+/* ===================== Pruebas 2 a 6: sistemas del cuerpo =====================
+   Mismo formato que la Prueba 1. Las respuestas correctas tampoco están acá: se cargan con el archivo de claves. */
+const _rg=n=>Array.from({length:n},(_,i)=>i+1);
+const exTabla=(u,p,k,filas,n)=>`<div class="ex-cel exn">${dib(k,{nums:true})}<table class="ex-tb"><thead><tr><th style="width:46%">¿Qué es o qué hace?</th><th>N°</th><th style="width:38%">Nombre</th></tr></thead><tbody>${filas.map((t,i)=>`<tr><td>${t}</td><td>${u.sel(p+"n"+(i+1),"Número: "+t,_rg(n))}</td><td>${u.inp(p+"t"+(i+1),"Nombre: "+t)}</td></tr>`).join("")}</tbody></table></div>`;
+const exElige=(u,p,xs,ops)=>xs.map((t,i)=>`<div class="ex-r">${u.sel(p+(i+1),t,ops)}<span>${t}</span></div>`).join("");
+const exLam=(k,o)=>`<div style="max-width:430px;width:100%;margin:0 auto">${dib(k,o)}</div>`;
+const _nt=(p,n)=>seq(n,i=>({[p+"n"+i]:1,[p+"t"+i]:1})), _s=(p,n)=>seq(n,i=>({[p+i]:1}));
+const EXSUB="Ingreso a la carrera de Educación Física 2027";
+Object.assign(EXAMENES,{
+  t2:{titulo:"Prueba 2: Sistema nervioso",sub:EXSUB,minutos:60,html:examT2,qs:[
+    {n:1,max:1,f:{n1a:2,n1s1:1,n1s2:1,n1s3:1}},{n:3,max:1.5,f:_nt("n2",6)},{n:5,max:1,f:{..._s("n3o",4),n3a:2}},{n:2,max:1,f:_s("n4c",6)},{n:4,max:2,f:_nt("n5",7)},
+    {n:6,max:1,f:{..._s("n6s",3),n6a:2}},{n:7,max:.5,f:_s("n7s",4)},{n:8,max:1,f:{..._s("n8s",4),n8a:3}},{n:9,max:1,f:{n9a:1,n9b:1,n9c:2}}]},
+  t3:{titulo:"Prueba 3: Sistema cardiovascular",sub:EXSUB,minutos:60,html:examT3,qs:[
+    {n:1,max:1,f:{c1a:2,c1b:1}},{n:3,max:1,f:{..._s("c2t",4),..._s("c2s",4)}},{n:4,max:2.5,f:_nt("c3",9)},{n:2,max:1,f:{..._s("c4s",3),c4a:2}},{n:5,max:.5,f:{c5a:1,c5b:1}},
+    {n:6,max:1.5,f:{c6a:2,c6b:2,c6c:1,c6d:1,c6e:2}},{n:7,max:1,f:_s("c7o",6)},{n:8,max:.5,f:{c8a:1,c8b:1}},{n:9,max:1,f:{c9a:1}}]},
+  t4:{titulo:"Prueba 4: Sistema digestivo",sub:EXSUB,minutos:60,html:examT4,qs:[
+    {n:1,max:1,f:{d1a:2,d1b:1}},{n:3,max:2.5,f:_nt("d2",10)},{n:2,max:1,f:_s("d3o",6)},{n:4,max:.5,f:_s("d4s",5)},{n:5,max:1,f:{d5a:1,d5b:1}},
+    {n:7,max:1,f:_s("d6t",6)},{n:8,max:.5,f:{d7a:1,d7b:1}},{n:6,max:1,f:{d8a:1}},{n:9,max:1.5,f:{d9a:2,d9b:1}}]},
+  t5:{titulo:"Prueba 5: Sistema respiratorio",sub:EXSUB,minutos:60,html:examT5,qs:[
+    {n:1,max:1,f:{r1a:1,r1b:1}},{n:3,max:2,f:_nt("r2",8)},{n:2,max:1,f:_s("r3o",6)},{n:4,max:1.5,f:{r4a:1,r4b:1,r4c:1,r4d:1,r4e:3}},{n:7,max:1.5,f:{r5a:1,r5b:1,r5c:1,r5d:2}},
+    {n:5,max:.5,f:{r6a:1,r6b:1}},{n:8,max:1.5,f:{..._s("r7s",4),r7a:3}},{n:6,max:1,f:{r8a:1,r8b:1}}]},
+  t6:{titulo:"Prueba 6: Sistema endocrino",sub:EXSUB,minutos:60,html:examT6,qs:[
+    {n:1,max:1,f:{e1a:1,e1b:1}},{n:3,max:2,f:_nt("e2",7)},{n:2,max:1.5,f:_s("e3t",6)},{n:4,max:1,f:{e4a:1,e4b:1,e4c:2}},{n:5,max:.5,f:_s("e5o",4)},
+    {n:7,max:1.5,f:{e6a:1,e6b:1,e6c:3}},{n:6,max:1,f:{e7a:1}},{n:8,max:1,f:{e8a:1,e8b:1,e8c:2}},{n:9,max:.5,f:_s("e9s",4)}]}
+});
+for(const k of ["t2","t3","t4","t5","t6"]) EXAMENES[k].qs.sort((a,b)=>a.n-b.n);
+function examT2(u){ return `
+  <div class="ex-2">
+    <div class="ex-q">${u.q(1,"El sistema nervioso.","¿Qué es y cuál es su misión en el cuerpo?")}${u.area("n1a","Qué es el sistema nervioso y su misión",3)}<p>Elija la función básica que corresponde:</p>
+      ${exElige(u,"n1s",["Percibe los cambios de adentro y de afuera del cuerpo, como la luz o la presión.","Analiza la información y toma las decisiones.","Provoca respuestas de los músculos o las glándulas."],["Sensorial","Integradora","Motora"])}</div>
+    <div class="ex-q">${u.q(2,"Organización.","Escriba el nombre de cada parte del cuadro.")}${exLam("arbol")}${_rg(6).map(i=>u.fila(i+".",u.inp("n4c"+i,"Parte "+i+" del cuadro"))).join("")}</div>
+  </div>
+  <div class="ex-q full">${u.q(3,"La neurona.","Para cada descripción, busque la parte en el dibujo. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"n2","neurona",["Prolongaciones cortas, numerosas y ramificadas","Zona central de la célula, donde está el núcleo","La única prolongación larga","Cubierta formada por las células de Schwann","Espacios sin cubrir entre vaina y vaina","Guardan los neurotransmisores"],6)}</div>
+  <div class="ex-q full">${u.q(4,"El encéfalo y la médula.","Busque en el dibujo la parte que cumple cada función. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"n5","encefalo",["Lóbulo que controla los movimientos voluntarios y permite planificar","Lóbulo que recibe la información táctil de todo el cuerpo","Lóbulo que integra la información visual","Lóbulo que integra las sensaciones auditivas y la memoria","Coordina los movimientos finos, el equilibrio y la postura","Regula el latido del corazón y el ritmo de la respiración","Elabora reflejos y conduce impulsos desde y hacia el encéfalo"],7)}</div>
+  <div class="ex-2">
+    <div class="ex-c">
+      <div class="ex-q">${u.q(5,"La sinapsis.","Ordene del 1 al 4.")}${exLam("sinapsis")}
+        ${exElige(u,"n3o",["La neurona siguiente recibe el mensaje en sus dendritas.","El impulso llega al extremo del axón.","Los neurotransmisores cruzan el espacio entre las dos neuronas.","Los botones sinápticos sueltan los neurotransmisores."],_rg(4))}
+        <p>¿Por qué el impulso nervioso necesita la sinapsis para pasar de una neurona a otra?</p>${u.area("n3a","Por qué se necesita la sinapsis",2)}</div>
+      <div class="ex-q">${u.q(6,"La protección del encéfalo.","Elija la meninge que corresponde.")}
+        ${exElige(u,"n6s",["Es la capa exterior, la más fibrosa y resistente.","Está pegada a la superficie del encéfalo.","Está entre las otras dos."],["Piamadre","Aracnoides","Duramadre"])}
+        <p>¿Qué funciones cumple el líquido cefalorraquídeo? Nombre al menos dos.</p>${u.area("n6a","Funciones del líquido cefalorraquídeo",2)}</div>
+    </div>
+    <div class="ex-c">
+      <div class="ex-q">${u.q(7,"Los hemisferios.","¿De cuál depende cada función? Elija I (izquierdo) o D (derecho).")}
+        ${exElige(u,"n7s",["El razonamiento lógico y el lenguaje.","La imaginación y el sentido artístico.","Los movimientos del lado derecho del cuerpo.","La percepción tridimensional."],["I","D"])}</div>
+      <div class="ex-q">${u.q(8,"Simpático y parasimpático.","Elija S (simpático) o P (parasimpático).")}
+        ${exElige(u,"n8s",["Dilata la pupila.","Reduce el latido del corazón.","Relaja los bronquios.","Estimula la actividad digestiva."],["S","P"])}
+        <p>Está por rendir la prueba física y se le acelera el corazón. ¿Cuál de los dos actúa y para qué?</p>${u.area("n8a","Cuál actúa antes de la prueba y para qué",3)}</div>
+      <div class="ex-q">${u.q(9,"La médula espinal.","Observe las flechas del dibujo.")}${exLam("medula",{nums:2})}
+        ${u.fila("Raíz 1: raíz",u.inp("n9a","Nombre de la raíz 1"))}${u.fila("Raíz 2: raíz",u.inp("n9b","Nombre de la raíz 2"))}
+        <p>¿Qué información lleva cada una?</p>${u.area("n9c","Información que lleva cada raíz",2)}</div>
+    </div>
+  </div>`; }
+function examT3(u){ return `
+  <div class="ex-2">
+    <div class="ex-q">${u.q(1,"El sistema cardiovascular.","¿Qué transporta y para qué?")}${u.area("c1a","Qué transporta el sistema cardiovascular y para qué",3)}<p>¿Cuáles son las tres partes que lo forman?</p>${u.inp("c1b","Las tres partes que lo forman")}</div>
+    <div class="ex-q">${u.q(2,"Los vasos sanguíneos.","Elija el vaso que corresponde.")}
+      ${exElige(u,"c4s",["Tiene paredes gruesas y lleva la sangre desde el corazón.","Es muy fino y une los otros dos tipos de vasos.","Tiene paredes delgadas y lleva la sangre hacia el corazón."],["Arteria","Vena","Capilar"])}
+      <p>¿Por qué es útil que los capilares tengan la pared muy delgada?</p>${u.area("c4a","Por qué los capilares tienen pared delgada",2)}</div>
+  </div>
+  <div class="ex-q full">${u.q(3,"La sangre.","Escriba el nombre de cada componente y elija la letra de su función.")}
+    <div class="ex-pics ex-p4">${_rg(4).map(i=>`<div class="ex-pic">${dib("sangre"+i)}${u.inp("c2t"+i,"Nombre del dibujo "+i)}<div class="ex-r" style="gap:5px"><span>Función</span><span class="w">${u.sel("c2s"+i,"Función del dibujo "+i,["A","B","C","D"])}</span></div></div>`).join("")}</div>
+    <p><b>A.</b> Intervienen en la coagulación. &nbsp; <b>B.</b> Es la parte líquida: tiene agua, sales y proteínas. &nbsp; <b>C.</b> Llevan el oxígeno a las células. &nbsp; <b>D.</b> Capturan los microbios.</p></div>
+  <div class="ex-q full">${u.q(4,"El corazón.","Está dibujado de frente: su lado derecho queda a la izquierda de la hoja. Elija el número y escriba el nombre.")}
+    ${exTabla(u,"c3","corazon",["Cavidad que recibe la sangre que vuelve del cuerpo","Cavidad que bombea la sangre hacia los pulmones","Cavidad que recibe la sangre que vuelve de los pulmones","Cavidad que bombea la sangre a todo el cuerpo","Pared que separa el lado derecho del izquierdo","Vaso que nace del ventrículo izquierdo","Vaso que nace del ventrículo derecho","Vasos que traen la sangre desde los pulmones","Vaso que trae la sangre desde el cuerpo"],9)}</div>
+  <div class="ex-2">
+    <div class="ex-c">
+      <div class="ex-q">${u.q(5,"El latido.","El corazón se contrae y se relaja sin parar.")}${u.fila("El movimiento de contracción se llama",u.inp("c5a","Nombre del movimiento de contracción"))}${u.fila("El de relajación se llama",u.inp("c5b","Nombre del movimiento de relajación"))}</div>
+      <div class="ex-q">${u.q(6,"Los dos recorridos.","Observe el esquema. Las flechas muestran hacia dónde va la sangre.")}${exLam("circuito")}
+        ${u.fila("El recorrido A es la circulación",u.inp("c6a","Nombre del recorrido A"))}${u.fila("El recorrido B es la circulación",u.inp("c6b","Nombre del recorrido B"))}
+        <div class="ex-r">${u.sel("c6c","Flecha que sale de los pulmones cargada de oxígeno",_rg(4))}<span>Flecha de la sangre que sale de los pulmones con oxígeno.</span></div>
+        <div class="ex-r">${u.sel("c6d","Flecha que vuelve del cuerpo con dióxido de carbono",_rg(4))}<span>Flecha de la sangre que vuelve del cuerpo con dióxido de carbono.</span></div>
+        <p>¿Para qué sirve el recorrido A?</p>${u.area("c6e","Para qué sirve el recorrido A",2)}</div>
+    </div>
+    <div class="ex-c">
+      <div class="ex-q">${u.q(7,"El viaje de la sangre.","Ordene del 1 al 6. Empiece por la sangre que vuelve del cuerpo.")}
+        ${exElige(u,"c7o",["El ventrículo izquierdo la bombea por la aorta.","Entra en la aurícula derecha.","En los pulmones deja el dióxido de carbono y toma oxígeno.","Pasa al ventrículo derecho y sale por la arteria pulmonar.","Llega a la aurícula izquierda.","Entrega el oxígeno en los tejidos."],_rg(6))}</div>
+      <div class="ex-q">${u.q(8,"El intercambio en los tejidos.","Complete.")}${u.fila("Los glóbulos rojos dejan",u.inp("c8a","Qué dejan los glóbulos rojos en los tejidos"))}${u.fila("y retiran",u.inp("c8b","Qué retiran los glóbulos rojos de los tejidos"))}</div>
+      <div class="ex-q">${u.q(9,"Una situación.","Corre 1000 metros y el corazón le late más rápido.")}<p>Explique por qué, usando estas palabras: músculos, oxígeno, sangre, dióxido de carbono.</p>${u.area("c9a","Por qué el corazón late más rápido al correr",5)}</div>
+    </div>
+  </div>`; }
+function examT4(u){ return `
+  <div class="ex-2">
+    <div class="ex-q">${u.q(1,"El aparato digestivo.","¿Qué hace con los alimentos y para qué?")}${u.area("d1a","Qué hace el aparato digestivo y para qué",3)}<p>¿En qué órgano están las vellosidades que absorben los nutrientes?</p>${u.inp("d1b","Órgano donde están las vellosidades")}</div>
+    <div class="ex-q">${u.q(2,"El camino del alimento.","Ordene del 1 al 6.")}
+      ${exElige(u,"d3o",["Los nutrientes pasan a la sangre por las vellosidades.","Los dientes lo trituran y la saliva lo humedece.","En el estómago se agita hasta ser una papilla.","El bolo cruza la faringe y baja por el esófago.","En el intestino grueso se absorbe agua y se forman las heces.","En el duodeno recibe la bilis y los jugos del páncreas."],_rg(6))}</div>
+  </div>
+  <div class="ex-q full">${u.q(3,"Los órganos.","Busque en el dibujo el órgano de cada descripción. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"d2","digestivo",["Ahí empieza la digestión","El bolo la cruza al salir de la boca","Tubo que lleva el bolo hasta el estómago","Bolsa muscular que secreta el jugo gástrico","Vuelca sus jugos en el duodeno y también produce hormonas","Órgano grande que produce la bilis","Bolsita que está junto al hígado","Mide unos siete metros y está muy replegado","Absorbe agua y forma las heces","Porción final, que termina en el ano"],10)}</div>
+  <div class="ex-2">
+    <div class="ex-c">
+      <div class="ex-q">${u.q(4,"¿Tubo o no?","Elija T si el órgano es parte del tubo digestivo o N si sólo es parte del aparato.")}${exElige(u,"d4s",["Hígado","Esófago","Páncreas","Colon","Estómago"],["T","N"])}</div>
+      <div class="ex-q">${u.q(5,"Dos palabras parecidas.","Explique qué es cada una y dónde se forma.")}<p>Bolo alimenticio:</p>${u.area("d5a","Qué es el bolo alimenticio y dónde se forma",2)}<p>Quimo:</p>${u.area("d5b","Qué es el quimo y dónde se forma",2)}</div>
+      <div class="ex-q">${u.q(6,"La válvula ileocecal.","Está entre el intestino delgado y el grueso. ¿Qué dos cosas evita?")}${u.area("d8a","Qué evita la válvula ileocecal",3)}</div>
+    </div>
+    <div class="ex-c">
+      <div class="ex-q">${u.q(7,"Las partes de los intestinos.","Escríbalas en el orden en que pasa el alimento.")}
+        <p><b>Intestino delgado</b></p>${[1,2,3].map(i=>u.fila(i+".",u.inp("d6t"+i,"Parte "+i+" del intestino delgado"))).join("")}
+        <p><b>Intestino grueso</b></p>${[4,5,6].map(i=>u.fila((i-3)+".",u.inp("d6t"+i,"Parte "+(i-3)+" del intestino grueso"))).join("")}</div>
+      <div class="ex-q">${u.q(8,"Las medidas.","El gráfico compara la longitud de los dos intestinos.")}${exLam("tramos")}${u.fila("A es el intestino",u.inp("d7a","Nombre de la barra A"))}${u.fila("B es el intestino",u.inp("d7b","Nombre de la barra B"))}</div>
+      <div class="ex-q">${u.q(9,"Dos situaciones.","")}<p>a) A una persona le sacaron el estómago. Según el apunte, ¿puede vivir? ¿Por qué?</p>${u.area("d9a","Si se puede vivir sin estómago y por qué",3)}<p>b) Las heces salen casi líquidas. ¿Qué órgano no absorbió bastante agua?</p>${u.inp("d9b","Órgano que no absorbió bastante agua")}</div>
+    </div>
+  </div>`; }
+function examT5(u){ return `
+  <div class="ex-2">
+    <div class="ex-q">${u.q(1,"El sistema respiratorio.","¿Qué gas aporta al cuerpo y para qué se necesita?")}${u.area("r1a","Qué gas aporta y para qué",3)}<p>¿Por qué no alcanza sólo con los pulmones para respirar? Nombre otro sistema que ayuda.</p>${u.area("r1b","Qué otro sistema ayuda a respirar",3)}</div>
+    <div class="ex-q">${u.q(2,"El camino del aire.","Ordene del 1 al 6, desde que entra por la nariz.")}${exElige(u,"r3o",["Bronquios","Laringe","Alvéolos","Faringe","Bronquiolos","Tráquea"],_rg(6))}</div>
+  </div>
+  <div class="ex-q full">${u.q(3,"Los órganos.","Busque en el dibujo la parte de cada descripción. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"r2","respiratorio",["Atrapa el polvo y las partículas extrañas","Recibe el aire de la nariz y de la boca","Contiene las cuerdas vocales","Tubo largo que baja desde la laringe","Los dos tubos en que desemboca el anterior","Tubitos cada vez más pequeños","Pequeños sacos donde se intercambian los gases","Músculo con forma de cúpula"],8)}</div>
+  <div class="ex-2">
+    <div class="ex-c">
+      <div class="ex-q">${u.q(4,"La mecánica de la respiración.","Compare los dos momentos. La línea roja es el diafragma.")}${exLam("ventilacion")}
+        ${u.fila("A es la",u.inp("r4a","Nombre del momento A"))}${u.fila("B es la",u.inp("r4b","Nombre del momento B"))}
+        <div class="ex-r">${u.sel("r4c","En A, el diafragma",["se contrae","se relaja"])}<span>En A, el diafragma…</span></div>
+        <div class="ex-r">${u.sel("r4d","En A, la presión dentro de los pulmones",["sube","baja"])}<span>En A, la presión dentro de los pulmones…</span></div>
+        <p>Explique por qué entra el aire en A.</p>${u.area("r4e","Por qué entra el aire",3)}</div>
+      <div class="ex-q">${u.q(5,"La presión.","Elija si el aire entra o sale.")}
+        <div class="ex-r">${u.sel("r6a","Presión del alvéolo mayor que la de la atmósfera",["entra","sale"])}<span>La presión del alvéolo es mayor que la de la atmósfera.</span></div>
+        <div class="ex-r">${u.sel("r6b","Presión del alvéolo menor que la de la atmósfera",["entra","sale"])}<span>La presión del alvéolo es menor que la de la atmósfera.</span></div></div>
+      <div class="ex-q">${u.q(6,"Limpieza y protección.","")}<p>a) ¿Cómo limpian el aire los cilios y el moco?</p>${u.area("r8a","Cómo limpian los cilios y el moco",2)}<p>b) ¿Qué es la pleura y para qué sirve el líquido que produce?</p>${u.area("r8b","Qué es la pleura y para qué sirve su líquido",2)}</div>
+    </div>
+    <div class="ex-c">
+      <div class="ex-q">${u.q(7,"El intercambio de gases.","Las flechas muestran hacia dónde pasa cada gas.")}${exLam("alveolo")}
+        ${u.fila("El gas 1 es",u.inp("r5a","Nombre del gas 1"))}${u.fila("El gas 2 es",u.inp("r5b","Nombre del gas 2"))}${u.fila("Pasan por un proceso llamado",u.inp("r5c","Nombre del proceso"))}
+        <p>¿Por qué cada gas va en esa dirección?</p>${u.area("r5d","Por qué cada gas va en esa dirección",3)}</div>
+      <div class="ex-q">${u.q(8,"Hemoglobina y mioglobina.","Elija H (hemoglobina) o M (mioglobina).")}
+        ${exElige(u,"r7s",["Está dentro de los glóbulos rojos.","Está en el músculo esquelético.","Tiene cuatro subunidades.","Se une con más fuerza al oxígeno."],["H","M"])}
+        <p>¿Qué hace la mioglobina durante un ejercicio intenso?</p>${u.area("r7a","Qué hace la mioglobina en un ejercicio intenso",3)}</div>
+    </div>
+  </div>`; }
+function examT6(u){ return `
+  <div class="ex-2">
+    <div class="ex-q">${u.q(1,"El sistema endocrino.","¿De qué se encarga?")}${u.area("e1a","De qué se encarga el sistema endocrino",3)}<p>¿Qué es una hormona?</p>${u.area("e1b","Qué es una hormona",2)}</div>
+    <div class="ex-q">${u.q(2,"Hormonas y glándulas.","Escriba qué glándula produce cada hormona.")}${["Insulina","Adrenalina","Estrógenos","Testosterona","Tiroxina","Parathormona"].map((t,i)=>u.fila(t,u.inp("e3t"+(i+1),"Glándula que produce: "+t))).join("")}</div>
+  </div>
+  <div class="ex-q full">${u.q(3,"Las glándulas.","Busque en el dibujo la glándula de cada descripción. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"e2","endocrino",["Está en el cerebro, debajo del tálamo, y controla el sistema endocrino","Produce la TSH, que estimula a otra glándula del cuello","Está en el cuello y regula los procesos metabólicos","Están sobre los riñones y ayudan en la respuesta al estrés","Regula la concentración de glucosa en la sangre","Desarrollan los caracteres sexuales femeninos","Desarrollan los caracteres sexuales masculinos"],7)}</div>
+  <div class="ex-2">
+    <div class="ex-c">
+      <div class="ex-q">${u.q(4,"Dos formas de responder.","Una curva es una respuesta nerviosa. La otra es una respuesta por hormonas.")}${exLam("velocidad")}
+        ${u.fila("La curva A es",u.sel("e4a","Tipo de respuesta de la curva A",["nerviosa","hormonal"]))}${u.fila("La curva B es",u.sel("e4b","Tipo de respuesta de la curva B",["nerviosa","hormonal"]))}<p>¿Cómo se dio cuenta?</p>${u.area("e4c","Cómo se dio cuenta",2)}</div>
+      <div class="ex-q">${u.q(5,"El viaje de una hormona.","Ordene del 1 al 4.")}${exElige(u,"e5o",["Viaja por el torrente sanguíneo.","El órgano cambia su actividad.","La glándula la produce y la secreta.","Llega al órgano que tiene que regular."],_rg(4))}</div>
+      <div class="ex-q">${u.q(6,"El páncreas.","Pertenece a dos sistemas a la vez. ¿A cuáles y por qué?")}${u.area("e7a","A qué dos sistemas pertenece el páncreas y por qué",3)}</div>
+    </div>
+    <div class="ex-c">
+      <div class="ex-q">${u.q(7,"La regulación.","El gráfico muestra las hormonas de la tiroides. La franja verde es lo normal.")}${exLam("hormona")}
+        <div class="ex-r">${u.sel("e6a","En el punto A, la TSH de la hipófisis",["aumenta","disminuye"])}<span>En el punto A, la TSH que produce la hipófisis…</span></div>
+        <div class="ex-r">${u.sel("e6b","En el punto B, la TSH de la hipófisis",["aumenta","disminuye"])}<span>En el punto B, la TSH que produce la hipófisis…</span></div>
+        <p>¿Cómo se llama este mecanismo y para qué le sirve al cuerpo?</p>${u.area("e6c","Nombre del mecanismo y para qué sirve",3)}</div>
+      <div class="ex-q">${u.q(8,"Una situación.","Faltan cinco minutos para su prueba y siente nervios.")}${u.fila("Glándulas que actúan:",u.inp("e8a","Glándulas que actúan"))}${u.fila("Una hormona que liberan:",u.inp("e8b","Hormona que liberan"))}<p>¿Para qué le sirve al cuerpo esa respuesta?</p>${u.area("e8c","Para qué sirve esa respuesta",2)}</div>
+      <div class="ex-q">${u.q(9,"Hormonas y músculo.","Elija A (anabólica, construye) o C (catabólica, degrada).")}${exElige(u,"e9s",["Testosterona","Cortisol","Hormona de crecimiento","Insulina"],["A","C"])}</div>
+    </div>
+  </div>`; }
+
 /* ---------- Exámenes creados por el entrenador ----------
    El índice (título, minutos, habilitado) está en config.teo; las consignas en "examenes" y las respuestas correctas en "claves". */
 const cfgEx=ex=>(S.config.teo&&S.config.teo[ex])||{};
@@ -1397,7 +1663,7 @@ async function teoriaAlumno(){
   for(const ex of exVisibles()){
     const E=EXAMENES[ex], t=await Store.getTeo(id,ex), ahora=t&&t.estado==="borrador"?await Store.horaTeo(id,ex):0, on=teoOn(ex), P=await pubLeer(id,ex,t);
     const fin=teoFin(ex,t,ahora), curso=t&&t.estado==="borrador"&&!fin, puede=t?t.estado==="permitida":on, n=t&&t.intento||1, ya=fin&&P.intentos.some(x=>x.n===n);
-    if(E.custom&&!t&&!on&&!P.intentos.length) continue;
+    if((E.custom||ex!=="t1")&&!t&&!on&&!P.intentos.length) continue;
     const st=curso?teoPill("lv-2",`En curso: te quedan ${Math.ceil(teoResta(ex,t,ahora)/6e4)} min`):puede?teoPill("lv-4",n>1?`Podés hacer el intento ${n}`:"Disponible"):fin&&!ya?teoPill("lv-3","Finalizada, en corrección"):P.intentos.length?teoPill("lv-4","Nota publicada"):teoPill("lv-0","No habilitada");
     const vale=P.intentos.find(x=>x.n===P.vale);
     cards.push(`<div class="card mt"><div class="ex-card"><div class="tx"><h3>${esc(E.titulo)}</h3><p class="muted" style="margin:0 0 8px">${E.custom?E.cant:E.qs.length} consignas · 10 puntos · ${E.minutos} minutos</p>${st}${!curso&&!puede&&!fin&&!P.intentos.length?`<p class="small muted" style="margin:8px 0 0">Tu profesor todavía no te la habilitó.</p>`:""}</div>
@@ -1471,7 +1737,7 @@ async function renderExamen(){
 /* ---------- Panel del entrenador ---------- */
 async function teoriaCoach(){
   const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(), D={}; let h="";
-  for(const ex of exVisibles()){
+  Store._lote={}; try{ for(const ex of exVisibles()){
     const E=EXAMENES[ex], [T,C,I,M,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex),Store.getClave(ex)]), on=teoOn(ex);
     D[ex]={}; al.forEach(a=>D[ex][a.id]=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya));
     const hay=al.some(a=>D[ex][a.id].xs.length);
@@ -1479,14 +1745,14 @@ async function teoriaCoach(){
       ${k?`<button class="btn btn-n btn-sm" data-resp="${ex}">Respuestas correctas</button>`:""}<button class="btn btn-g btn-sm" data-prev="${ex}">Vista previa</button>
       ${E.custom?`<button class="btn btn-g btn-sm" data-edit="${ex}">Editar</button><button class="btn btn-g btn-sm" data-dup="${ex}">Duplicar</button>`:`<label class="btn btn-sm ${k?"btn-g":"btn-n"}">${k?"Cambiar clave":"Cargar clave"}<input type="file" data-clave="${ex}" accept=".json,application/json" hidden></label>`}
       ${hay?`<button class="btn btn-d btn-sm" data-vac="${ex}">Eliminar todos los intentos</button>`:""}<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar examen</button></div>
-      ${k?"":`<div class="tnote">Cargá el archivo “Clave de correccion - Prueba 1.json” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
+      ${k?"":`<div class="tnote">Cargá el archivo “${ex==="t1"?"Clave de correccion - Prueba 1.json":"Claves de correccion - Pruebas 2 a 6.json"}” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
       <div class="row" style="margin-top:14px;justify-content:space-between"><b style="color:var(--navy)">Alumnos</b>${al.length?`<div class="row"><button class="btn btn-g btn-sm" data-todos="${ex}|1">Tildar todos</button><button class="btn btn-g btn-sm" data-todos="${ex}|0">Destildar todos</button></div>`:""}</div>
       ${al.map(a=>{ const e=D[ex][a.id], t=e.t, cur=e.xs.find(x=>x.curso), puede=!!cur||(t?t.estado==="permitida":on), V=e.xs.find(x=>x.n===e.vale), sig=t&&t.intento||1, K=`${a.id}|${ex}`;
         return `<div class="alu" data-alu="${K}"><div class="alu-h"><b>${esc(fullName(a))}</b><label class="chk"><input type="checkbox" data-puede="${K}" ${puede?"checked":""}> Puede rendir</label><span class="small muted">${cur?"":puede?(sig>1?`Tiene permitido el intento ${sig}`:"Todavía no empezó"):e.xs.length?"":"No puede entrar"}</span><span class="sp"></span>${V?`<span>Nota que vale: <b>${f2(V.cor.nota)}</b></span>`:""}</div>
         ${e.xs.map(x=>{ const q=`${K}|${x.n}`, c=x.cor; return `<div class="int"><b>Intento ${x.n}</b><span class="small muted">${fmtDate(hoyLocal(x.teo.entregada||x.teo.inicio))}</span>
           ${x.curso?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,x.teo,ya)/6e4)} min`):c?`<b>${f2(c.nota)} / 10</b><label class="chk"><input type="radio" name="vale-${a.id}-${ex}" data-vale="${q}" ${x.n===e.vale?"checked":""}> Es la que vale</label><label class="chk"><input type="checkbox" data-nota="${q}" ${c.ver>0?"checked":""}> Ve la nota</label><label class="chk"><input type="checkbox" data-corr="${q}" ${c.ver===2?"checked":""}> Ve la corrección</label>`:teoPill("lv-1","Para corregir")}
           <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</div>`;
-  }
+  } }finally{ Store._lote=null; }
   const guard=Object.keys(EXAMENES).filter(ex=>cfgEx(ex).oculta);
   if(guard.length) h+=`<div class="card mt"><h3>Exámenes guardados</h3>${guard.map(ex=>`<div class="int"><b>${esc(EXAMENES[ex].titulo)}</b><span class="small muted">Los alumnos no lo ven</span><span class="sp"></span><button class="btn btn-n btn-sm" data-vuelve="${ex}">Volver a agregar</button>${EXAMENES[ex].custom?`<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar</button>`:""}</div>`).join("")}</div>`;
   shell(`<div class="row" style="justify-content:space-between">${teoTitulo}<button class="btn btn-p" id="ex-nuevo">+ Agregar examen</button></div>`+(h||`<div class="card empty">No hay exámenes. Agregá uno para empezar.</div>`),()=>{
@@ -1495,11 +1761,12 @@ async function teoriaCoach(){
     const hacer=async(fn,msg)=>{ const y=window.scrollY; app.querySelectorAll("main button,main input").forEach(b=>b.disabled=true); try{ await fn(); if(msg) toast(msg); }catch(e){ await say("No se pudo guardar: "+(e.code==="permission-denied"?"Firebase no dio permiso. Actualizá las reglas de Firestore.":e.message)); } await renderTeoria(); window.scrollTo(0,y); };
     const no=()=>{ const y=window.scrollY; renderTeoria().then(()=>window.scrollTo(0,y)); };
     app.querySelector("#ex-nuevo").onclick=()=>go("editor",{edit:exBlanco()});
-    $("[data-on]",b=>b.onchange=()=>{ const on=b.checked; hacer(()=>Store.saveTeo(b.dataset.on,{on}),on?"Habilitada: pueden rendir los que no están destildados ✔":"Cerrada: sólo pueden rendir los que tildaste uno por uno"); });
+    $("[data-on]",b=>b.onchange=()=>{ const on=b.checked; hacer(()=>Store.saveTeo(b.dataset.on,{on,...(EXAMENES[b.dataset.on].custom?{}:{minutos:EXAMENES[b.dataset.on].minutos})}),on?"Habilitada: pueden rendir los que no están destildados ✔":"Cerrada: sólo pueden rendir los que tildaste uno por uno"); });
     $("[data-prev]",b=>b.onclick=()=>go("previa",{ex:b.dataset.prev}));
     $("[data-resp]",b=>b.onclick=()=>go("respuestas",{ex:b.dataset.resp}));
     $("[data-clave]",i=>i.onchange=async()=>{ const f=i.files[0]; if(!f) return;
       try{ let k; try{ k=JSON.parse(await f.text()); }catch(e){ throw new Error("Ese archivo no es una clave de corrección."); }
+        if(k&&k.tipo==="claves-campus-opk"&&Array.isArray(k.claves)){ const l=k.claves.filter(x=>x&&EXAMENES[x.examen]&&!EXAMENES[x.examen].custom&&x.campos&&exFields(x.examen).every(id=>x.campos[id])); if(!l.some(x=>x.examen===i.dataset.clave)) throw new Error("Ese archivo no tiene la clave de esta evaluación."); for(const x of l) await Store.saveClave(x.examen,{examen:x.examen,campos:x.campos}); toast(`Claves guardadas: ${l.length} pruebas ✔`); return renderTeoria(); }
         if(!k||!EXAMENES[k.examen]||k.examen!==i.dataset.clave||!k.campos||exFields(k.examen).some(id=>!k.campos[id])) throw new Error("Ese archivo no es la clave de esta evaluación.");
         await Store.saveClave(k.examen,k); toast("Respuestas correctas guardadas ✔"); renderTeoria(); }catch(e){ await say(e.message); i.value=""; } });
     $("[data-cor]",b=>b.onclick=()=>{ const [id,ex,n]=P(b.dataset.cor); go("corregir",{alumnoId:id,ex,intento:Number(n)}); });
@@ -1631,6 +1898,396 @@ async function renderCorregir(){
   });
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&S.oculta) S.oculta(); if(!document.hidden&&S.tic) S.tic(); });
+
+/* ===================== Foto y lectura del DNI =====================
+   La lectura se hace en el propio celular o computadora: primero el código de barras del frente
+   y, si no se puede, las letras del dorso. Las fotos no se mandan a ningún servicio externo. */
+const CDN="https://cdn.jsdelivr.net/npm/";
+const _scr={};
+const cargaScript=u=>_scr[u]||(_scr[u]=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=u; s.onload=ok; s.onerror=()=>{ delete _scr[u]; s.remove(); no(new Error("Sin conexión")); }; document.head.appendChild(s); }));
+const conLimite=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("tiempo")),ms))]);
+const fotoOk=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function abreFoto(src){ return new Promise((ok,no)=>{ const u=typeof src==="string"?src:URL.createObjectURL(src), i=new Image(); i.onload=()=>{ if(u!==src) setTimeout(()=>URL.revokeObjectURL(u),0); ok(i); }; i.onerror=()=>no(new Error("No se pudo abrir esa imagen. Probá con una foto JPG o PNG.")); i.src=u; }); }
+function aLienzo(img,max,giro=0){ const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, k=Math.min(1,max/Math.max(w,h)), W=Math.round(w*k), H=Math.round(h*k), c=document.createElement("canvas"), lado=giro%180!==0; c.width=lado?H:W; c.height=lado?W:H; const x=c.getContext("2d",{willReadFrequently:true}); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.translate(c.width/2,c.height/2); x.rotate(giro*Math.PI/180); x.drawImage(img,-W/2,-H/2,W,H); return c; }
+/* Achica la foto hasta que entre en la base de datos */
+function achica(img,max,tope){ let m=max,q=.82,s; for(let i=0;i<9;i++){ s=aLienzo(img,m).toDataURL("image/jpeg",q); if(s.length<=tope) break; if(q>.6) q-=.1; else m=Math.round(m*.82); } return s; }
+const DNI_TOPE=440000;
+
+const enTitulo=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim().replace(/(^|[\s'-])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase());
+const fechaIso=(d,m,y)=>{ const t=new Date(Date.UTC(y,m-1,d)); return t.getUTCFullYear()===+y&&t.getUTCMonth()===m-1&&t.getUTCDate()===+d?t.toISOString().slice(0,10):""; };
+function dniBarra(t){ const p=String(t).split("@").map(x=>x.trim()); let r=null;
+  if(p[0]===""&&p.length>8) r={dni:p[1],apellido:p[4],nombre:p[5],f:p[7],sexo:p[8]}; else if(p.length>6) r={apellido:p[1],nombre:p[2],sexo:p[3],dni:p[4],f:p[6]};
+  if(!r) return null; const f=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(r.f||""), n=(r.dni||"").replace(/\D/g,"").replace(/^0+/,""); if(!f||!/^\d{7,8}$/.test(n)||!r.apellido) return null;
+  return {dni:n,apellido:enTitulo(r.apellido),nombre:enTitulo(r.nombre),nacimiento:fechaIso(f[1],f[2],f[3]),sexo:/^[MF]$/.test(r.sexo)?r.sexo:""}; }
+/* Las tres líneas de letras del dorso traen dígitos de control: sólo se aceptan si dan bien */
+const mrzDig=s=>{ let t=0; [...s].forEach((c,i)=>{ const v=c==="<"?0:/\d/.test(c)?+c:c.charCodeAt(0)-55; t+=v*[7,3,1][i%3]; }); return t%10; };
+const mrzNum=s=>s.replace(/[OQD]/g,"0").replace(/[IL]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
+function dniMrz(t){ const L=String(t).toUpperCase().split("\n").map(x=>x.replace(/[«‹]/g,"<").replace(/[^A-Z0-9<]/g,"")).filter(x=>x.length>12), r={};
+  for(const x of L){
+    const a=/[I1L]DARG([0-9A-Z]{7,8})(<{1,2})([0-9A-Z])/.exec(x); if(a&&!r.dni){ const n=mrzNum(a[1]), k=(n+"<<<").slice(0,9); if(/^\d+$/.test(n)&&mrzDig(k)===+mrzNum(a[3])) r.dni=n; }
+    const b=/([0-9OQDILZSBG]{7})([MFX])([0-9OQDILZSBG]{7})[A-Z0-9]{3}/.exec(x); if(b&&!r.nacimiento){ const f=mrzNum(b[1]); if(mrzDig(f.slice(0,6))===+f[6]){ const yy=+f.slice(0,2), hoy=new Date().getFullYear()%100; r.nacimiento=fechaIso(f.slice(4,6),f.slice(2,4),(yy>hoy?1900:2000)+yy); if(b[2]!=="X") r.sexo=b[2]; } } }
+  const i=L.findIndex(x=>/\d{6}[0-9A-Z][MFX]/.test(x)), nom=L.slice(i+1).find(x=>/^[A-Z<]{4,}/.test(x)&&x.includes("<<")&&!/\d{3}/.test(x));
+  if(i>=0&&nom&&r.dni){ const z=nom.replace(/\d/g,"").replace(/<+$/,""), c=z.lastIndexOf("S<"), [ap,no=""]=z.includes("<<")?z.split("<<"):c>0?[z.slice(0,c),z.slice(c+2)]:[z]; const lim=s=>enTitulo(s.replace(/<+/g," ").replace(/\s+[KCL]+$/,"")); if(ap&&no){ r.apellido=lim(ap); r.nombre=lim(no); } }
+  return r.dni?r:null; }
+function dniDomicilio(t){ const m=/\S{0,2}M[IL1]{1,2}[CL]?[IL1]{1,3}[O0][^A-Z0-9]{0,4}([\s\S]{6,140}?)(?:LUGAR|NACIM|CUIL)/i.exec(String(t)); if(!m) return ""; let d=m[1].replace(/\s+/g," ").replace(/[|~“”"=«»\\]/g,"").replace(/(\s*[-–—]\s*){2,}/g," - ").trim();
+  const f=[...d.matchAll(/SAN J[UÚ]AN|MENDOZA|SAN LUIS|LA RIOJA|C[OÓ]RDOBA|BUENOS AIRES|CATAMARCA|SALTA|TUCUM[AÁ]N/gi)].pop(); if(f&&f.index>8) d=d.slice(0,f.index+f[0].length); if(/[_+!?;{}\[\]<>]/.test(d)||(d.match(/[A-ZÁÉÍÓÚÑ]{3,}/gi)||[]).length<2||!/\d|S\/N/i.test(d)) return ""; return enTitulo(d).replace(/[\s,.-]+$/,""); }
+/* franja del dorso en blanco y negro, para separar las letras del fondo de color */
+function franja(c,y0,y1){ const d=document.createElement("canvas"), h=Math.round(c.height*(y1-y0)); d.width=c.width; d.height=h; const x=d.getContext("2d"); x.drawImage(c,0,c.height*y0,c.width,h,0,0,c.width,h); const m=x.getImageData(0,0,d.width,h), a=m.data; for(let j=0;j<a.length;j+=4) a[j]=a[j+1]=a[j+2]=a[j]<95?0:a[j]>150?255:(a[j]-95)*4.6; x.putImageData(m,0,0); return d; }
+
+let _ocr=null;
+async function ocr(){ if(_ocr) return _ocr; await cargaScript(CDN+"tesseract.js@5.1.1/dist/tesseract.min.js");
+  _ocr=Tesseract.createWorker("spa",1,{workerPath:CDN+"tesseract.js@5.1.1/dist/worker.min.js",corePath:CDN+"tesseract.js-core@5.1.1",langPath:CDN+"@tesseract.js-data/spa@1.0.0/4.0.0_best_int"}); _ocr.catch(()=>{ _ocr=null; }); return _ocr; }
+async function leeBarra(img){ await cargaScript(CDN+"zxing-wasm@2.2.4/dist/iife/reader/index.js");
+  for(const [m,g] of [[2600,0],[1500,0],[1000,0],[2000,4],[2000,-4]]){ const c=aLienzo(img,m,g), rs=await ZXingWASM.readBarcodes(c.getContext("2d").getImageData(0,0,c.width,c.height),{formats:["PDF417"],tryHarder:true,tryRotate:true,maxNumberOfSymbols:2}); for(const r of rs){ const d=r.text&&dniBarra(r.text); if(d) return d; } }
+  return null; }
+async function leeLetras(img){ const w=await ocr(); let mejor=null, dom="", giroOk=null; const w0=img.naturalWidth>=img.naturalHeight?[0,180,90,270]:[0,90,270,180];
+  for(const g of w0){ const {data}=await w.recognize(aLienzo(img,1500,g)); const d=dniMrz(data.text); dom=dniDomicilio(data.text)||dom; if(d||dom||/IDARG|<<<</.test(data.text)){ mejor=d; giroOk=g; break; } }
+  if(giroOk!=null&&!(mejor&&mejor.apellido&&mejor.nacimiento)){ await w.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<"}); try{ for(const m of [1300,1800]){ const {data}=await w.recognize(aLienzo(img,m,giroOk)); const d=dniMrz(data.text); if(d) mejor={...d,...(mejor||{})}; if(mejor&&mejor.apellido&&mejor.nacimiento) break; } }finally{ await w.setParameters({tessedit_char_whitelist:""}); } }
+  if(giroOk!=null&&!dom){ const {data}=await w.recognize(franja(aLienzo(img,1500,giroOk),0,.3)); dom=dniDomicilio(data.text); }
+  return {datos:mejor,domicilio:dom}; }
+/* Devuelve los datos que pudo leer (o {}): nunca corta la inscripción si algo falla */
+async function leerDni(fotos,avisa=()=>{}){ const o={}, im=[]; for(const f of fotos) if(f) im.push(await abreFoto(f));
+  avisa("Leyendo el código del DNI…"); for(const i of im){ try{ const d=await conLimite(leeBarra(i),30000); if(d){ Object.assign(o,d); break; } }catch(e){} }
+  avisa("Leyendo las letras del dorso…"); for(const i of [...im].reverse()){ try{ const r=await conLimite(leeLetras(i),75000); if(r.datos) for(const k in r.datos) if(!o[k]) o[k]=r.datos[k]; if(r.domicilio&&!o.domicilio) o.domicilio=r.domicilio; if(o.dni&&o.domicilio) break; }catch(e){ if(e.message==="tiempo") break; } }
+  return o; }
+
+/* ===================== Fotos del DNI en los formularios ===================== */
+const DNI_CAMPOS=[["nombre","Nombre"],["apellido","Apellido"],["dni","DNI"],["sexo","Sexo"],["nacimiento","Fecha de nacimiento"],["domicilio","Domicilio"]];
+const dniIgual=(k,a,b)=>k==="dni"?digitos(a)===digitos(b):k==="nombre"||k==="apellido"?sinTilde(a)===sinTilde(b):String(a)===String(b);
+const dniTxt=(k,v)=>k==="sexo"?(v==="F"?"Mujer":"Varón"):k==="nacimiento"?fmtDate(v):v;
+const dniHTML=`<div class="grid g2">${[["frente","Frente"],["dorso","Dorso"]].map(([k,t])=>`<div class="dn"><div class="dn-v" data-dv="${k}"></div><label class="btn btn-n btn-sm">${t}: <span data-dl="${k}">subir foto</span><input type="file" accept="image/*" data-df="${k}" class="sr" aria-label="Foto del ${t.toLowerCase()} del DNI"></label></div>`).join("")}</div><div class="dn-s" data-ds role="status"></div><div data-dc></div>`;
+function verFoto(src,t){ const w=document.createElement("div"); w.className="modal-bg"; w.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(t)}" style="max-width:900px"><img src="${src}" alt="${esc(t)}" style="width:100%;border-radius:8px"><div class="row mt" style="justify-content:flex-end"><button class="btn btn-p">Cerrar</button></div></div>`; document.body.appendChild(w); const x=()=>w.remove(); w.onclick=e=>{ if(e.target===w) x(); }; w.querySelector("button").onclick=x; w.querySelector("button").focus(); }
+/* host: contenedor · F: formulario que se completa · ini: fotos ya guardadas · solo: lee al subir la foto */
+function dniUI(host,F,ini,alumno){ host.innerHTML=dniHTML; const fotos={frente:fotoOk(ini&&ini.frente)?ini.frente:"",dorso:fotoOk(ini&&ini.dorso)?ini.dorso:""}, orig={}; let cambio=false,turno=0,leido=null; const auto={};
+  const st=host.querySelector("[data-ds]"), tb=host.querySelector("[data-dc]"), val=k=>F.elements[k]?F.elements[k].value:"";
+  const pinta=()=>["frente","dorso"].forEach(k=>{ const v=host.querySelector(`[data-dv="${k}"]`), t=k==="frente"?"Frente del DNI":"Dorso del DNI"; v.innerHTML=fotos[k]?`<button type="button" aria-label="Ver ${t} en grande"><img src="${fotos[k]}" alt="${t}"></button>`:`<span>${k==="frente"?"El lado de tu foto":"El lado del domicilio"}</span>`; if(alumno&&!fotos[k]) v.innerHTML=`<span>Sin foto</span>`; const b=v.querySelector("button"); if(b) b.onclick=()=>verFoto(fotos[k],t); host.querySelector(`[data-dl="${k}"]`).textContent=fotos[k]?"cambiar foto":"subir foto"; });
+  const compara=()=>{ if(!leido) return; const f=DNI_CAMPOS.filter(([k])=>leido[k]); tb.innerHTML=f.length?`<table class="tbl dn-t"><thead><tr><th>Dato</th><th>En el DNI</th><th>En el formulario</th></tr></thead><tbody>${f.map(([k,t])=>{ const v=val(k), ok=v&&dniIgual(k,v,leido[k]); return `<tr><td>${t}</td><td>${esc(dniTxt(k,leido[k]))}</td><td>${ok?`<b class="up">Coincide</b>`:`<button type="button" class="btn btn-g btn-sm" data-us="${k}">Usar el del DNI</button>`}</td></tr>`; }).join("")}</tbody></table>`:"";
+    tb.querySelectorAll("[data-us]").forEach(b=>b.onclick=()=>{ F.elements[b.dataset.us].value=leido[b.dataset.us]; compara(); }); };
+  const leer=async()=>{ const src=["frente","dorso"].map(k=>orig[k]||fotos[k]).filter(Boolean); if(!src.length) return; const t=++turno; leido=null; tb.innerHTML=""; st.className="dn-s va";
+    let r={}; try{ r=await leerDni(src,m=>{ if(t===turno) st.textContent=m+" Podés seguir completando el formulario."; }); }catch(e){} if(t!==turno||!host.isConnected) return;
+    const n=DNI_CAMPOS.filter(([k])=>r[k]).length; if(!n){ st.className="dn-s mal"; st.textContent=alumno?"No se pudo leer el DNI. Compará los datos a mano con la foto.":"No pudimos leer tu DNI. Completá los datos a mano: la foto queda guardada igual."; return; }
+    leido=r; DNI_CAMPOS.forEach(([k])=>{ const e=F.elements[k]; if(r[k]&&e&&(!e.value.trim()||auto[k]===e.value)){ e.value=r[k]; auto[k]=r[k]; } }); st.className="dn-s bien"; st.textContent=(r.dni?"DNI leído ✔ ":"Se leyó una parte del DNI. ")+(alumno?"Compará los datos.":"Completamos lo que se pudo. Revisá que esté todo bien."); compara(); };
+  host.querySelectorAll("[data-df]").forEach(e=>e.onchange=async()=>{ const k=e.dataset.df, f=e.files[0]; if(!f) return; try{ const im=await abreFoto(f); fotos[k]=achica(im,1500,DNI_TOPE); orig[k]=f; cambio=true; pinta(); leer(); }catch(x){ say(x.message); } e.value=""; });
+  F.addEventListener("input",compara); F.addEventListener("change",compara); pinta();
+  return {fotos,leer,cambio:()=>cambio,hay:()=>!!(fotos.frente||fotos.dorso)}; }
+
+/* Trae un archivo con DNI ya recortados y pregunta a quién corresponde cada uno */
+async function importarDni(d){
+  const xs=d.dnis.filter(x=>x&&x.datos&&(fotoOk(x.frente)||fotoOk(x.dorso))); if(!xs.length) return say("Ese archivo no tiene fotos de DNI.");
+  const al=(await Store.listAlumnos()).sort((a,b)=>fullName(a).localeCompare(fullName(b))); let ins=[]; try{ ins=await Store.listInsc(); }catch(e){}
+  const pal=o=>fullName(o).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z]+/).filter(x=>x.length>2);
+  const busca=x=>{ const m=(x.email||"").toLowerCase(), w=pal(x.datos), T=[...al.map(a=>["a:"+a.id,a]),...ins.map(i=>["i:"+i.id,i])]; const r=T.find(([,a])=>digitos(a.dni)&&digitos(a.dni)===x.datos.dni)||T.find(([,a])=>m&&(a.email||"").toLowerCase()===m)||T.find(([,a])=>{ const p=pal(a); return p.length>1&&p.filter(z=>w.includes(z)).length>1; }); return r?r[0]:""; };
+  const w=document.createElement("div"); w.className="modal-bg"; w.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Agregar fotos de DNI" style="max-width:760px;max-height:92vh;overflow:auto"><h3 style="color:var(--navy);font-size:19px">Agregar fotos de DNI</h3><p class="muted" style="margin:4px 0 6px">Revisá a quién corresponde cada DNI. También se completan los datos que le falten a esa persona.</p>
+    ${xs.map((x,i)=>{ const v=busca(x); return `<div class="dn-r"><img src="${fotoOk(x.frente)?x.frente:x.dorso}" alt="DNI de ${esc(fullName(x.datos))}"><div style="flex:1;min-width:220px"><b>${esc(fullName(x.datos))}</b><div class="small muted">DNI ${esc(x.datos.dni)} · ${fmtDate(x.datos.nacimiento)}</div>${x.aviso?`<div class="tnote">${esc(x.aviso)}</div>`:""}<label class="f" style="margin-top:8px">Es de<select data-de="${i}"><option value="">No agregar</option><option value="+">Crear un alumno nuevo</option>${al.map(a=>`<option value="a:${a.id}" ${v==="a:"+a.id?"selected":""}>${esc(fullName(a))}</option>`).join("")}${ins.map(a=>`<option value="i:${esc(a.id)}" ${v==="i:"+a.id?"selected":""}>${esc(fullName(a))} (inscripción pendiente)</option>`).join("")}</select></label></div></div>`; }).join("")}
+    <div class="err" id="di-e" role="alert"></div><div class="row" style="justify-content:flex-end"><button class="btn btn-g" id="di-x">Cancelar</button><button class="btn btn-p" id="di-ok">Guardar</button></div></div>`; document.body.appendChild(w);
+  w.querySelector("#di-x").onclick=()=>w.remove();
+  w.querySelector("#di-ok").onclick=async e=>{ const sel=[...w.querySelectorAll("[data-de]")].map(s=>s.value), us=sel.filter(v=>v&&v!=="+"); if(new Set(us).size!==us.length){ w.querySelector("#di-e").textContent="Elegiste a la misma persona dos veces."; return; } if(!sel.some(Boolean)){ w.querySelector("#di-e").textContent="Elegí al menos una persona."; return; }
+    e.target.disabled=true; let n=0; const mal=[], nuevos=[];
+    for(let i=0;i<xs.length;i++){ const v=sel[i], x=xs[i]; if(!v) continue; try{
+      const f={frente:fotoOk(x.frente)?x.frente:"",dorso:fotoOk(x.dorso)?x.dorso:""}; let id=v.slice(2);
+      if(v==="+"){ const u=new Set((await Store.listAlumnos()).map(a=>(a.usuario||"").toLowerCase())); if(Store.mode==="local") u.add(LocalStore.coachUser().toLowerCase()); const p=genClave(), o={}; DNI_CAMPOS.forEach(([k])=>o[k]=x.datos[k]||""); const s=await Store.saveAlumno({...o,email:x.email||"",inicio:hoyLocal(Date.now()),objetivo:"Ingreso a Educación Física 2027",usuario:genUsuario(o.nombre,o.apellido,u)},p); id=s.id; nuevos.push([s,p]); try{ await Store.guardarAcceso(s,p); }catch(_){} }
+      await Store.saveDni(id,f);
+      if(v[0]!=="i"){ const a=await Store.getAlumno(id); DNI_CAMPOS.forEach(([k])=>{ if(x.datos[k]&&!String(a[k]||"").trim()) a[k]=x.datos[k]; }); a.dniFoto=true; await Store.saveAlumno(a); } n++; }catch(err){ mal.push(fullName(x.datos)+": "+(err.code==="permission-denied"?"Firebase no dio permiso. Actualizá las reglas de Firestore.":err.message)); } }
+    w.remove(); await go("home"); await say(`${n===1?"1 DNI agregado":n+" DNI agregados"}.${nuevos.length?` Alumnos nuevos: ${nuevos.map(([s])=>fullName(s)).join(", ")}. Su contraseña está en el botón “Acceso”.`:""}${mal.length?" No se pudo con: "+mal.join(" · "):""}`); };
+}
+
+/* ===================== Extraer información de los alumnos ===================== */
+const EXT=[["per","Datos personales"],["fic","Contacto, obra social y salud"],["tes","Resultados de los tests"],["teo","Notas de las evaluaciones teóricas"],["jue","Puntos en los juegos"],["not","Notas del entrenador"]];
+async function extraer(ids){
+  const al=(await Store.listAlumnos()).sort((a,b)=>fullName(a).localeCompare(fullName(b))), todos=!ids.length, xs=todos?al:al.filter(a=>ids.includes(a.id)); if(!xs.length) return say("Todavía no hay alumnos.");
+  const w=document.createElement("div"); w.className="modal-bg"; w.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Extraer información" style="max-width:520px"><h3 style="color:var(--navy);font-size:19px">Extraer información</h3><p style="margin:6px 0 12px">${todos?`No tildaste a nadie: se incluyen <b>todos los alumnos (${xs.length})</b>.`:`<b>${xs.length} ${xs.length===1?"alumno":"alumnos"}:</b> ${esc(xs.map(fullName).join(", "))}`}</p>
+    <div style="display:grid;gap:9px">${EXT.map(([k,t])=>`<label class="chk"><input type="checkbox" data-ex="${k}" ${k==="jue"||k==="not"?"":"checked"}> ${t}</label>`).join("")}<label class="chk"><input type="checkbox" data-ex="fot"> Fotos del DNI (sólo en el PDF)</label></div><div class="err" id="xt-e" role="alert" style="margin-top:8px"></div>
+    <div class="row"><button class="btn btn-p" id="xt-x">Descargar Excel</button><button class="btn btn-n" id="xt-p">Ver fichas y PDF</button><button class="btn btn-g" id="xt-c">Cerrar</button></div></div>`; document.body.appendChild(w);
+  const que=()=>[...w.querySelectorAll("[data-ex]:checked")].map(x=>x.dataset.ex), E=t=>{ w.querySelector("#xt-e").textContent=t; }; w.querySelector("#xt-c").onclick=()=>w.remove();
+  const hace_=(b,f)=>b.onclick=async()=>{ const q=que(); if(!q.length||(b.id==="xt-x"&&q.every(k=>k==="fot"))) return E("Tildá qué información querés."); E(""); b.disabled=true; try{ await f(q); w.remove(); }catch(e){ E("No se pudo preparar: "+(e.code==="permission-denied"?"Firebase no dio permiso.":e.message)); b.disabled=false; } };
+  hace_(w.querySelector("#xt-x"),async q=>bajaPlanilla(await tablaDatos(xs,q)));
+  hace_(w.querySelector("#xt-p"),async q=>{ const fot={}; if(q.includes("fot")) for(const a of xs) fot[a.id]=await Store.getDni(a.id); await go("fichas",{fichas:{xs,tabla:await tablaDatos(xs,q.filter(k=>k!=="fot")),fot:q.includes("fot")?fot:null}}); });
+  w.querySelector("#xt-x").focus(); }
+/* devuelve columnas agrupadas y una fila por alumno */
+async function tablaDatos(xs,q){ const cols=[], add=(g,t,f)=>cols.push({g,t,f});
+  add("","Apellido",a=>a.apellido); add("","Nombre",a=>a.nombre);
+  if(q.includes("per")){ const g="Datos personales"; add(g,"Sexo",a=>sexoOk(a.sexo)?sexTxt(a):""); add(g,"DNI",a=>a.dni); add(g,"Fecha de nacimiento",a=>a.nacimiento?fmtDate(a.nacimiento):""); add(g,"Edad",a=>age(a.nacimiento)); add(g,"Teléfono",a=>a.telefono); add(g,"Correo",a=>a.email); add(g,"Domicilio",a=>a.domicilio); add(g,"Se inscribe en",a=>a.institucion); add(g,"Inicio",a=>a.inicio?fmtDate(a.inicio):""); add(g,"Objetivo",a=>a.objetivo); add(g,"Usuario",a=>a.usuario); }
+  if(q.includes("fic")) FICHA.filter(([k])=>!["institucion","domicilio"].includes(k)).forEach(([k,t])=>add("Ficha de inscripción",t,a=>a[k]));
+  if(q.includes("tes")) MESES.forEach(m=>{ const r=(a,f)=>{ const x=res(a,m.k); return x?f(x):null; }, g="Tests de "+m.n; add(g,m.n+": total",a=>r(a,x=>x.total)); add(g,m.n+": máximo",a=>r(a,x=>x.max)); add(g,m.n+": %",a=>r(a,x=>Math.round(x.pct*10)/10)); BLOQUES.forEach(b=>add(g,m.n+": "+b.short,a=>r(a,x=>x.blocks[b.k].done?x.blocks[b.k].total:null))); });
+  if(q.includes("teo")){ const M=await notasTeo(xs); Object.keys(EXAMENES).filter(ex=>!cfgEx(ex).oculta).forEach(ex=>{ if(Object.keys(M[ex]).length) add("Evaluaciones teóricas",EXAMENES[ex].titulo,a=>M[ex][a.id]); }); }
+  if(q.includes("jue")){ let R=[]; try{ R=ranking(await Store.listPuntajes()); }catch(e){} add("Juegos","Puntos en los juegos",a=>{ const r=R.find(x=>x.uid===a.id); return r?r.pts:0; }); }
+  if(q.includes("not")) add("Notas del entrenador","Notas del entrenador",a=>a.notas);
+  return {cols,filas:xs.map(a=>cols.map(c=>{ const v=c.f(a); return v==null?"":v; }))}; }
+async function notasTeo(xs){ const o={}, ya=Date.now(); Store._lote={}; try{ for(const ex of Object.keys(EXAMENES)){ const [T,C,I,M]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex)]); o[ex]={}; xs.forEach(a=>{ const e=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya), v=e.xs.find(x=>x.n===e.vale); if(v&&v.cor) o[ex][a.id]=v.cor.nota; }); } }finally{ Store._lote=null; } return o; }
+function bajar(b,n){ const u=URL.createObjectURL(b), l=document.createElement("a"); l.href=u; l.download=n; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+async function bajaPlanilla({cols,filas}){ const n="alumnos-campus-opk-"+hoyLocal(Date.now()), H=cols.map(c=>c.t); let ok=false; try{ await cargaScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"); ok=!!window.XLSX; }catch(e){}
+  if(ok){ const s=XLSX.utils.aoa_to_sheet([H,...filas]); s["!cols"]=H.map((h,i)=>({wch:Math.min(45,Math.max(h.length,...filas.map(f=>String(f[i]).length))+2)})); s["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:filas.length,c:H.length-1}})}; const b=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(b,s,"Alumnos"); bajar(new Blob([XLSX.write(b,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),n+".xlsx"); }
+  else { const q=v=>typeof v==="number"?String(v).replace(".",","):`"${(/^[=+\-@\t]/.test(v)?"'":"")+String(v).replace(/"/g,'""')}"`; bajar(new Blob(["\ufeff"+[H,...filas].map(f=>f.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),n+".csv"); }
+  toast("Planilla descargada ✔"); }
+function renderFichas(){ const D=S.fichas; if(!D) return go("home"); const {cols,filas}=D.tabla, gs=[...new Set(cols.map(c=>c.g).filter(Boolean))];
+  shell(`<div class="row no-print" style="margin-bottom:12px"><button class="btn btn-g btn-sm" data-go="home">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Fichas: ${D.xs.length} ${D.xs.length===1?"alumno":"alumnos"}</h1><span class="sp"></span><button class="btn btn-p" id="fi-p">Descargar PDF</button></div>
+    ${D.xs.map((a,i)=>`<section class="card fi ${i?"mt":""}"><div class="row" style="border-bottom:3px solid var(--orange);padding-bottom:10px;margin-bottom:6px"><img src="${LOGO}" alt="" style="width:46px;border-radius:10px"><div><h2 style="font-size:21px;color:var(--navy)">${esc(fullName(a))}</h2><div class="small muted">Campus OPK · ${esc(S.config.temporada)}</div></div></div>
+      ${gs.map(g=>{ const c=cols.map((x,k)=>[x,filas[i][k]]).filter(([x,v])=>x.g===g&&v!==""); return c.length?`<h3 style="margin:12px 0 8px">${esc(g)}</h3><div class="ficha">${c.map(([x,v])=>`<div class="${String(v).length>60?"ancho":""}"><span>${esc(x.t.includes(": ")&&g.startsWith("Tests")?x.t.split(": ")[1]:x.t)}</span><b style="overflow-wrap:anywhere;white-space:pre-line">${esc(typeof v==="number"?v.toLocaleString("es-AR"):v)}</b></div>`).join("")}</div>`:""; }).join("")}
+      ${D.fot?(()=>{ const f=D.fot[a.id]||{}, l=["frente","dorso"].filter(k=>fotoOk(f[k])); return `<h3 style="margin:14px 0 8px">DNI</h3>${l.length?`<div class="fi-d">${l.map(k=>`<img src="${f[k]}" alt="${k} del DNI">`).join("")}</div>`:`<p class="muted" style="margin:0">Sin fotos cargadas.</p>`}`; })():""}</section>`).join("")}`,()=>{ app.querySelector("#fi-p").onclick=()=>{ toast("En el diálogo elegí “Guardar como PDF”."); setTimeout(()=>window.print(),350); }; }); }
+
+/* ===================== Juegos incluidos (preguntas del apunte de Fundamentos Biológicos) =====================
+   om = opción múltiple (ok = posición de la correcta) · vf = verdadero o falso · corta = escribir la palabra */
+const _om=(txt,ok,otras,exp,img)=>({t:"om",txt,ops:[ok,...otras],ok:0,exp,img:img||""}), _vf=(txt,ok,exp,img)=>({t:"vf",txt,ok:ok?"V":"F",exp,img:img||""}), _co=(txt,acep,exp,img)=>({t:"corta",txt,acep,exp,img:img||""});
+const JUEGOS0={
+  b1:{titulo:"El cuerpo en equilibrio",tema:"Introducción, metabolismo y homeostasis",qs:[
+    _om("¿Qué estudia la fisiología?","Cómo funcionan las partes del cuerpo",["Cómo se llaman los huesos","Cómo se ven las estructuras del cuerpo","Cómo se clasifican los seres vivos"],"La anatomía estudia las estructuras. La fisiología, sus funciones."),
+    _om("Si el cuerpo humano fuera un libro, ¿qué serían las células?","Las palabras",["Las letras","Los párrafos","Los capítulos"],"Las letras son el nivel químico, y las palabras son las células."),
+    _vf("Un tejido es un grupo de células que trabajan juntas.",true,"Hay cuatro tipos básicos: epitelial, conectivo, muscular y nervioso."),
+    _om("¿Cuál de estos NO es un tipo básico de tejido?","Digestivo",["Epitelial","Muscular","Nervioso"],"Los cuatro básicos son epitelial, conectivo, muscular y nervioso."),
+    _om("Después de entrenar comés bien y dormís. ¿Qué proceso hace crecer el músculo?","Anabolismo",["Catabolismo","Ósmosis","Digestión"],"El anabolismo construye moléculas grandes a partir de otras pequeñas, y gasta energía."),
+    _vf("El catabolismo construye moléculas grandes.",false,"Es al revés: las degrada en moléculas más pequeñas y libera energía."),
+    _om("¿Qué es la homeostasis?","El equilibrio dinámico del medio interno",["Un tipo de hormona","La división de las células","Una enfermedad de la sangre"],"El cuerpo lo mantiene todo el tiempo, dentro de márgenes estrechos.","lam:equilibrio"),
+    _om("¿Cuál es una glucemia normal, en mg cada 100 mL de sangre?","90",["40","150","200"],"Según el apunte, lo normal está entre 70 y 110."),
+    _co("¿Qué molécula usan las células como energía? Escribí su sigla.","atp; adenosin trifosfato; adenosintrifosfato","ATP es el adenosín trifosfato."),
+    _vf("La retroalimentación positiva aumenta el estímulo inicial.",true,"La negativa, en cambio, lo contrarresta para volver al equilibrio.")]},
+  b2:{titulo:"Misión: sistema nervioso",tema:"Neurona, encéfalo, médula y nervios",qs:[
+    _om("¿Qué parte de la neurona señala el signo?","Dendritas",["Axón","Núcleo","Vaina de mielina"],"Son prolongaciones cortas, numerosas y ramificadas.","lam:neurona:4"),
+    _om("¿Qué parte del encéfalo señala el signo?","Cerebelo",["Lóbulo frontal","Lóbulo occipital","Médula espinal"],"Coordina los movimientos finos, el equilibrio y la postura.","lam:encefalo:3"),
+    _om("Atajás una pelota porque la viste venir. ¿Qué lóbulo integró esa imagen?","Occipital",["Frontal","Temporal","Parietal"],"El lóbulo occipital integra la información visual.","lam:encefalo:1"),
+    _om("¿Qué forman juntos el encéfalo y la médula espinal?","El sistema nervioso central",["El sistema nervioso periférico","El sistema límbico","El sistema endocrino"],"El periférico está formado por los nervios y los ganglios."),
+    _vf("Las neuronas están pegadas unas a otras, sin ningún espacio.",false,"Entre ellas hay un pequeño espacio que se cruza en la sinapsis.","lam:sinapsis:1"),
+    _co("¿Cómo se llama el espacio de comunicación entre dos neuronas?","sinapsis; sinápsis; hendidura sinaptica; espacio sinaptico","La cruzan los neurotransmisores.","lam:sinapsis:1"),
+    _om("¿Qué sistema se activa en una situación de alerta o de huida?","Simpático",["Parasimpático","Entérico","Somático"],"Prepara al cuerpo para combatir o correr."),
+    _vf("El sistema nervioso parasimpático devuelve el cuerpo al reposo.",true,"Sus acciones son opuestas a las del simpático y conservan energía."),
+    _om("“Mariposas en el estómago”: ¿qué sistema nervioso tiene que ver?","Entérico",["Somático","Central","Motor"],"Controla la musculatura del tubo digestivo y se conecta con el sistema límbico."),
+    _om("¿Cuántos pares de nervios espinales hay?","31",["12","24","33"],"Los craneales son 12 pares y los espinales, 31.")]},
+  b3:{titulo:"A todo corazón",tema:"Sangre, corazón y vasos",qs:[
+    _om("¿Qué cavidad señala el signo?","Ventrículo izquierdo",["Ventrículo derecho","Aurícula izquierda","Aurícula derecha"],"Bombea la sangre a todo el cuerpo por la aorta.","lam:corazon:0"),
+    _om("¿Qué vaso señala el signo?","Arteria aorta",["Vena cava","Vena pulmonar","Arteria pulmonar"],"Nace del ventrículo izquierdo.","lam:corazon:4"),
+    _vf("El corazón es un músculo hueco del tamaño de un puño.",true,"Y su función es bombear la sangre a todo el cuerpo."),
+    _om("Te raspaste la rodilla. ¿Qué parte de la sangre ayuda a que deje de sangrar?","Las plaquetas",["Los glóbulos rojos","Los glóbulos blancos","El plasma"],"Intervienen en la coagulación.","lam:sangre3"),
+    _om("¿Quiénes capturan a los microbios?","Los glóbulos blancos",["Los glóbulos rojos","Las plaquetas","Las aurículas"],"Pueden cambiar de forma para salir de los vasos y atraparlos.","lam:sangre2"),
+    _vf("Las venas llevan la sangre desde el corazón hacia el cuerpo.",false,"Eso lo hacen las arterias. Las venas la traen de vuelta."),
+    _co("¿Cómo se llama el movimiento de contracción del corazón?","sistole; sistolico; movimiento sistolico","El de relajación es la diástole."),
+    _om("¿Dónde se carga de oxígeno la sangre?","En los pulmones",["En los riñones","En el hígado","En el ventrículo derecho"],"Ahí deja el dióxido de carbono y toma oxígeno.","lam:circuito"),
+    _om("¿Cuántas cavidades tiene el corazón?","4",["2","3","6"],"Dos aurículas arriba y dos ventrículos abajo.","lam:corazon"),
+    _vf("La circulación menor va del corazón a los pulmones y vuelve.",true,"La mayor recorre el resto del cuerpo.","lam:circuito")]},
+  b4:{titulo:"El viaje del sándwich",tema:"Aparato digestivo",qs:[
+    _om("¿Dónde empieza la digestión del sándwich?","En la boca",["En el estómago","En el esófago","En el intestino delgado"],"Los dientes lo trituran y la saliva empieza la descomposición química."),
+    _om("¿Qué órgano señala el signo?","Estómago",["Hígado","Páncreas","Intestino grueso"],"Agita el alimento hasta formar el quimo.","lam:digestivo:1"),
+    _om("¿Qué órgano señala el signo?","Hígado",["Bazo","Estómago","Páncreas"],"Produce la bilis, que llega al duodeno.","lam:digestivo:3"),
+    _co("¿Cómo se llama la papilla que sale del estómago?","quimo; el quimo","Antes de llegar ahí, en la boca, se llamaba bolo alimenticio."),
+    _vf("El intestino grueso es más largo que el delgado.",false,"El delgado mide unos 7 metros, y el grueso, poco más de un metro y medio.","lam:tramos"),
+    _om("¿Quiénes absorben los nutrientes?","Las vellosidades intestinales",["Las glándulas salivales","Los dientes","La vesícula biliar"],"Tapizan el intestino delgado."),
+    _vf("El hígado y el páncreas forman parte del tubo digestivo.",false,"Son parte del aparato digestivo, pero el alimento no pasa por ellos."),
+    _om("¿Cuál es la primera parte del intestino delgado?","Duodeno",["Yeyuno","Íleon","Ciego"],"El orden es duodeno, yeyuno e íleon."),
+    _om("¿Qué absorbe sobre todo el intestino grueso?","Agua",["Proteínas","Oxígeno","Bilis"],"Por eso las heces se vuelven sólidas."),
+    _om("¿Cuánto mide el tubo digestivo, desde la boca hasta el ano?","Unos 11 metros",["Unos 3 metros","Unos 5 metros","Unos 20 metros"],"Entra en el abdomen porque está muy replegado.")]},
+  b5:{titulo:"Respirá hondo",tema:"Aparato respiratorio",qs:[
+    _om("¿Qué parte señala el signo?","Tráquea",["Esófago","Faringe","Diafragma"],"Lleva el aire desde la laringe hasta los bronquios.","lam:respiratorio:3"),
+    _om("¿Qué parte señala el signo?","Diafragma",["Pleura","Bronquio","Tráquea"],"Es un músculo con forma de cúpula: al contraerse se aplana.","lam:respiratorio:2"),
+    _om("Gritás un gol. ¿Dónde están las cuerdas vocales que vibran?","En la laringe",["En la faringe","En la tráquea","En los bronquios"],"El aire que sale las hace vibrar."),
+    _vf("El intercambio de gases ocurre en los alvéolos.",true,"Hay unos 300 millones en los dos pulmones.","lam:alveolo"),
+    _om("¿Qué pasa con el diafragma cuando inspirás?","Se contrae y se aplana",["Se relaja y sube","Se detiene","Se llena de aire"],"Así se agranda la cavidad torácica.","lam:ventilacion"),
+    _om("¿Por qué entra el aire a los pulmones?","Porque baja la presión adentro",["Porque sube la presión adentro","Porque lo empuja el corazón","Porque lo absorbe la nariz"],"El aire va de donde hay más presión a donde hay menos."),
+    _co("¿Qué gas eliminamos al espirar?","dioxido de carbono; co2; anhidrido carbonico","Lo producen las células al obtener energía."),
+    _vf("La mioglobina está dentro de los glóbulos rojos.",false,"Está en el músculo esquelético. En los glóbulos rojos está la hemoglobina."),
+    _om("¿Qué transporta el oxígeno en la sangre?","La hemoglobina",["La insulina","La bilis","La pleura"],"Cada una puede llevar hasta cuatro moléculas de oxígeno."),
+    _om("¿Quiénes barren el moco y el polvo hacia la faringe?","Los cilios",["Los alvéolos","Las plaquetas","Los bronquiolos"],"Se mueven sin parar en la tráquea y los bronquios.")]},
+  b6:{titulo:"Mensajeros secretos",tema:"Sistema endocrino",qs:[
+    _om("¿Qué es una hormona?","Un mensajero químico",["Un tipo de célula","Un impulso eléctrico","Una vitamina"],"Viaja por la sangre hasta los tejidos y órganos."),
+    _om("¿Qué glándula señala el signo?","Tiroides",["Hipófisis","Páncreas","Suprarrenal"],"Está en el cuello y regula los procesos metabólicos.","lam:endocrino:1"),
+    _om("¿Qué glándulas señala el signo?","Suprarrenales",["Paratiroides","Testículos","Ovarios"],"Están sobre los riñones y ayudan en la respuesta al estrés.","lam:endocrino:5"),
+    _om("Comiste algo dulce y subió tu glucosa. ¿Qué órgano la regula?","El páncreas",["La tiroides","El riñón","El bazo"],"Produce insulina y glucagón.","lam:endocrino:0"),
+    _vf("Las hormonas actúan más rápido que los nervios.",false,"Los impulsos nerviosos son veloces. Las hormonas trabajan más lentamente.","lam:velocidad"),
+    _co("¿Qué hormona liberan las suprarrenales cuando te asustás?","adrenalina; noradrenalina; epinefrina","Ayuda en la respuesta al estrés."),
+    _om("¿Qué estimula la TSH?","La tiroides",["El páncreas","Los ovarios","El hipotálamo"],"Su sigla significa hormona estimulante de la tiroides."),
+    _vf("La testosterona es una hormona anabólica.",true,"Igual que la insulina y la hormona de crecimiento."),
+    _om("¿Dónde se produce la TSH?","En la hipófisis",["En la tiroides","En el páncreas","En las suprarrenales"],"Y cuando hay mucha T3 y T4, su producción se frena."),
+    _om("¿Por dónde viajan las hormonas?","Por la sangre",["Por los nervios","Por el aire","Por los huesos"],"Las glándulas las secretan hacia el torrente sanguíneo.")]}
+};
+
+/* ===================== Juegos, ranking y muro ===================== */
+const J_SEG=25, J_BIEN=100, J_RAPIDO=50;
+const coach=()=>S.session&&S.session.role==="coach";
+const f0=n=>Math.round(n||0).toLocaleString("es-AR");
+/* Lo que ven los compañeros: primer nombre e inicial del apellido. Las reglas de Firestore exigen este mismo formato. */
+const apodo=a=>a?String(a.nombre||"").split(" ")[0]+" "+String(a.apellido||"").slice(0,1)+".":"Profe";
+const juegoImg=i=>{ if(!i) return ""; if(fotoOk(i)) return `<img src="${i}" alt="Imagen de la pregunta">`; const [a,k,p]=String(i).split(":"); return a==="lam"&&DIB[k]?dib(k,p?{p:Number(p)}:{}):""; };
+/* une los juegos incluidos con los cambios guardados y los creados por el profesor */
+function armaJuegos(docs){ const o={}; Object.keys(JUEGOS0).forEach(k=>{ o[k]={id:k,base:true,on:true,...JUEGOS0[k],...(docs[k]||{})}; }); Object.keys(docs).forEach(k=>{ if(!o[k]&&Array.isArray(docs[k].qs)) o[k]={on:false,...docs[k],id:k}; }); return Object.values(o); }
+async function leeJuegos(){ try{ return {xs:armaJuegos(await Store.listJuegos()),ok:true}; }catch(e){ return {xs:armaJuegos({}),ok:false}; } }
+const juegoMax=j=>j.qs.length*(J_BIEN+J_RAPIDO);
+/* suma el mejor puntaje de cada juego: repetir el mismo no acumula */
+function ranking(ps){ const o={}; ps.forEach(p=>{ const r=o[p.uid]=o[p.uid]||{uid:p.uid,nombre:p.nombre,pts:0,n:0}; r.pts+=p.pts; r.n++; }); return Object.values(o).sort((a,b)=>b.pts-a.pts||a.nombre.localeCompare(b.nombre)); }
+const FALLO_REGLAS="Falta actualizar las reglas de Firestore para que funcionen los juegos, el ranking y el muro.";
+const linkApp=()=>/^http/.test(location.protocol)?location.origin+location.pathname:"";
+async function compartir(txt){ const u=linkApp(), t=txt+(u?"\n"+u:""); if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name==="AbortError") return; } } window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); }
+
+const muroCaja=()=>`<aside class="card muro no-print" aria-label="Muro"><h3>El muro</h3><p class="small muted" style="margin:0 0 10px">Lo ven todos los alumnos y el profesor. Bromas sí, burlas no.</p><form id="mu-f"><label class="f"><span class="sr">Escribí un comentario</span><textarea id="mu-t" rows="2" maxlength="300" placeholder="Contá algo, desafiá a alguien…"></textarea></label><div class="row" style="margin-top:8px;justify-content:space-between"><span class="small muted" id="mu-n">0 / 300</span><button class="btn btn-p btn-sm">Publicar</button></div></form><div id="mu-l" role="log" aria-live="polite"><div class="muted small" style="padding:14px 0">Cargando comentarios…</div></div></aside>`;
+const hace=ms=>{ if(!ms) return "ahora"; const m=Math.floor((Date.now()-ms)/6e4); return m<1?"ahora":m<60?`hace ${m} min`:m<1440?`hace ${Math.floor(m/60)} h`:fmtDate(hoyLocal(ms)); };
+const REAC=["😂","👏","🔥","🤯"];
+function montaMuro(yo){
+  const L=app.querySelector("#mu-l"), T=app.querySelector("#mu-t"), F=app.querySelector("#mu-f"); if(!L) return; const mio=coach()?"coach":S.session.id;
+  if(S.config.muro===false&&!coach()){ F.innerHTML=`<p class="small muted">El profesor cerró los comentarios por ahora.</p>`; }
+  T&&(T.oninput=()=>{ app.querySelector("#mu-n").textContent=T.value.length+" / 300"; });
+  F.onsubmit=async e=>{ e.preventDefault(); const t=T.value.trim(); if(!t) return T.focus(); const b=F.querySelector("button"); b.disabled=true;
+    try{ await Store.comentar({uid:Store.miId(),nombre:apodo(yo),txt:t}); T.value=""; T.oninput(); }catch(x){ say("No se pudo publicar: "+(x.code==="permission-denied"?"el muro está cerrado o falta actualizar las reglas de Firestore.":"revisá tu conexión.")); } setTimeout(()=>{ b.disabled=false; },2500); };
+  const pinta=xs=>{ if(!L.isConnected) return; const yoId=Store.miId();
+    L.innerHTML=xs.length?xs.map(c=>{ const R=c.reac||{}, n={}; Object.values(R).forEach(r=>{ n[r]=(n[r]||0)+1; }); return `<article class="com"><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="avatar" style="width:30px;height:30px;font-size:13px">${esc(String(c.nombre||"?")[0])}</span><b>${esc(c.nombre)}</b><span class="small muted">${hace(c.fecha)}</span><span class="sp"></span>${coach()||c.uid===yoId?`<button class="mlink" style="margin:0" data-mb="${esc(c.id)}">Borrar</button>`:""}</div><p>${esc(c.txt)}</p><div class="reac">${REAC.map(r=>`<button type="button" class="${R[yoId]===r?"on":""}" data-mr="${esc(c.id)}" data-r="${r}" aria-pressed="${R[yoId]===r}" aria-label="Reaccionar con ${r}">${r}${n[r]?` <b>${n[r]}</b>`:""}</button>`).join("")}</div></article>`; }).join(""):`<div class="muted small" style="padding:14px 0">Todavía no hay comentarios. Rompé el hielo.</div>`;
+    L.querySelectorAll("[data-mr]").forEach(b=>b.onclick=async()=>{ try{ await Store.reaccionar(b.dataset.mr,b.classList.contains("on")?null:b.dataset.r); }catch(e){ toast("No se pudo guardar la reacción"); } });
+    L.querySelectorAll("[data-mb]").forEach(b=>b.onclick=async()=>{ if(!await ask("¿Borrar este comentario?")) return; try{ await Store.borrarCom(b.dataset.mb); }catch(e){ say("No se pudo borrar. Revisá tu conexión."); } }); };
+  if(S.callar) S.callar();
+  S.callar=Store.oyeMuro(pinta,()=>{ if(L.isConnected) L.innerHTML=`<div class="tnote">${coach()?FALLO_REGLAS:"El muro no está disponible por ahora."}</div>`; });
+}
+const conMuro=h=>`<div class="jg"><div class="jg-m">${h}</div>${muroCaja()}</div>`;
+
+async function renderJuegos(){
+  const [{xs,ok},ps,yo,cfg]=await Promise.all([leeJuegos(),Store.listPuntajes().catch(()=>null),coach()?null:Store.getAlumno(S.session.id),Store.getConfig()]); S.config=cfg;
+  const P=(ps||[]).filter(p=>xs.some(j=>j.id===p.juego)), R=ranking(P), C=coach(), ver=xs.filter(j=>C||j.on), id=Store.miId(), pos=R.findIndex(r=>r.uid===id);
+  const card=j=>{ const mejor=P.filter(p=>p.juego===j.id).sort((a,b)=>b.pts-a.pts)[0], mio=P.find(p=>p.juego===j.id&&p.uid===id), con=j.qs.find(q=>q.img);
+    return `<div class="card jc ${j.on?"":"off"}"><div class="jc-i">${con?juegoImg(con.img):""}</div><div class="jc-t"><h3>${esc(j.titulo)}</h3><p class="muted small">${esc(j.tema||"")} · ${j.qs.length} preguntas</p>
+      <p class="small">${mejor?`A superar: <b>${esc(mejor.nombre)}</b>, ${f0(mejor.pts)} puntos`:"Todavía no jugó nadie. Podés ser el primer puesto."}${mio?`<br>Tu mejor: <b>${f0(mio.pts)}</b>`:""}</p>
+      <div class="row"><button class="btn btn-p btn-sm" data-jug="${j.id}">${C?"Probar":mio?"Jugar otra vez":"Jugar"}</button>${C?`<label class="chk"><input type="checkbox" data-jon="${j.id}" ${j.on?"checked":""}> Abierto para todos</label>`:""}</div>
+      ${C?`<div class="row" style="margin-top:8px"><button class="btn btn-g btn-sm" data-jed="${j.id}">Editar</button><button class="btn btn-g btn-sm" data-jdu="${j.id}">Duplicar</button><button class="btn btn-g btn-sm" data-jre="${j.id}">Borrar puntajes</button>${j.base?"":`<button class="btn btn-d btn-sm" data-jel="${j.id}">Eliminar</button>`}</div>`:""}</div></div>`; };
+  shell(`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Juegos</h1><div class="muted small">Practicá, sumá puntos y subí en el ranking.</div></div>${C?`<div class="row"><label class="chk"><input type="checkbox" id="mu-on" ${S.config.muro===false?"":"checked"}> Muro abierto</label><button class="btn btn-p" id="j-n">+ Crear juego</button></div>`:""}</div>
+    ${(!ok||!ps)&&C?`<div class="tnote" style="margin-bottom:14px"><b>${FALLO_REGLAS}</b></div>`:""}
+    ${conMuro(`<div class="card"><h3>Ranking</h3>${R.length?`<ol class="rk">${R.slice(0,10).map((r,i)=>`<li class="${r.uid===id?"yo":""}"><span class="rk-n">${["🥇","🥈","🥉"][i]||i+1}</span><b>${esc(r.nombre)}</b><span class="small muted">${r.n} ${r.n===1?"juego":"juegos"}</span><span class="sp"></span><b>${f0(r.pts)}</b></li>`).join("")}${pos>9?`<li class="yo"><span class="rk-n">${pos+1}</span><b>${esc(R[pos].nombre)}</b><span class="sp"></span><b>${f0(R[pos].pts)}</b></li>`:""}</ol>`:`<p class="muted" style="margin:0">El ranking está vacío. Jugá una partida para estrenarlo.</p>`}<p class="small muted" style="margin:10px 0 0">Cuenta tu mejor puntaje en cada juego.</p></div>
+      <div class="jl">${ver.map(card).join("")||`<div class="card empty">Todavía no hay juegos abiertos.</div>`}</div>`)}`,()=>{
+    montaMuro(yo); const $=(s,f)=>app.querySelectorAll(s).forEach(f), J=k=>xs.find(j=>j.id===k), mal=e=>say("No se pudo guardar: "+(e.code==="permission-denied"?FALLO_REGLAS:e.message));
+    $("[data-jug]",b=>b.onclick=()=>go("jugar",{juego:b.dataset.jug}));
+    if(!C) return;
+    app.querySelector("#j-n").onclick=()=>go("juegoed",{jed:{id:null,titulo:"",tema:"",qs:[jNueva()]}});
+    app.querySelector("#mu-on").onchange=async e=>{ const v=e.target.checked; try{ await Store.saveConfig({...S.config,muro:v}); S.config.muro=v; toast(v?"Muro abierto ✔":"Muro cerrado: nadie puede comentar"); }catch(x){ e.target.checked=!v; mal(x); } };
+    $("[data-jon]",b=>b.onchange=async()=>{ const j=J(b.dataset.jon); try{ await Store.saveJuego(j.id,{on:b.checked}); toast(b.checked?"Juego abierto para todos ✔":"Juego cerrado"); renderJuegos(); }catch(e){ b.checked=!b.checked; mal(e); } });
+    const copia=(j,id,t)=>({id,titulo:t,tema:j.tema||"",qs:JSON.parse(JSON.stringify(j.qs)).map(q=>({ops:["",""],acep:"",exp:"",img:"",...q}))});
+    $("[data-jed]",b=>b.onclick=()=>{ const j=J(b.dataset.jed); go("juegoed",{jed:copia(j,j.id,j.titulo)}); });
+    $("[data-jdu]",b=>b.onclick=()=>{ const j=J(b.dataset.jdu); go("juegoed",{jed:copia(j,null,j.titulo+" (copia)")}); });
+    $("[data-jre]",b=>b.onclick=async()=>{ const j=J(b.dataset.jre); if(!await ask(`¿Borrar los puntajes de todos en “${j.titulo}”? No se puede deshacer.`)) return; try{ await Store.borraPuntajes(p=>p.juego===j.id); toast("Puntajes borrados"); }catch(e){ mal(e); } renderJuegos(); });
+    $("[data-jel]",b=>b.onclick=async()=>{ const j=J(b.dataset.jel); if(!await ask(`¿Eliminar el juego “${j.titulo}” y sus puntajes? No se puede deshacer.`)) return; try{ await Store.borraPuntajes(p=>p.juego===j.id); await Store.delJuego(j.id); toast("Juego eliminado"); }catch(e){ mal(e); } renderJuegos(); });
+  });
+}
+
+/* ---------- Partida ---------- */
+const mezcla=xs=>{ const a=[...xs]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const jBien=(q,v)=>q.t==="corta"?String(q.acep||"").split(";").map(exNorm).filter(Boolean).some(x=>{ const t=exNorm(v); return t===x||(x.length>5&&exDist(t,x)<=1); }):String(v)===String(q.ok);
+async function renderJugar(){
+  const {xs}=await leeJuegos(), j=xs.find(x=>x.id===S.juego), yo=coach()?null:await Store.getAlumno(S.session.id); if(!j||(!j.on&&!coach())) return go("juegos");
+  const qs=mezcla(j.qs); let i=0,pts=0,bien=0,racha=0,mejorR=0,fin=0,abierta=false; const repaso=[];
+  shell(`<div class="row" style="margin-bottom:12px"><button class="btn btn-g btn-sm" data-go="juegos">← Salir</button><h1 style="font-size:22px;color:var(--navy)">${esc(j.titulo)}</h1></div>${conMuro(`<div class="card jq" id="jq"></div>`)}`,()=>{ montaMuro(yo); const C=app.querySelector("#jq");
+    const parar=()=>{ clearInterval(S.reloj); S.tic=null; };
+    const pregunta=()=>{ const q=qs[i]; abierta=true; fin=Date.now()+J_SEG*1000; const im=juegoImg(q.img);
+      C.innerHTML=`<div class="row jq-h"><b>${i+1} de ${qs.length}</b><span class="sp"></span>${racha>1?`<span class="pill lv-2">🔥 ${racha} seguidas</span>`:""}<b>${f0(pts)} puntos</b></div><div class="bar" style="height:12px"><i id="jq-b" style="width:100%;background:var(--orange)"></i></div>
+        ${im?`<div class="jq-i">${im}</div>`:""}<h2 class="jq-p" tabindex="-1">${esc(q.txt)}</h2>
+        ${q.t==="corta"?`<form id="jq-f" class="row"><input id="jq-c" class="search" style="flex:1;font-size:18px" maxlength="60" autocomplete="off" aria-label="Tu respuesta" placeholder="Escribí tu respuesta"><button class="btn btn-p">Responder</button></form>`
+        :`<div class="jq-o">${(q.t==="vf"?[["V","Verdadero"],["F","Falso"]]:mezcla(q.ops.map((t,k)=>[k,t]))).map(([v,t])=>`<button type="button" data-v="${v}">${esc(t)}</button>`).join("")}</div>`}<div id="jq-r" role="status"></div>`;
+      C.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>responde(b.dataset.v)); const f=C.querySelector("#jq-f"); if(f){ f.onsubmit=e=>{ e.preventDefault(); const v=C.querySelector("#jq-c").value.trim(); if(v) responde(v); }; C.querySelector("#jq-c").focus(); } else C.querySelector(".jq-p").focus();
+      parar(); S.tic=()=>{ if(!abierta) return; const r=fin-Date.now(), b=C.querySelector("#jq-b"); if(!b) return parar(); b.style.width=Math.max(0,r/J_SEG/10)+"%"; if(r<6000) b.style.background="var(--red)"; if(r<=0) responde(null); }; S.reloj=setInterval(S.tic,200); };
+    const responde=v=>{ if(!abierta) return; abierta=false; parar(); const q=qs[i], ok=v!==null&&jBien(q,v), corr=q.t==="om"?q.ops[q.ok]:q.t==="vf"?(q.ok==="V"?"Verdadero":"Falso"):String(q.acep).split(";")[0].trim(); let g=0;
+      if(ok){ g=J_BIEN+Math.round(J_RAPIDO*Math.max(0,fin-Date.now())/(J_SEG*1000)); pts+=g; bien++; racha++; mejorR=Math.max(mejorR,racha); } else { racha=0; repaso.push([q.txt,corr]); }
+      C.querySelectorAll("[data-v]").forEach(b=>{ b.disabled=true; if(jBien(q,b.dataset.v)) b.classList.add("bien"); else if(b.dataset.v===String(v)) b.classList.add("mal"); }); C.querySelectorAll("#jq-f input,#jq-f button").forEach(b=>b.disabled=true);
+      C.querySelector("#jq-r").innerHTML=`<div class="jq-e ${ok?"si":"no"}"><b>${ok?`¡Bien! +${g}`:v===null?"Se terminó el tiempo":"Casi"}</b>${ok?"":`<div>La correcta: <b>${esc(corr)}</b></div>`}${q.exp?`<div>${esc(q.exp)}</div>`:""}</div><button class="btn btn-n" id="jq-s">${i<qs.length-1?"Siguiente":"Ver mi resultado"}</button>`;
+      const s=C.querySelector("#jq-s"); s.onclick=()=>{ i++; i<qs.length?pregunta():final(); }; s.focus({preventScroll:true}); s.scrollIntoView({block:"nearest"}); };
+    const final=async()=>{ parar(); let aviso="",rec=false; C.innerHTML=`<div class="empty">Guardando tu puntaje…</div>`;
+      if(yo){ try{ rec=await Store.savePuntaje({uid:Store.miId(),nombre:apodo(yo),juego:j.id,pts}); }catch(e){ aviso="Tu puntaje no se pudo guardar en el ranking. Revisá tu conexión o avisale a tu profesor."; } }
+      let lugar=""; try{ const R=ranking(await Store.listPuntajes()), k=R.findIndex(r=>r.uid===Store.miId()); if(k>=0) lugar=`Estás en el puesto ${k+1} de ${R.length}.`; }catch(e){}
+      if(!C.isConnected) return; const pc=bien/qs.length, frase=pc===1?"¡Perfecto!":pc>=.8?"¡Muy bien!":pc>=.5?"¡Vas bien!":"A repasar y volver";
+      C.innerHTML=`<div style="text-align:center"><div style="font-size:52px" aria-hidden="true">${pc===1?"🏆":pc>=.8?"🎉":pc>=.5?"💪":"📚"}</div><h2 style="font-size:28px;color:var(--navy)" tabindex="-1" id="jq-z">${frase}</h2><div class="jq-tot">${f0(pts)} <small>puntos</small></div><p>${bien} de ${qs.length} correctas${mejorR>1?` · mejor racha: ${mejorR}`:""}${rec?" · <b>nuevo récord personal</b>":""}<br>${coach()?"Es una prueba: tu puntaje no entra en el ranking.":lugar}</p></div>
+        ${aviso?`<div class="tnote">${aviso}</div>`:""}
+        <div class="row" style="justify-content:center;margin:14px 0"><button class="btn btn-p" id="j-o">Jugar otra vez</button><button class="btn btn-n" id="j-c">Compartir</button><button class="btn btn-g" id="j-m">Contarlo en el muro</button><button class="btn btn-g" data-v2="1">Ver ranking</button></div>
+        ${repaso.length?`<h3 class="mt">Para repasar</h3>${repaso.map(([t,c])=>`<div class="tnote"><b>${esc(t)}</b><br>${esc(c)}</div>`).join("")}`:""}`;
+      const t=`Saqué ${f0(pts)} puntos en “${j.titulo}” (${bien} de ${qs.length}). ¿Me ganás?`; C.querySelector("#jq-z").focus();
+      C.querySelector("#j-o").onclick=()=>renderJugar(); C.querySelector("#j-c").onclick=()=>compartir(t+" Campus OPK"); C.querySelector("[data-v2]").onclick=()=>go("juegos");
+      C.querySelector("#j-m").onclick=async e=>{ e.target.disabled=true; try{ await Store.comentar({uid:Store.miId(),nombre:apodo(yo),txt:t}); toast("Publicado en el muro ✔"); }catch(x){ e.target.disabled=false; say("No se pudo publicar en el muro."); } }; };
+    pregunta(); });
+}
+
+/* ---------- Crear o editar un juego ---------- */
+const J_TIPOS=[["om","Opción múltiple"],["vf","Verdadero o falso"],["corta","Completar"]];
+const jNueva=(t="om")=>({t,txt:"",ops:["","","",""],ok:"",acep:"",exp:"",img:""});
+/* Lee preguntas pegadas: P: / A) / *B) / V o F / R: / E: */
+function jPegar(txt){ const out=[]; let q=null; const cierra=()=>{ if(!q) return; if(q.t==="om"&&q.ops.length<2&&q.acep) q.t="corta"; if(q.t==="om") while(q.ops.length<2) q.ops.push(""); out.push(q); q=null; };
+  String(txt).split("\n").forEach(l=>{ l=l.replace(/\*\*/g,"").trim(); if(!l) return; let m;
+    if((m=/^(?:P|Pregunta)\s*\d*\s*[:.)-]\s*(.+)/i.exec(l))||(m=/^\d+\s*[.)-]\s*(.+)/.exec(l))){ cierra(); q={...jNueva(),ops:[],txt:m[1]}; }
+    else if(!q) return; else if(m=/^(?:E|Explicaci[oó]n)\s*:\s*(.+)/i.exec(l)) q.exp=m[1];
+    else if(m=/^(?:R|Respuesta)\s*:\s*(.+)/i.exec(l)){ const v=m[1].trim(); if(/^(v|verdadero)\.?$/i.test(v)){ q.t="vf"; q.ok="V"; } else if(/^(f|falso)\.?$/i.test(v)){ q.t="vf"; q.ok="F"; } else if(/^[A-H]\)?$/i.test(v)&&q.ops.length) q.ok=LETRAS.indexOf(v[0].toUpperCase()); else q.acep=v; }
+    else if(m=/^(\*?)\s*([A-H])\s*[).:-]\s*(\*?)\s*(.+?)\s*(\*?)$/i.exec(l)){ if(q.ops.length<8){ q.ops.push(m[4]); if(m[1]||m[3]||m[5]) q.ok=q.ops.length-1; } } });
+  cierra(); return out; }
+const J_PEDIDO=`Leé el documento que te adjunto y armá 10 preguntas para un juego de repaso. Usá sólo lo que dice el documento. Mezclá opción múltiple, verdadero o falso y completar. Escribilas exactamente con este formato, sin nada más:
+
+P: ¿Pregunta de opción múltiple?
+A) opción
+*B) opción correcta (con asterisco adelante)
+C) opción
+D) opción
+E: explicación corta
+
+P: Afirmación para decir si es verdadera o falsa.
+R: Falso
+E: explicación corta
+
+P: ¿Pregunta para completar con una palabra?
+R: respuesta; otra forma válida de escribirla
+E: explicación corta`;
+function renderJuegoEd(){
+  const X=S.jed; if(!X||!coach()) return go("juegos"); let sucio=false;
+  const lams=Object.entries(DIB).flatMap(([k,d])=>[[`lam:${k}`,d.n],...d.m.map((_,i)=>[`lam:${k}:${i}`,`${d.n}, parte señalada ${i+1}`])]);
+  shell(`<div style="max-width:860px;margin:0 auto"><div class="row" style="margin-bottom:12px"><button class="btn btn-g btn-sm" data-go="juegos">← Volver</button><h1 style="font-size:24px;color:var(--navy);text-transform:uppercase">${X.id?"Editar juego":"Crear juego"}</h1></div>
+    <div class="card"><div class="grid g2"><label class="f">Nombre del juego<input id="je-t" maxlength="80" value="${esc(X.titulo)}" placeholder="Ej.: Desafío de la célula"></label><label class="f">Tema<input id="je-m" maxlength="120" value="${esc(X.tema)}" placeholder="Ej.: Partes de la célula"></label></div></div>
+    <details class="card mt"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">Generar preguntas desde un documento</summary><ol style="padding-left:20px"><li>Copiá el pedido y pegalo en Claude, junto con tu documento.</li><li>Copiá lo que te responda y pegalo acá abajo.</li></ol><button type="button" class="btn btn-n btn-sm" id="je-c">Copiar el pedido</button><label class="f mt">Preguntas para agregar<textarea id="je-p" rows="6"></textarea></label><button type="button" class="btn btn-p btn-sm" id="je-a" style="margin-top:8px">Agregar estas preguntas</button></details>
+    <div id="je-q"></div><div class="row mt"><span class="muted">Agregar pregunta:</span>${J_TIPOS.map(([k,t])=>`<button type="button" class="btn btn-g btn-sm" data-jm="${k}">+ ${t}</button>`).join("")}</div>
+    <div class="sticky-total"><div class="small" id="je-s"></div><div class="sp"></div><button class="btn btn-p" id="je-ok">Guardar juego</button></div></div>`,()=>{
+    const Q=app.querySelector("#je-q");
+    const pinta=()=>{ app.querySelector("#je-s").textContent=`${X.qs.length} ${X.qs.length===1?"pregunta":"preguntas"}`;
+      Q.innerHTML=X.qs.map((q,i)=>`<div class="card mt ed-q" data-i="${i}"><div class="row"><b style="color:var(--navy);font-size:17px">${i+1}</b><select data-k="t" aria-label="Tipo de pregunta ${i+1}">${J_TIPOS.map(([k,t])=>`<option value="${k}" ${k===q.t?"selected":""}>${t}</option>`).join("")}</select><span class="sp"></span><button type="button" class="btn btn-d btn-sm" data-jx="1">Eliminar</button></div>
+        <label class="f" style="margin-top:10px">Pregunta<textarea data-k="txt" rows="2" maxlength="400">${esc(q.txt)}</textarea></label>
+        ${q.t==="om"?`<div class="small muted" style="margin:10px 0 4px">Escribí las opciones y marcá la correcta.</div>${q.ops.map((o,k)=>`<div class="ed-op"><input type="radio" name="jo${i}" data-ok="${k}" ${q.ok===k?"checked":""} aria-label="La opción ${LETRAS[k]} es la correcta"><b>${LETRAS[k]}</b><input data-op="${k}" maxlength="160" value="${esc(o)}" aria-label="Opción ${LETRAS[k]}"></div>`).join("")}${q.ops.length<6?`<button type="button" class="mlink" data-jo="1">+ Agregar opción</button>`:""}`
+        :q.t==="vf"?`<div class="row" style="margin-top:10px"><span class="muted">La correcta es:</span>${[["V","Verdadero"],["F","Falso"]].map(([v,t])=>`<label class="chk"><input type="radio" name="jo${i}" data-ok="${v}" ${q.ok===v?"checked":""}> ${t}</label>`).join("")}</div>`
+        :`<label class="f" style="margin-top:10px">Respuestas que valen, separadas por punto y coma<input data-k="acep" maxlength="300" value="${esc(q.acep)}"></label>`}
+        <div class="grid g2" style="margin-top:10px"><label class="f">Explicación (la ven al responder)<textarea data-k="exp" rows="2" maxlength="300">${esc(q.exp)}</textarea></label><div><label class="f">Imagen<select data-im="1"><option value="">Sin imagen</option>${fotoOk(q.img)?`<option value="_" selected>Foto subida</option>`:""}${lams.map(([v,t])=>`<option value="${v}" ${v===q.img?"selected":""}>${esc(t)}</option>`).join("")}</select></label><label class="btn btn-g btn-sm" style="margin-top:8px">Subir una imagen<input type="file" accept="image/*" data-if="1" hidden></label></div></div>${q.img?`<div class="jq-i">${juegoImg(q.img)}</div>`:""}</div>`).join("");
+      Q.querySelectorAll(".ed-q").forEach(c=>{ const i=+c.dataset.i, q=X.qs[i];
+        c.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{ sucio=true; q[e.dataset.k]=e.value; if(e.dataset.k==="t"){ q.ok=""; if(q.t==="om"&&(!q.ops||q.ops.length<2)) q.ops=["","","",""]; pinta(); } });
+        c.querySelectorAll("[data-op]").forEach(e=>e.oninput=()=>{ sucio=true; q.ops[e.dataset.op]=e.value; }); c.querySelectorAll("[data-ok]").forEach(e=>e.onchange=()=>{ sucio=true; q.ok=q.t==="om"?+e.dataset.ok:e.dataset.ok; });
+        const o=c.querySelector("[data-jo]"); if(o) o.onclick=()=>{ sucio=true; q.ops.push(""); pinta(); };
+        c.querySelector("[data-im]").onchange=e=>{ if(e.target.value==="_") return; sucio=true; q.img=e.target.value; pinta(); };
+        c.querySelector("[data-if]").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ q.img=achica(await abreFoto(f),900,110000); sucio=true; pinta(); }catch(x){ say(x.message); } };
+        c.querySelector("[data-jx]").onclick=async()=>{ if(q.txt.trim()&&!await ask(`¿Eliminar la pregunta ${i+1}?`)) return; sucio=true; X.qs.splice(i,1); pinta(); }; }); };
+    pinta(); app.querySelector("#je-t").oninput=e=>{ sucio=true; X.titulo=e.target.value; }; app.querySelector("#je-m").oninput=e=>{ sucio=true; X.tema=e.target.value; };
+    app.querySelectorAll("[data-jm]").forEach(b=>b.onclick=()=>{ sucio=true; X.qs.push(jNueva(b.dataset.jm)); pinta(); Q.lastElementChild.querySelector("textarea").focus(); });
+    app.querySelector("#je-c").onclick=async()=>toast(await copiar(J_PEDIDO)?"Pedido copiado ✔":"No se pudo copiar");
+    app.querySelector("#je-a").onclick=()=>{ const t=app.querySelector("#je-p"), n=jPegar(t.value); if(!n.length) return say("No encontré preguntas en ese texto. Cada una tiene que empezar con “P:”."); X.qs=X.qs.filter(q=>q.txt.trim()).concat(n); sucio=true; t.value=""; pinta(); toast(`${n.length} ${n.length===1?"pregunta agregada":"preguntas agregadas"}. Revisalas antes de guardar.`); };
+    S.flush=async()=>!sucio||modal("Hay cambios sin guardar en este juego. ¿Salir igual?",[["Salir sin guardar","btn-d",true],["Seguir editando","btn-p",false]]);
+    app.querySelector("#je-ok").onclick=async ev=>{ const mal=(t,i)=>say(t).then(()=>{ if(i!=null&&Q.children[i]) Q.children[i].scrollIntoView({block:"center"}); }), qs=[];
+      if(!X.titulo.trim()) return mal("Escribí el nombre del juego."); if(!X.qs.length) return mal("Agregá al menos una pregunta."); if(X.qs.length>40) return mal("El máximo es 40 preguntas por juego.");
+      for(let i=0;i<X.qs.length;i++){ const q=X.qs[i], N=`Pregunta ${i+1}: `, o={t:q.t,txt:q.txt.trim(),exp:(q.exp||"").trim(),img:q.img||""}; if(!o.txt) return mal(N+"falta escribirla.",i);
+        if(q.t==="om"){ const l=q.ops.map((t,k)=>({t:t.trim(),k})).filter(x=>x.t); if(l.length<2) return mal(N+"escribí al menos dos opciones.",i); o.ok=l.findIndex(x=>x.k===q.ok); if(o.ok<0) return mal(N+"marcá cuál es la opción correcta.",i); o.ops=l.map(x=>x.t); }
+        else if(q.t==="vf"){ if(!q.ok) return mal(N+"marcá si es verdadero o falso.",i); o.ok=q.ok; } else { o.acep=(q.acep||"").trim(); if(!o.acep.split(";").some(x=>exNorm(x))) return mal(N+"escribí al menos una respuesta que valga.",i); }
+        qs.push(o); }
+      const d={titulo:X.titulo.trim(),tema:X.tema.trim(),qs}; if(JSON.stringify(d).length>900000) return mal("Las imágenes ocupan demasiado. Quitá alguna o repartí las preguntas en dos juegos.");
+      ev.target.disabled=true; try{ await Store.saveJuego(X.id||"j"+uid(),{...d,...(X.id?{}:{on:false})}); S.flush=null; S.jed=null; const n=!X.id; await go("juegos"); toast(n?"Juego guardado. Tildá “Abierto para todos” cuando quieras ✔":"Juego guardado ✔"); }catch(e){ ev.target.disabled=false; say("No se pudo guardar: "+(e.code==="permission-denied"?FALLO_REGLAS:e.message)); } }; });
+}
+
+/* ---------- Guardado de juegos, puntajes, muro y fotos de DNI ---------- */
+Object.assign(LocalStore,{
+  miId(){ return coach()?"coach":S.session.id; }, _oy:[],
+  async getDni(id){ return this._get("dni",id); }, async saveDni(id,v){ this._put("dni",id,{frente:v.frente||"",dorso:v.dorso||"",creado:Date.now()}); }, async delDni(id){ this._put("dni",id,null); },
+  async listJuegos(){ return JSON.parse(JSON.stringify(this._load().juegos||{})); }, async saveJuego(id,v){ this._put("juegos",id,{...(this._get("juegos",id)||{}),...v}); }, async delJuego(id){ this._put("juegos",id,null); },
+  async listPuntajes(){ return JSON.parse(JSON.stringify(Object.values(this._load().puntajes||{}))); },
+  async savePuntaje(p){ const k=p.uid+"_"+p.juego, v=this._get("puntajes",k); this._put("puntajes",k,{...p,pts:Math.max(p.pts,v?v.pts:0),jugadas:(v?v.jugadas:0)+1,fecha:Date.now()}); return !v||p.pts>v.pts; },
+  async borraPuntajes(f){ const o=this._load().puntajes||{}; Object.keys(o).forEach(k=>{ if(f(o[k])) this._put("puntajes",k,null); }); },
+  _muro(){ return Object.entries(this._load().muro||{}).map(([id,c])=>({...c,id})).sort((a,b)=>b.fecha-a.fecha).slice(0,60); }, _avisa(){ this._oy.forEach(f=>f(this._muro())); },
+  oyeMuro(f){ this._oy.push(f); f(this._muro()); return ()=>{ this._oy=this._oy.filter(x=>x!==f); }; },
+  async comentar(c){ this._put("muro",uid(),{...c,fecha:Date.now(),reac:{}}); this._avisa(); },
+  async reaccionar(id,r){ const c=this._get("muro",id); if(!c) return; if(r) c.reac[this.miId()]=r; else delete c.reac[this.miId()]; this._put("muro",id,c); this._avisa(); },
+  async borrarCom(id){ this._put("muro",id,null); this._avisa(); }
+});
+Object.assign(FireStore,{
+  miId(){ return this.auth.currentUser.uid; },
+  getDni(id){ return this._get("dni",id); }, saveDni(id,v){ return this._put("dni",id,{frente:v.frente||"",dorso:v.dorso||"",creado:this.m.fs.serverTimestamp()}); }, delDni(id){ return this._del("dni",id); },
+  async _col(c){ const s=await this.m.fs.getDocs(this.m.fs.collection(this.db,c)), o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); return o; },
+  listJuegos(){ return this._col("juegos"); }, saveJuego(id,v){ return this.m.fs.setDoc(this.m.fs.doc(this.db,"juegos",id),v,{merge:true}); }, delJuego(id){ return this._del("juegos",id); },
+  async listPuntajes(){ return Object.values(await this._col("puntajes")); },
+  async savePuntaje(p){ const k=p.uid+"_"+p.juego, v=await this._get("puntajes",k); await this._put("puntajes",k,{uid:p.uid,nombre:p.nombre,juego:p.juego,pts:Math.max(p.pts,v?v.pts:0),jugadas:(v?v.jugadas:0)+1,fecha:this.m.fs.serverTimestamp()}); return !v||p.pts>v.pts; },
+  async borraPuntajes(f){ const o=await this._col("puntajes"); for(const k of Object.keys(o)) if(f(o[k])) await this._del("puntajes",k); },
+  oyeMuro(f,mal){ const F=this.m.fs; return F.onSnapshot(F.query(F.collection(this.db,"muro"),F.orderBy("fecha","desc"),F.limit(60)),s=>f(s.docs.map(d=>{ const v=d.data(); return {...v,id:d.id,fecha:v.fecha&&v.fecha.toMillis?v.fecha.toMillis():Date.now()}; })),mal); },
+  comentar(c){ return this._put("muro",uid()+uid(),{...c,fecha:this.m.fs.serverTimestamp(),reac:{}}); },
+  reaccionar(id,r){ return this.m.fs.updateDoc(this.m.fs.doc(this.db,"muro",id),{["reac."+this.miId()]:r||this.m.fs.deleteField()}); },
+  borrarCom(id){ return this._del("muro",id); }
+});
+/* al eliminar un alumno se van también su DNI, sus puntajes y sus comentarios */
+async function limpiaExtra(id){ try{ await Store.delDni(id); }catch(e){} try{ await Store.borraPuntajes(p=>p.uid===id); }catch(e){} try{ await Store.borraMuroDe(id); }catch(e){} }
+LocalStore.borraMuroDe=async function(id){ this._muro().filter(c=>c.uid===id).forEach(c=>this._put("muro",c.id,null)); };
+FireStore.borraMuroDe=async function(id){ const o=await this._col("muro"); for(const k of Object.keys(o)) if(o[k].uid===id) await this._del("muro",k); };
 
 /* ===================== Configuración ===================== */
 async function renderConfig(){
