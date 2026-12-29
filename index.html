@@ -370,6 +370,40 @@ label.ex-op:hover{background:#F3F5F8}
 @media(max-width:560px){.nav .in{padding:0 4px;gap:0}.nav button{padding:11px 8px;font-size:12px;letter-spacing:0}.jc{grid-template-columns:minmax(0,1fr)}.jq-o{grid-template-columns:minmax(0,1fr)}.jc-i svg,.jc-i img{max-height:110px}}
 @media(max-width:760px){.ex .ex-p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.exn .ex-tb{font-size:11.5px}.exn .ex-tb select,.exn .ex-tb input{min-height:24px}.exn>svg{max-height:300px}.ex .ex-p4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.fi{break-after:page;break-inside:auto!important;border:0}.fi:last-child{break-after:auto}.fi-d img{max-height:75mm;object-fit:contain}}
+
+/* ---------- Unir con flechas, banco de palabras y desplegables ---------- */
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(46px,.42fr) minmax(0,1.5fr);max-width:860px;width:100%;margin:0 auto}
+.fl svg{grid-column:2;height:100%;width:100%;overflow:visible}
+.ex .fl svg path{fill:none;stroke-width:3px;vector-effect:non-scaling-stroke}
+.fl-c{padding:4px 0;display:flex}.fl-c>*{flex:1;min-width:0;display:flex;gap:9px;align-items:center;flex-wrap:nowrap;text-align:left;border:2px solid #C9D6E0;background:#FCFDFE;border-radius:10px;padding:7px 10px;font-size:15px;color:var(--ink);min-height:44px}
+.fl-c>[data-d]{position:relative}.fl-c>.con::before{content:"";position:absolute;left:-11px;top:calc(50% - 7px);border:7px solid transparent;border-left:10px solid var(--c);border-right:0}.fl-c button{cursor:pointer}.fl-c button.sel{background:var(--orange-l);box-shadow:0 0 0 3px var(--orange)}
+.fl-c b.k{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#FFD49A;display:flex;align-items:center;justify-content:center;font-size:13px}
+.fl-c .t{flex:1;min-width:0}.fl-c .ex-cr{display:block;margin-top:3px}
+.bk-w{display:flex;flex-wrap:wrap;gap:7px;border:2px solid var(--navy);border-radius:10px;padding:9px 11px;margin-bottom:10px}
+.bk-w span{background:var(--orange-l);border-radius:7px;padding:3px 10px;font-weight:700;color:#7A4A05}.bk-w span.ya{opacity:.45;text-decoration:line-through}
+.bk p{line-height:2.5}.bk p .ex-f{display:inline-flex;vertical-align:middle;margin:0 3px}.bk p select{min-width:112px}.bk .ex-cr{flex:none}
+.ex-vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 30px}
+details.exd>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+details.exd>summary::-webkit-details-marker{display:none}
+details.exd>summary::before{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--orange-d);border-bottom:3px solid var(--orange-d);transform:rotate(-45deg);transition:transform .15s}
+details.exd[open]>summary::before{transform:rotate(45deg)}
+details.exd>summary h3{margin:0;flex:1;min-width:200px}details.exd>summary h3::before{display:none}
+details.exd[open]>summary{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.jgr{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start}
+.jgr h3{margin-bottom:2px}
+.jr{border-top:1px solid var(--line);padding:11px 0;margin-top:11px}.jr+.jr{margin-top:0}.jr:last-child{padding-bottom:0}.jr.off{opacity:.7}
+.jr .row>div{flex:1;min-width:180px}
+.jt{display:inline-block;background:#E5F0FB;color:#1A4E8C;border-radius:7px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
+.ju{display:grid;grid-template-columns:1fr 1.35fr;gap:10px 26px}.ju>div{display:grid;gap:10px;grid-auto-rows:1fr}
+.ju button,.jo button{border:2px solid #C9D6E0;background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;min-height:54px;text-align:left;cursor:pointer;width:100%}
+.ju button.sel{border-color:var(--orange);background:var(--orange-l);box-shadow:0 0 0 2px var(--orange)}.ju button.bien{background:#E3F4EA;border-color:var(--green);color:#14653A}.ju button.mal{background:#FDE5E6;border-color:var(--red)}
+.jo{display:grid;gap:9px}.jo button{display:flex;gap:11px;align-items:center}.jo .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #9DB0C0;display:flex;align-items:center;justify-content:center;font-weight:900}.jo button.sel .n{background:var(--navy);color:#FFD49A;border-color:var(--navy)}
+.jo button.bien,.jl-t button.bien{border-color:var(--green);background:#E3F4EA}.jo button.mal,.jl-t button.mal{border-color:var(--red);background:#FDE5E6}
+.jl-t{font-size:18px;line-height:2.5}.jl-t button{min-width:96px;min-height:36px;border:2px dashed #9DB0C0;background:#fff;border-radius:9px;font-weight:700;color:#0B3D91;padding:2px 10px;vertical-align:middle;cursor:pointer;line-height:1.3}.jl-t button.sel{border:2px solid var(--orange);background:var(--orange-l)}
+.jl-p{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.jl-p button{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:42px}.jl-p button:disabled{opacity:.25}
+@media(max-width:760px){.ex-vf{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.35fr)}.fl-c>*{font-size:14px;padding:6px 7px;gap:6px;hyphens:auto}.fl-c b.k{width:20px;height:20px;font-size:12px}}
+@media(max-width:560px){.jgr{grid-template-columns:minmax(0,1fr)}.jgr .jc-i{display:none}.ju{gap:8px 12px}.ju button{font-size:14px;padding:8px}}
+@media print{.fl-c>*{font-size:12px;min-height:0;padding:4px 8px}.bk p{line-height:2.1}.ex-vf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -718,7 +752,7 @@ const FireStore={
 const Store = FIREBASE_CONFIG ? FireStore : LocalStore;
 
 /* ===================== Estado y navegación ===================== */
-const S={sel:new Set(),session:null,view:"login",config:{...DEFAULT_CONFIG},alumnoId:null,mes:"dic",charts:[],q:""};
+const S={abre:new Set(),sel:new Set(),session:null,view:"login",config:{...DEFAULT_CONFIG},alumnoId:null,mes:"dic",charts:[],q:""};
 const app=document.getElementById("app");
 
 async function soltar(){ if(S.flush){ if(await S.flush()===false) return false; S.flush=null; S.oculta=null; } if(S.callar){ S.callar(); S.callar=null; } clearInterval(S.reloj); S.tic=null; return true; }
@@ -1318,7 +1352,10 @@ function examUI(ex,c){
     sel:(id,lab,ops)=>c.ro?`<span class="ex-f"><span class="ex-v s" data-v="${id}">${v(id)||"&nbsp;"}</span>${b(id)}${cr(id)}</span>`:`<span class="ex-f"><select data-x="${id}" class="${R[id]?"":"vacio"}" aria-label="${esc(lab)}"><option value=""></option>${ops.map(o=>`<option ${String(R[id])===String(o)?"selected":""}>${o}</option>`).join("")}</select>${b(id)}</span>`,
     radio:(id,lab,ops)=>`<div class="ex-ops" role="radiogroup" aria-label="${esc(lab)}">${ops.map(([o,t])=>c.ro?`<div class="ex-op ${R[id]===o?"sel":""}"><span aria-hidden="true">${R[id]===o?"●":"○"}</span><span>${esc(t)}</span></div>`:`<label class="ex-op"><input type="radio" name="r-${id}" data-x="${id}" value="${o}" ${R[id]===o?"checked":""}><span>${esc(t)}</span></label>`).join("")}${c.ro&&(c.marks)?`<span class="ex-f">${b(id)}${exVacia(R[id])?`<span class="small muted">Sin responder</span>`:""}${cr(id)}</span>`:""}</div>`,
     q:(n,tit,txt)=>{ const q=E.qs.find(x=>x.n===n); return `<div class="ex-t"><span class="n">${n}</span><p class="d"><b>${tit}</b> ${txt}</p><span class="pt" id="ex-p${n}">${c.marks?f2(exNota(ex,c.marks).q[n])+" / ":""}${f2(q.max)} pt</span></div>`; },
-    fila:(t,w)=>`<div class="ex-r"><span class="l">${t}</span><span class="w">${w}</span></div>`
+    fila:(t,w)=>`<div class="ex-r"><span class="l">${t}</span><span class="w">${w}</span></div>`,
+    une:(p,I,D)=>{ const n=I.length, V=I.map((_,i)=>String(R[p+(i+1)]||"")), T=c.ro?"div":"button", at=c.ro?"":' type="button"', cel=(col,i,h)=>`<div class="fl-c" style="grid-column:${col};grid-row:${i+1}">${h}</div>`;
+      return `<div class="fl" ${c.ro?"":`data-fl="${p}"`} style="grid-template-rows:repeat(${n},1fr)"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="grid-row:1/${n+1}">${flLineas(V,n,c.marks&&V.map((_,i)=>c.marks[p+(i+1)]))}</svg>${I.map((t,i)=>{ const id=p+(i+1); return cel(1,i,`<${T}${at} data-l="${i}"><b class="k">${i+1}</b><span class="t">${t}${c.ro&&V[i]?`<span class="sr"> unido con ${esc(V[i])}</span>`:""}${cr(id)}</span>${b(id)}</${T}>`); }).join("")}${D.map((t,i)=>cel(3,i,`<${T}${at} data-d="${LETRAS[i]}" ${V.includes(LETRAS[i])?`class="con" style="--c:${c.marks?flCol(c.marks[p+(V.indexOf(LETRAS[i])+1)]):FL_COL[V.indexOf(LETRAS[i])%8]}"`:""}><b class="k">${LETRAS[i]}</b><span class="t">${t}</span></${T}>`)).join("")}${c.ro?"":I.map((_,i)=>`<input type="hidden" data-x="${p+(i+1)}" value="${esc(V[i])}">`).join("")}</div>`; },
+    banco:(p,texto,W)=>{ let i=0; const usadas=W.map((_,k)=>R[p+(k+1)]); return `<div class="bk"><div class="bk-w">${W.map(w=>`<span class="${usadas.includes(w)?"ya":""}">${w}</span>`).join("")}</div><p>${texto.replace(/___/g,()=>{ i++; return u.sel(p+i,"Espacio "+i,W); })}</p></div>`; }
   };
   return `<div class="ex" id="ex">
     <div class="ex-hd"><img src="${LOGO}" alt="Campus OPK"><div><h1>${esc(E.titulo)}</h1><p>${E.sub}</p>
@@ -1392,6 +1429,9 @@ const DIB={
   arbol:{n:"Organización del sistema nervioso",v:[340,176],s:`<path d="M170 30V46M90 58V46H250V58M90 88V106M46 118V106H134V118M250 88V106M206 118V106H294V118" fill="none" stroke="${_N}" stroke-width="2"/><g fill="#FFE3BD" stroke="${_N}" stroke-width="1.8"><rect x="76" y="2" width="188" height="28" rx="5"/></g><g fill="#fff" stroke="${_N}" stroke-width="1.8"><rect x="46" y="58" width="88" height="30" rx="5"/><rect x="206" y="58" width="88" height="30" rx="5"/><rect x="8" y="118" width="76" height="30" rx="5"/><rect x="96" y="118" width="76" height="30" rx="5"/><rect x="180" y="118" width="70" height="30" rx="5"/><rect x="258" y="118" width="74" height="30" rx="5"/></g>${_tx(170,22,"SISTEMA NERVIOSO",16)}${_tx(90,79,"1",17)}${_tx(250,79,"2",17)}${_tx(46,139,"3",17)}${_tx(134,139,"4",17)}${_tx(215,139,"5",17)}${_tx(295,139,"6",17)}<g font-size="12.5" text-anchor="middle"><text x="46" y="164">en el cráneo</text><text x="134" y="164">en la columna</text><text x="215" y="164">voluntario</text><text x="295" y="164">involuntario</text></g>`,m:[]},
   encefalo:{n:"Encéfalo",v:[360,310],s:`<path d="M196 196C202 222 214 236 218 256L226 306H250C246 280 244 262 240 246C236 226 240 208 236 190Z" fill="#FFD36B" stroke="${_N}" stroke-width="2.2"/><path d="M222 262C230 266 238 265 244 262" stroke="${_N}" stroke-width="1.8" fill="none"/><path d="M190 42C120 24 56 62 48 124C44 156 62 178 100 176C124 170 146 154 178 146Z" fill="#8FD9C4"/><path d="M190 42C232 40 268 58 288 88L252 146L178 146Z" fill="#F29CB7"/><path d="M288 88C314 116 318 154 298 178L258 174L252 146Z" fill="#B9C2CB"/><path d="M100 176C124 168 146 154 178 146L252 146L258 174C246 200 200 212 160 210C126 210 98 200 100 176Z" fill="#8FB8F0"/><path d="M190 42C120 24 56 62 48 124C44 156 62 178 100 176C98 200 126 210 160 210C200 212 246 200 258 174L298 178C318 154 314 116 288 88C268 58 232 40 190 42ZM190 42L178 146M100 176C124 168 146 154 178 146H252L288 88M252 146L258 174" fill="none" stroke="${_N}" stroke-width="2.4" stroke-linejoin="round"/><g fill="none" stroke="${_N}" stroke-width="1.5" opacity=".55" stroke-linecap="round"><path d="M70 104q14 -14 26 -2t24 -8M72 138q18 -12 30 0t26 -8M108 62q4 16 18 14t20 14M150 58q0 16 14 20t2 24M130 118q16 -6 30 6M206 66q-6 18 10 24t2 26M238 64q-8 14 6 22t-4 28M196 124q16 -10 30 2M272 118q14 4 10 18t14 18M126 186q20 -12 38 -2t40 -10M150 200q24 4 44 -8M190 164q20 -6 44 2"/></g><path d="M240 186C262 176 300 180 306 200C308 226 280 240 258 236C240 232 230 204 240 186Z" fill="#E8685F" stroke="${_N}" stroke-width="2.2"/><path d="M240 196q34 -10 64 2M241 206q34 -10 64 2M245 217q30 -8 56 2M251 227q22 -6 40 1" fill="none" stroke="${_N}" stroke-width="1.4"/>`,
     m:[[172,292,232,290],[340,60,294,130],[24,40,92,92],[340,250,292,212],[84,236,140,196],[262,18,232,78],[150,250,208,224]]},
+  sagital:{n:"Encéfalo cortado por la mitad",v:[360,320],s:`<path d="M60 172C34 150 30 96 62 62C100 22 190 14 250 42C304 66 328 116 312 160C306 180 292 190 274 190C250 186 236 184 224 178C222 140 200 120 168 118C132 116 108 132 108 158C104 176 82 184 60 172Z" fill="#F9C6D5" stroke="${_N}" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="${_N}" stroke-width="1.6" opacity=".5" stroke-linecap="round"><path d="M66 86q18 -16 30 0t26 -10M56 128q16 -10 26 4t18 -4M130 44q-2 18 14 20t12 20M184 36q-6 16 8 22t0 24M232 52q-10 12 2 22t-6 24M276 84q-14 6 -8 20t-14 18M296 128q-16 0 -16 16t-18 12M96 60q10 12 24 6"/></g><path d="M112 160C108 128 134 108 170 108C208 108 236 132 236 168C228 174 222 172 220 166C216 138 196 124 168 124C142 124 126 138 126 158C122 166 114 166 112 160Z" fill="#FFF6E4" stroke="${_N}" stroke-width="2"/><path d="M128 158C130 136 148 128 170 128C192 128 208 142 212 162C196 150 146 146 128 158Z" fill="#BFE3F5" stroke="${_N}" stroke-width="1.6"/><path d="M196 178C214 178 224 190 224 204L222 224C230 244 226 262 218 280L214 316H186C188 296 186 284 180 268C164 260 156 238 166 222C172 212 174 196 172 188Z" fill="#FFD36B" stroke="${_N}" stroke-width="2.4" stroke-linejoin="round"/><path d="M168 212C152 222 150 250 168 262C186 262 204 256 214 250C218 238 216 222 210 214C196 210 180 208 168 212Z" fill="#F7B267" stroke="${_N}" stroke-width="2"/><path d="M180 270C190 274 206 272 218 266" stroke="${_N}" stroke-width="1.8" fill="none"/><path d="M186 300H215" stroke="${_N}" stroke-width="1.8"/><path d="M240 196C270 184 308 196 312 222C314 252 276 268 246 256C230 248 226 232 230 216Z" fill="#E8685F" stroke="${_N}" stroke-width="2.2"/><path d="M234 226C254 222 262 210 276 204M252 220C268 222 284 218 296 212M246 224C262 236 280 240 296 238M250 228C258 242 266 248 276 250" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="176" cy="164" rx="32" ry="17" fill="#8FD9C4" stroke="${_N}" stroke-width="2"/><path d="M142 172C150 180 166 184 172 186C168 196 156 202 146 198C138 192 136 180 142 172Z" fill="#7B5CB8" stroke="${_N}" stroke-width="2"/><path d="M146 198L140 212" stroke="${_N}" stroke-width="5"/><ellipse cx="136" cy="220" rx="12" ry="9" fill="#1E8E4E" stroke="${_N}" stroke-width="2"/><path d="M206 166C214 166 222 170 222 176C220 182 210 180 204 174Z" fill="#E8830C" stroke="${_N}" stroke-width="1.8"/>`,
+    m:[[100,272,164,244],[340,86,216,173],[84,200,152,188],[130,300,196,284],[344,192,214,194],[76,236,132,222],[20,40,172,160]]},
+  latido:{n:"Dos momentos del latido",v:[340,190],s:`${[[88,.88,true],[256,1.06,false]].map(([x,k,s])=>`<g transform="translate(${x} 104) scale(${k})"><path d="M0 -44C-24 -66 -64 -52 -60 -8C-56 30 -24 54 0 72C24 54 56 30 60 -8C64 -52 24 -66 0 -44Z" fill="#E9A39B" stroke="${_N}" stroke-width="3"/><path d="M-6 -36C-24 -52 -50 -44 -50 -18L-6 -14Z" fill="#8FB8F0" stroke="${_N}" stroke-width="1.8"/><path d="M6 -36C24 -52 50 -44 50 -18L6 -14Z" fill="#F28B82" stroke="${_N}" stroke-width="1.8"/>${s?`<path d="M-8 -2L-34 -2C-34 18 -22 34 -8 46Z" fill="#8FB8F0" stroke="${_N}" stroke-width="1.8"/><path d="M8 -2L34 -2C34 18 22 34 8 46Z" fill="#F28B82" stroke="${_N}" stroke-width="1.8"/>`:`<path d="M-6 -4L-51 -8C-48 22 -28 42 -6 58Z" fill="#8FB8F0" stroke="${_N}" stroke-width="1.8"/><path d="M6 -4L51 -8C48 22 28 42 6 58Z" fill="#F28B82" stroke="${_N}" stroke-width="1.8"/>`}</g>`).join("")}${_fle(78,96,58,22,"#2463A8",6)}${_fle(98,96,118,22,"#D4362E",6)}${_fle(222,22,228,112,"#2463A8",6)}${_fle(290,22,284,112,"#D4362E",6)}${_fle(14,118,34,118,_N,4)}${_fle(162,118,142,118,_N,4)}${_tx(14,24,"A",19)}${_tx(190,24,"B",19)}`,m:[]},
   medula:{n:"Médula espinal",v:[340,190],s:`${_musc("M196 66C222 40 236 44 256 60C272 78 288 92 334 94","#F6C07A",9)}${_musc("M196 124C224 146 262 122 290 96","#F6C07A",9)}<ellipse cx="248" cy="56" rx="17" ry="12" fill="#F7991B" stroke="${_N}" stroke-width="2"/><ellipse cx="122" cy="95" rx="92" ry="66" fill="#FFF6E4" stroke="${_N}" stroke-width="2.4"/><path d="M122 160V126" stroke="${_N}" stroke-width="2.4"/><path d="M122 82C108 80 96 56 78 48C70 56 92 80 94 95C92 108 70 118 76 138C96 142 106 116 122 108C138 116 148 142 168 138C174 118 152 108 150 95C152 80 174 56 166 48C148 56 136 80 122 82Z" fill="#A9B4BF" stroke="${_N}" stroke-width="2"/><circle cx="122" cy="95" r="4" fill="#fff" stroke="${_N}" stroke-width="1.4"/>${_fle(300,58,268,38,"#2463A8",4)}${_fle(236,158,276,136,"#C8202A",4)}`,m:[[212,20,222,46],[212,174,226,138],[22,22,88,92],[20,170,56,110]]},
   sangre1:{n:"Glóbulos rojos",v:[100,80],s:`${[[30,28,20],[68,24,19],[50,56,21]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E0453C" stroke="${_N}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#F28B82"/>`).join("")}`,m:[]},
   sangre2:{n:"Glóbulo blanco",v:[100,80],s:`<path d="M50 6C66 2 82 14 84 28C92 40 84 58 72 62C62 76 40 78 30 66C14 62 8 44 16 32C16 16 34 6 50 6Z" fill="#EAF1F8" stroke="${_N}" stroke-width="2"/><path d="M34 28C42 18 52 28 50 36C60 28 74 36 66 48C60 58 48 54 48 46C38 56 24 40 34 28Z" fill="#7B5CB8" stroke="${_N}" stroke-width="1.5"/>`,m:[]},
@@ -1424,24 +1464,26 @@ const exElige=(u,p,xs,ops)=>xs.map((t,i)=>`<div class="ex-r">${u.sel(p+(i+1),t,o
 const exLam=(k,o)=>`<div style="max-width:430px;width:100%;margin:0 auto">${dib(k,o)}</div>`;
 const _nt=(p,n)=>seq(n,i=>({[p+"n"+i]:1,[p+"t"+i]:1})), _s=(p,n)=>seq(n,i=>({[p+i]:1}));
 const EXSUB="Ingreso a la carrera de Educación Física 2027";
+const exVF=(u,p,xs)=>exElige(u,p,xs,["V","F"]);
+const T_FLE="Toque un elemento de la izquierda y después el que le corresponde a la derecha.", T_BAN="Complete el texto con las palabras del recuadro. Sobran dos.";
 Object.assign(EXAMENES,{
-  t2:{titulo:"Prueba 2: Sistema nervioso",sub:EXSUB,minutos:60,html:examT2,qs:[
-    {n:1,max:1,f:{n1a:2,n1s1:1,n1s2:1,n1s3:1}},{n:3,max:1.5,f:_nt("n2",6)},{n:5,max:1,f:{..._s("n3o",4),n3a:2}},{n:2,max:1,f:_s("n4c",6)},{n:4,max:2,f:_nt("n5",7)},
-    {n:6,max:1,f:{..._s("n6s",3),n6a:2}},{n:7,max:.5,f:_s("n7s",4)},{n:8,max:1,f:{..._s("n8s",4),n8a:3}},{n:9,max:1,f:{n9a:1,n9b:1,n9c:2}}]},
-  t3:{titulo:"Prueba 3: Sistema cardiovascular",sub:EXSUB,minutos:60,html:examT3,qs:[
-    {n:1,max:1,f:{c1a:2,c1b:1}},{n:3,max:1,f:{..._s("c2t",4),..._s("c2s",4)}},{n:4,max:2.5,f:_nt("c3",9)},{n:2,max:1,f:{..._s("c4s",3),c4a:2}},{n:5,max:.5,f:{c5a:1,c5b:1}},
-    {n:6,max:1.5,f:{c6a:2,c6b:2,c6c:1,c6d:1,c6e:2}},{n:7,max:1,f:_s("c7o",6)},{n:8,max:.5,f:{c8a:1,c8b:1}},{n:9,max:1,f:{c9a:1}}]},
-  t4:{titulo:"Prueba 4: Sistema digestivo",sub:EXSUB,minutos:60,html:examT4,qs:[
-    {n:1,max:1,f:{d1a:2,d1b:1}},{n:3,max:2.5,f:_nt("d2",10)},{n:2,max:1,f:_s("d3o",6)},{n:4,max:.5,f:_s("d4s",5)},{n:5,max:1,f:{d5a:1,d5b:1}},
-    {n:7,max:1,f:_s("d6t",6)},{n:8,max:.5,f:{d7a:1,d7b:1}},{n:6,max:1,f:{d8a:1}},{n:9,max:1.5,f:{d9a:2,d9b:1}}]},
-  t5:{titulo:"Prueba 5: Sistema respiratorio",sub:EXSUB,minutos:60,html:examT5,qs:[
-    {n:1,max:1,f:{r1a:1,r1b:1}},{n:3,max:2,f:_nt("r2",8)},{n:2,max:1,f:_s("r3o",6)},{n:4,max:1.5,f:{r4a:1,r4b:1,r4c:1,r4d:1,r4e:3}},{n:7,max:1.5,f:{r5a:1,r5b:1,r5c:1,r5d:2}},
-    {n:5,max:.5,f:{r6a:1,r6b:1}},{n:8,max:1.5,f:{..._s("r7s",4),r7a:3}},{n:6,max:1,f:{r8a:1,r8b:1}}]},
-  t6:{titulo:"Prueba 6: Sistema endocrino",sub:EXSUB,minutos:60,html:examT6,qs:[
-    {n:1,max:1,f:{e1a:1,e1b:1}},{n:3,max:2,f:_nt("e2",7)},{n:2,max:1.5,f:_s("e3t",6)},{n:4,max:1,f:{e4a:1,e4b:1,e4c:2}},{n:5,max:.5,f:_s("e5o",4)},
-    {n:7,max:1.5,f:{e6a:1,e6b:1,e6c:3}},{n:6,max:1,f:{e7a:1}},{n:8,max:1,f:{e8a:1,e8b:1,e8c:2}},{n:9,max:.5,f:_s("e9s",4)}]}
+  t2:{titulo:"Prueba 2: Sistema nervioso",sub:EXSUB,minutos:90,html:examT2,qs:[
+    {n:1,max:.75,f:{n1a:2,..._s("n1s",3)}},{n:2,max:.75,f:_s("n4c",6)},{n:3,max:1,f:_nt("n2",6)},{n:4,max:.5,f:{..._s("n3o",4),n3a:2}},{n:5,max:1,f:{..._s("n6s",3),..._s("n5b",7)}},
+    {n:6,max:1,f:_nt("n5",7)},{n:7,max:1.25,f:_nt("n10",7)},{n:8,max:1,f:_s("n11m",6)},{n:9,max:.5,f:_s("n7s",4)},{n:10,max:.5,f:{..._s("n8s",4),n8a:3}},
+    {n:11,max:.75,f:{n9a:1,n9b:1,n9d:1,n9e:1,n9c:2}},{n:12,max:.5,f:_s("n12m",5)},{n:13,max:.5,f:_s("n13v",6)}]},
+  t3:{titulo:"Prueba 3: Sistema cardiovascular",sub:EXSUB,minutos:75,html:examT3,qs:[
+    {n:1,max:.75,f:{c1a:2,c1b:1}},{n:2,max:.75,f:{..._s("c4s",3),c4a:2}},{n:3,max:1,f:{..._s("c2t",4),..._s("c2s",4)}},{n:4,max:2,f:_nt("c3",9)},{n:5,max:1,f:{c5a:2,c5b:2,..._s("c5s",4)}},
+    {n:6,max:.5,f:{c8a:1,c8b:1}},{n:7,max:1,f:{c6a:2,c6b:2,c6c:1,c6d:1,c6e:2}},{n:8,max:1.25,f:_s("c12b",8)},{n:9,max:.75,f:_s("c10m",5)},{n:10,max:.5,f:_s("c11v",5)},{n:11,max:.5,f:{c9a:1}}]},
+  t4:{titulo:"Prueba 4: Sistema digestivo",sub:EXSUB,minutos:75,html:examT4,qs:[
+    {n:1,max:.75,f:{d1a:2,d1b:1}},{n:2,max:.75,f:_s("d3o",6)},{n:3,max:2,f:_nt("d2",10)},{n:4,max:.5,f:_s("d4s",5)},{n:5,max:.75,f:{d5a:1,d5b:1}},{n:6,max:.5,f:{d8a:1}},
+    {n:7,max:1,f:_s("d6t",6)},{n:8,max:.5,f:{d7a:1,d7b:1}},{n:9,max:1,f:_s("d10m",6)},{n:10,max:1,f:_s("d11b",7)},{n:11,max:.5,f:_s("d12v",5)},{n:12,max:.75,f:{d9a:2,d9b:1}}]},
+  t5:{titulo:"Prueba 5: Sistema respiratorio",sub:EXSUB,minutos:75,html:examT5,qs:[
+    {n:1,max:1,f:{r1a:1,r1b:1}},{n:2,max:.75,f:_s("r3o",6)},{n:3,max:1.75,f:_nt("r2",8)},{n:4,max:1.75,f:{r4a:1,r4b:1,..._s("r4h",8)}},{n:5,max:.5,f:{r6a:1,r6b:1}},
+    {n:6,max:1.25,f:{r5a:1,r5b:1,r5c:1,r5d:2}},{n:7,max:1,f:_s("r9m",5)},{n:8,max:1.25,f:{..._s("r7s",4),r7a:3}},{n:9,max:.75,f:_s("r10v",5)}]},
+  t6:{titulo:"Prueba 6: Sistema endocrino",sub:EXSUB,minutos:75,html:examT6,qs:[
+    {n:1,max:.75,f:{e1a:1}},{n:2,max:1,f:_s("e3t",6)},{n:3,max:2,f:_nt("e2",7)},{n:4,max:1,f:_s("e10b",7)},{n:5,max:1,f:_s("e11m",6)},{n:6,max:1,f:{e4a:1,e4b:1,e4c:2}},{n:7,max:.5,f:_s("e5o",4)},
+    {n:8,max:.75,f:{e7a:1}},{n:9,max:1,f:{e6a:1,e6b:1,e6c:3,e6d:1}},{n:10,max:.5,f:{e8a:1,e8b:1,e8c:2}},{n:11,max:.5,f:_s("e9s",4)}]}
 });
-for(const k of ["t2","t3","t4","t5","t6"]) EXAMENES[k].qs.sort((a,b)=>a.n-b.n);
 function examT2(u){ return `
   <div class="ex-2">
     <div class="ex-q">${u.q(1,"El sistema nervioso.","¿Qué es y cuál es su misión en el cuerpo?")}${u.area("n1a","Qué es el sistema nervioso y su misión",3)}<p>Elija la función básica que corresponde:</p>
@@ -1450,28 +1492,35 @@ function examT2(u){ return `
   </div>
   <div class="ex-q full">${u.q(3,"La neurona.","Para cada descripción, busque la parte en el dibujo. Elija su número y escriba su nombre.")}
     ${exTabla(u,"n2","neurona",["Prolongaciones cortas, numerosas y ramificadas","Zona central de la célula, donde está el núcleo","La única prolongación larga","Cubierta formada por las células de Schwann","Espacios sin cubrir entre vaina y vaina","Guardan los neurotransmisores"],6)}</div>
-  <div class="ex-q full">${u.q(4,"El encéfalo y la médula.","Busque en el dibujo la parte que cumple cada función. Elija su número y escriba su nombre.")}
-    ${exTabla(u,"n5","encefalo",["Lóbulo que controla los movimientos voluntarios y permite planificar","Lóbulo que recibe la información táctil de todo el cuerpo","Lóbulo que integra la información visual","Lóbulo que integra las sensaciones auditivas y la memoria","Coordina los movimientos finos, el equilibrio y la postura","Regula el latido del corazón y el ritmo de la respiración","Elabora reflejos y conduce impulsos desde y hacia el encéfalo"],7)}</div>
+  <div class="ex-2">
+    <div class="ex-q">${u.q(4,"La sinapsis.","Ordene del 1 al 4.")}${exLam("sinapsis")}
+      ${exElige(u,"n3o",["La neurona siguiente recibe el mensaje en sus dendritas.","El impulso llega al extremo del axón.","Los neurotransmisores cruzan el espacio entre las dos neuronas.","Los botones sinápticos sueltan los neurotransmisores."],_rg(4))}
+      <p>¿Por qué el impulso nervioso necesita la sinapsis para pasar de una neurona a otra?</p>${u.area("n3a","Por qué se necesita la sinapsis",2)}</div>
+    <div class="ex-q">${u.q(5,"La protección del sistema nervioso central.","Elija la meninge que corresponde.")}
+      ${exElige(u,"n6s",["Es la capa exterior, la más fibrosa y resistente.","Está pegada a la superficie del encéfalo.","Está entre las otras dos."],["Piamadre","Aracnoides","Duramadre"])}
+      <p>${T_BAN}</p>${u.banco("n5b","El líquido ___ se produce sobre todo en los plexos ___, que cubren unas cavidades llamadas ___. Amortigua los ___, transporta ___ y desechos, y mantiene constante la ___. Además, el cráneo protege al encéfalo, y la ___ vertebral, a la médula.",["columna","ventrículos","sangre","cefalorraquídeo","nutrientes","golpes","aurículas","presión","coroideos"])}</div>
+  </div>
+  <div class="ex-q full">${u.q(6,"El encéfalo y la médula por fuera.","Busque en el dibujo la parte que cumple cada función. Elija su número y escriba su nombre.")}
+    ${exTabla(u,"n5","encefalo",["Lóbulo que controla los movimientos voluntarios y permite planificar","Lóbulo que recibe la información táctil de todo el cuerpo","Lóbulo que integra la información visual","Lóbulo que integra las sensaciones auditivas y la memoria","Coordina los movimientos finos, el equilibrio y la postura","De él salen diez de los doce pares de nervios craneales","Elabora reflejos y conduce impulsos desde y hacia el encéfalo"],7)}</div>
+  <div class="ex-q full">${u.q(7,"El encéfalo por dentro.","Está cortado por la mitad y mira hacia la izquierda. Elija el número y escriba el nombre.")}
+    ${exTabla(u,"n10","sagital",["Recibe casi todos los impulsos y los distribuye a la corteza","Regula el hambre, la sed y el sexo, y controla el sistema endocrino","Contiene la glándula pineal, que regula el sueño y la vigilia","Glándula pequeña que cuelga de un tallo y produce la TSH","Controla los movimientos de los ojos y la contracción de la pupila","Controla los movimientos respiratorios y recibe el tacto de la cara","Regula la presión de la sangre, el latido, la tos y el hipo"],7)}</div>
+  <div class="ex-q full">${u.q(8,"El cerebro.","Una con flechas. "+T_FLE)}
+    ${u.une("n11m",["Sustancia gris","Sustancia blanca","Circunvoluciones","Cisuras","Sistema límbico","Diencéfalo"],["Ranuras profundas: una divide el cerebro en dos hemisferios","Emociones, aprendizaje y memoria","Parte externa, o corteza: genera y procesa la información","Zona del centro del cerebro, donde está el tálamo","Repliegues de la superficie del cerebro","Zona interna: axones con mielina que transmiten la información"])}</div>
   <div class="ex-2">
     <div class="ex-c">
-      <div class="ex-q">${u.q(5,"La sinapsis.","Ordene del 1 al 4.")}${exLam("sinapsis")}
-        ${exElige(u,"n3o",["La neurona siguiente recibe el mensaje en sus dendritas.","El impulso llega al extremo del axón.","Los neurotransmisores cruzan el espacio entre las dos neuronas.","Los botones sinápticos sueltan los neurotransmisores."],_rg(4))}
-        <p>¿Por qué el impulso nervioso necesita la sinapsis para pasar de una neurona a otra?</p>${u.area("n3a","Por qué se necesita la sinapsis",2)}</div>
-      <div class="ex-q">${u.q(6,"La protección del encéfalo.","Elija la meninge que corresponde.")}
-        ${exElige(u,"n6s",["Es la capa exterior, la más fibrosa y resistente.","Está pegada a la superficie del encéfalo.","Está entre las otras dos."],["Piamadre","Aracnoides","Duramadre"])}
-        <p>¿Qué funciones cumple el líquido cefalorraquídeo? Nombre al menos dos.</p>${u.area("n6a","Funciones del líquido cefalorraquídeo",2)}</div>
-    </div>
-    <div class="ex-c">
-      <div class="ex-q">${u.q(7,"Los hemisferios.","¿De cuál depende cada función? Elija I (izquierdo) o D (derecho).")}
+      <div class="ex-q">${u.q(9,"Los hemisferios.","¿De cuál depende cada función? Elija I (izquierdo) o D (derecho).")}
         ${exElige(u,"n7s",["El razonamiento lógico y el lenguaje.","La imaginación y el sentido artístico.","Los movimientos del lado derecho del cuerpo.","La percepción tridimensional."],["I","D"])}</div>
-      <div class="ex-q">${u.q(8,"Simpático y parasimpático.","Elija S (simpático) o P (parasimpático).")}
+      <div class="ex-q">${u.q(10,"Simpático y parasimpático.","Elija S (simpático) o P (parasimpático).")}
         ${exElige(u,"n8s",["Dilata la pupila.","Reduce el latido del corazón.","Relaja los bronquios.","Estimula la actividad digestiva."],["S","P"])}
         <p>Está por rendir la prueba física y se le acelera el corazón. ¿Cuál de los dos actúa y para qué?</p>${u.area("n8a","Cuál actúa antes de la prueba y para qué",3)}</div>
-      <div class="ex-q">${u.q(9,"La médula espinal.","Observe las flechas del dibujo.")}${exLam("medula",{nums:2})}
-        ${u.fila("Raíz 1: raíz",u.inp("n9a","Nombre de la raíz 1"))}${u.fila("Raíz 2: raíz",u.inp("n9b","Nombre de la raíz 2"))}
-        <p>¿Qué información lleva cada una?</p>${u.area("n9c","Información que lleva cada raíz",2)}</div>
     </div>
-  </div>`; }
+    <div class="ex-q">${u.q(11,"La médula espinal.","Es un corte. Las flechas muestran hacia dónde va la información.")}${exLam("medula",{nums:true})}
+      ${u.fila("1. Raíz",u.inp("n9a","Nombre de la raíz 1"))}${u.fila("2. Raíz",u.inp("n9b","Nombre de la raíz 2"))}${u.fila("3. Sustancia",u.inp("n9d","Nombre de la sustancia 3"))}${u.fila("4. Sustancia",u.inp("n9e","Nombre de la sustancia 4"))}
+      <p>¿Qué información lleva cada raíz?</p>${u.area("n9c","Información que lleva cada raíz",3)}</div>
+  </div>
+  <div class="ex-q full">${u.q(12,"El sistema nervioso periférico.","Una con flechas. "+T_FLE)}
+    ${u.une("n12m",["Somático","Autónomo","Entérico","Simpático","Parasimpático"],["Vuelve al cuerpo al reposo y conserva energía","Controla los músculos del tubo digestivo","Lleva las órdenes de los movimientos voluntarios","Prepara al cuerpo para una situación de alerta","Maneja las vísceras y las glándulas sin que lo pensemos"])}</div>
+  <div class="ex-q full">${u.q(13,"Verdadero o falso.","Elija V o F.")}<div class="ex-vf">${exVF(u,"n13v",["El encéfalo usa la quinta parte del oxígeno que inspiramos.","El cerebelo está formado por la vermis y dos hemisferios laterales.","El bulbo raquídeo es una parte del cerebelo.","Hay 31 pares de nervios espinales.","La médula conduce impulsos, pero no elabora reflejos.","Las regiones de la médula, de arriba hacia abajo, son cervical, torácica, lumbar y sacra."])}</div></div>`; }
 function examT3(u){ return `
   <div class="ex-2">
     <div class="ex-q">${u.q(1,"El sistema cardiovascular.","¿Qué transporta y para qué?")}${u.area("c1a","Qué transporta el sistema cardiovascular y para qué",3)}<p>¿Cuáles son las tres partes que lo forman?</p>${u.inp("c1b","Las tres partes que lo forman")}</div>
@@ -1486,19 +1535,24 @@ function examT3(u){ return `
     ${exTabla(u,"c3","corazon",["Cavidad que recibe la sangre que vuelve del cuerpo","Cavidad que bombea la sangre hacia los pulmones","Cavidad que recibe la sangre que vuelve de los pulmones","Cavidad que bombea la sangre a todo el cuerpo","Pared que separa el lado derecho del izquierdo","Vaso que nace del ventrículo izquierdo","Vaso que nace del ventrículo derecho","Vasos que traen la sangre desde los pulmones","Vaso que trae la sangre desde el cuerpo"],9)}</div>
   <div class="ex-2">
     <div class="ex-c">
-      <div class="ex-q">${u.q(5,"El latido.","El corazón se contrae y se relaja sin parar.")}${u.fila("El movimiento de contracción se llama",u.inp("c5a","Nombre del movimiento de contracción"))}${u.fila("El de relajación se llama",u.inp("c5b","Nombre del movimiento de relajación"))}</div>
-      <div class="ex-q">${u.q(6,"Los dos recorridos.","Observe el esquema. Las flechas muestran hacia dónde va la sangre.")}${exLam("circuito")}
-        ${u.fila("El recorrido A es la circulación",u.inp("c6a","Nombre del recorrido A"))}${u.fila("El recorrido B es la circulación",u.inp("c6b","Nombre del recorrido B"))}
-        <div class="ex-r">${u.sel("c6c","Flecha que sale de los pulmones cargada de oxígeno",_rg(4))}<span>Flecha de la sangre que sale de los pulmones con oxígeno.</span></div>
-        <div class="ex-r">${u.sel("c6d","Flecha que vuelve del cuerpo con dióxido de carbono",_rg(4))}<span>Flecha de la sangre que vuelve del cuerpo con dióxido de carbono.</span></div>
-        <p>¿Para qué sirve el recorrido A?</p>${u.area("c6e","Para qué sirve el recorrido A",2)}</div>
+      <div class="ex-q">${u.q(5,"El latido: sístole y diástole.","Observe los dos momentos del corazón.")}${exLam("latido")}
+        ${u.fila("El momento A es la",u.inp("c5a","Nombre del momento A"))}${u.fila("El momento B es la",u.inp("c5b","Nombre del momento B"))}<p>Elija A o B:</p>
+        ${exElige(u,"c5s",["El corazón se contrae.","El corazón se relaja.","Las cavidades se llenan de sangre.","La sangre sale con fuerza hacia las arterias."],["A","B"])}</div>
+      <div class="ex-q">${u.q(6,"El intercambio en los tejidos.","Complete.")}${u.fila("Los glóbulos rojos dejan",u.inp("c8a","Qué dejan los glóbulos rojos en los tejidos"))}${u.fila("y retiran",u.inp("c8b","Qué retiran los glóbulos rojos de los tejidos"))}</div>
     </div>
-    <div class="ex-c">
-      <div class="ex-q">${u.q(7,"El viaje de la sangre.","Ordene del 1 al 6. Empiece por la sangre que vuelve del cuerpo.")}
-        ${exElige(u,"c7o",["El ventrículo izquierdo la bombea por la aorta.","Entra en la aurícula derecha.","En los pulmones deja el dióxido de carbono y toma oxígeno.","Pasa al ventrículo derecho y sale por la arteria pulmonar.","Llega a la aurícula izquierda.","Entrega el oxígeno en los tejidos."],_rg(6))}</div>
-      <div class="ex-q">${u.q(8,"El intercambio en los tejidos.","Complete.")}${u.fila("Los glóbulos rojos dejan",u.inp("c8a","Qué dejan los glóbulos rojos en los tejidos"))}${u.fila("y retiran",u.inp("c8b","Qué retiran los glóbulos rojos de los tejidos"))}</div>
-      <div class="ex-q">${u.q(9,"Una situación.","Corre 1000 metros y el corazón le late más rápido.")}<p>Explique por qué, usando estas palabras: músculos, oxígeno, sangre, dióxido de carbono.</p>${u.area("c9a","Por qué el corazón late más rápido al correr",5)}</div>
-    </div>
+    <div class="ex-q">${u.q(7,"Los dos recorridos.","Las flechas muestran hacia dónde va la sangre.")}${exLam("circuito")}
+      ${u.fila("El recorrido A es la circulación",u.inp("c6a","Nombre del recorrido A"))}${u.fila("El recorrido B es la circulación",u.inp("c6b","Nombre del recorrido B"))}
+      <div class="ex-r">${u.sel("c6c","Flecha que sale de los pulmones cargada de oxígeno",_rg(4))}<span>Flecha de la sangre que sale de los pulmones con oxígeno.</span></div>
+      <div class="ex-r">${u.sel("c6d","Flecha que vuelve del cuerpo con dióxido de carbono",_rg(4))}<span>Flecha de la sangre que vuelve del cuerpo con dióxido de carbono.</span></div>
+      <p>¿Para qué sirve el recorrido A?</p>${u.area("c6e","Para qué sirve el recorrido A",2)}</div>
+  </div>
+  <div class="ex-q full">${u.q(8,"El viaje de la sangre.",T_BAN)}
+    ${u.banco("c12b","La sangre que vuelve del cuerpo entra en la aurícula ___. Pasa al ___ derecho y sale por la arteria ___ hacia los ___. Ahí deja el dióxido de carbono y toma ___. Vuelve por las ___ pulmonares a la aurícula ___, baja al ventrículo de ese lado y sale por la ___ hacia todo el cuerpo.",["venas","izquierda","riñones","pulmonar","aorta","oxígeno","derecha","plasma","ventrículo","pulmones"])}</div>
+  <div class="ex-q full">${u.q(9,"Los vasos y su destino.","Una con flechas cada vaso con el recorrido de su sangre. "+T_FLE)}
+    ${u.une("c10m",["Arterias carótidas","Venas yugulares","Arterias renales","Arterias coronarias","Arteria hepática"],["Hacia los riñones","Desde la cabeza, de vuelta al corazón","Hacia el hígado","Hacia la cabeza","Hacia el propio músculo del corazón"])}</div>
+  <div class="ex-2">
+    <div class="ex-q">${u.q(10,"Verdadero o falso.","Elija V o F.")}${exVF(u,"c11v",["El corazón tiene el tamaño de un puño.","Las válvulas comunican las aurículas con los ventrículos.","Los glóbulos blancos nunca salen de los vasos.","La cantidad de sangre del cuerpo debe mantenerse constante.","Los desechos se eliminan por los pulmones o los riñones."])}</div>
+    <div class="ex-q">${u.q(11,"Una situación.","Corre 1000 metros y el corazón le late más rápido.")}<p>Explique por qué, usando estas palabras: músculos, oxígeno, sangre, dióxido de carbono.</p>${u.area("c9a","Por qué el corazón late más rápido al correr",5)}</div>
   </div>`; }
 function examT4(u){ return `
   <div class="ex-2">
@@ -1519,8 +1573,15 @@ function examT4(u){ return `
         <p><b>Intestino delgado</b></p>${[1,2,3].map(i=>u.fila(i+".",u.inp("d6t"+i,"Parte "+i+" del intestino delgado"))).join("")}
         <p><b>Intestino grueso</b></p>${[4,5,6].map(i=>u.fila((i-3)+".",u.inp("d6t"+i,"Parte "+(i-3)+" del intestino grueso"))).join("")}</div>
       <div class="ex-q">${u.q(8,"Las medidas.","El gráfico compara la longitud de los dos intestinos.")}${exLam("tramos")}${u.fila("A es el intestino",u.inp("d7a","Nombre de la barra A"))}${u.fila("B es el intestino",u.inp("d7b","Nombre de la barra B"))}</div>
-      <div class="ex-q">${u.q(9,"Dos situaciones.","")}<p>a) A una persona le sacaron el estómago. Según el apunte, ¿puede vivir? ¿Por qué?</p>${u.area("d9a","Si se puede vivir sin estómago y por qué",3)}<p>b) Las heces salen casi líquidas. ¿Qué órgano no absorbió bastante agua?</p>${u.inp("d9b","Órgano que no absorbió bastante agua")}</div>
     </div>
+  </div>
+  <div class="ex-q full">${u.q(9,"Lo que transforma y absorbe.","Una con flechas. "+T_FLE)}
+    ${u.une("d10m",["Saliva","Jugo gástrico","Bilis","Enzimas","Vellosidades","Píloro"],["Viene del hígado y llega al duodeno","Paso entre el estómago y el duodeno","Humedece el alimento en la boca","Absorben los nutrientes en el intestino delgado","Sale de la mucosa del estómago","Degradan los alimentos en sustancias simples"])}</div>
+  <div class="ex-q full">${u.q(10,"Del estómago al colon.",T_BAN)}
+    ${u.banco("d11b","El estómago es una bolsa ___ de un litro y medio. Su mucosa secreta el jugo ___. Como ese jugo es ___, también combate las ___. El quimo pasa de a poco al ___. Más adelante, el colon absorbe la mayor cantidad de ___, y las ___ quedan más sólidas.",["heces","ácido","esófago","muscular","agua","bilis","bacterias","gástrico","duodeno"])}</div>
+  <div class="ex-2">
+    <div class="ex-q">${u.q(11,"Verdadero o falso.","Elija V o F.")}${exVF(u,"d12v",["El tubo digestivo mide unos once metros.","El páncreas produce la bilis.","El quimo pasa al duodeno a intervalos, no todo junto.","El apéndice está en el intestino delgado.","Las heces permanecen en el colon hasta la defecación."])}</div>
+    <div class="ex-q">${u.q(12,"Dos situaciones.","")}<p>a) A una persona le sacaron el estómago. Según el apunte, ¿puede vivir? ¿Por qué?</p>${u.area("d9a","Si se puede vivir sin estómago y por qué",3)}<p>b) Las heces salen casi líquidas. ¿Qué órgano no absorbió bastante agua?</p>${u.inp("d9b","Órgano que no absorbió bastante agua")}</div>
   </div>`; }
 function examT5(u){ return `
   <div class="ex-2">
@@ -1531,48 +1592,69 @@ function examT5(u){ return `
     ${exTabla(u,"r2","respiratorio",["Atrapa el polvo y las partículas extrañas","Recibe el aire de la nariz y de la boca","Contiene las cuerdas vocales","Tubo largo que baja desde la laringe","Los dos tubos en que desemboca el anterior","Tubitos cada vez más pequeños","Pequeños sacos donde se intercambian los gases","Músculo con forma de cúpula"],8)}</div>
   <div class="ex-2">
     <div class="ex-c">
-      <div class="ex-q">${u.q(4,"La mecánica de la respiración.","Compare los dos momentos. La línea roja es el diafragma.")}${exLam("ventilacion")}
-        ${u.fila("A es la",u.inp("r4a","Nombre del momento A"))}${u.fila("B es la",u.inp("r4b","Nombre del momento B"))}
-        <div class="ex-r">${u.sel("r4c","En A, el diafragma",["se contrae","se relaja"])}<span>En A, el diafragma…</span></div>
-        <div class="ex-r">${u.sel("r4d","En A, la presión dentro de los pulmones",["sube","baja"])}<span>En A, la presión dentro de los pulmones…</span></div>
-        <p>Explique por qué entra el aire en A.</p>${u.area("r4e","Por qué entra el aire",3)}</div>
+      <div class="ex-q">${u.q(4,"Inspiración y espiración.","Compare los dos momentos. La línea roja es el diafragma.")}${exLam("ventilacion")}
+        ${u.fila("A es la",u.inp("r4a","Nombre del momento A"))}${u.fila("B es la",u.inp("r4b","Nombre del momento B"))}<p>${T_BAN}</p>
+        ${u.banco("r4h","En A, el diafragma se ___ y se aplana, y los músculos ___ levantan la caja torácica. La cavidad torácica se ___, la presión de los pulmones ___ y el aire ___. En B, los músculos se ___, la cavidad se ___ y el aire ___.",["sale","agranda","sube","contrae","relajan","intercostales","digiere","baja","achica","entra"])}</div>
       <div class="ex-q">${u.q(5,"La presión.","Elija si el aire entra o sale.")}
         <div class="ex-r">${u.sel("r6a","Presión del alvéolo mayor que la de la atmósfera",["entra","sale"])}<span>La presión del alvéolo es mayor que la de la atmósfera.</span></div>
         <div class="ex-r">${u.sel("r6b","Presión del alvéolo menor que la de la atmósfera",["entra","sale"])}<span>La presión del alvéolo es menor que la de la atmósfera.</span></div></div>
-      <div class="ex-q">${u.q(6,"Limpieza y protección.","")}<p>a) ¿Cómo limpian el aire los cilios y el moco?</p>${u.area("r8a","Cómo limpian los cilios y el moco",2)}<p>b) ¿Qué es la pleura y para qué sirve el líquido que produce?</p>${u.area("r8b","Qué es la pleura y para qué sirve su líquido",2)}</div>
     </div>
-    <div class="ex-c">
-      <div class="ex-q">${u.q(7,"El intercambio de gases.","Las flechas muestran hacia dónde pasa cada gas.")}${exLam("alveolo")}
-        ${u.fila("El gas 1 es",u.inp("r5a","Nombre del gas 1"))}${u.fila("El gas 2 es",u.inp("r5b","Nombre del gas 2"))}${u.fila("Pasan por un proceso llamado",u.inp("r5c","Nombre del proceso"))}
-        <p>¿Por qué cada gas va en esa dirección?</p>${u.area("r5d","Por qué cada gas va en esa dirección",3)}</div>
-      <div class="ex-q">${u.q(8,"Hemoglobina y mioglobina.","Elija H (hemoglobina) o M (mioglobina).")}
-        ${exElige(u,"r7s",["Está dentro de los glóbulos rojos.","Está en el músculo esquelético.","Tiene cuatro subunidades.","Se une con más fuerza al oxígeno."],["H","M"])}
-        <p>¿Qué hace la mioglobina durante un ejercicio intenso?</p>${u.area("r7a","Qué hace la mioglobina en un ejercicio intenso",3)}</div>
-    </div>
+    <div class="ex-q">${u.q(6,"El intercambio de gases.","Las flechas muestran hacia dónde pasa cada gas.")}${exLam("alveolo")}
+      ${u.fila("El gas 1 es",u.inp("r5a","Nombre del gas 1"))}${u.fila("El gas 2 es",u.inp("r5b","Nombre del gas 2"))}${u.fila("Pasan por un proceso llamado",u.inp("r5c","Nombre del proceso"))}
+      <p>¿Por qué cada gas va en esa dirección?</p>${u.area("r5d","Por qué cada gas va en esa dirección",3)}</div>
+  </div>
+  <div class="ex-q full">${u.q(7,"Lo que ayuda a respirar.","Una con flechas. "+T_FLE)}
+    ${u.une("r9m",["Pleura","Cilios","Músculo liso de los bronquios","Capilares","Cuerdas vocales"],["Con el aire que sale vibran y producen la voz","Membrana que cubre los pulmones; su líquido los lubrica","Rodean los alvéolos y reciben el oxígeno","Empujan el moco y el polvo hacia la faringe","Ajusta el paso del aire según lo que necesita el cuerpo"])}</div>
+  <div class="ex-2">
+    <div class="ex-q">${u.q(8,"Hemoglobina y mioglobina.","Elija H (hemoglobina) o M (mioglobina).")}
+      ${exElige(u,"r7s",["Está dentro de los glóbulos rojos.","Está en el músculo esquelético.","Tiene cuatro subunidades.","Se une con más fuerza al oxígeno."],["H","M"])}
+      <p>¿Qué hace la mioglobina durante un ejercicio intenso?</p>${u.area("r7a","Qué hace la mioglobina en un ejercicio intenso",3)}</div>
+    <div class="ex-q">${u.q(9,"Verdadero o falso.","Elija V o F.")}${exVF(u,"r10v",["Hay unos 300 millones de alvéolos en los dos pulmones.","El oxígeno se disuelve muy bien en el plasma, sin ayuda.","Cuando una molécula de oxígeno se une a la hemoglobina, la siguiente se une más fácil.","La hemoglobina contiene hierro.","Para respirar siempre hay que pensarlo: no hay control automático."])}</div>
   </div>`; }
 function examT6(u){ return `
   <div class="ex-2">
-    <div class="ex-q">${u.q(1,"El sistema endocrino.","¿De qué se encarga?")}${u.area("e1a","De qué se encarga el sistema endocrino",3)}<p>¿Qué es una hormona?</p>${u.area("e1b","Qué es una hormona",2)}</div>
+    <div class="ex-q">${u.q(1,"El sistema endocrino.","¿Qué es y de qué se encarga?")}${u.area("e1a","Qué es y de qué se encarga el sistema endocrino",5)}</div>
     <div class="ex-q">${u.q(2,"Hormonas y glándulas.","Escriba qué glándula produce cada hormona.")}${["Insulina","Adrenalina","Estrógenos","Testosterona","Tiroxina","Parathormona"].map((t,i)=>u.fila(t,u.inp("e3t"+(i+1),"Glándula que produce: "+t))).join("")}</div>
   </div>
   <div class="ex-q full">${u.q(3,"Las glándulas.","Busque en el dibujo la glándula de cada descripción. Elija su número y escriba su nombre.")}
     ${exTabla(u,"e2","endocrino",["Está en el cerebro, debajo del tálamo, y controla el sistema endocrino","Produce la TSH, que estimula a otra glándula del cuello","Está en el cuello y regula los procesos metabólicos","Están sobre los riñones y ayudan en la respuesta al estrés","Regula la concentración de glucosa en la sangre","Desarrollan los caracteres sexuales femeninos","Desarrollan los caracteres sexuales masculinos"],7)}</div>
+  <div class="ex-q full">${u.q(4,"Las hormonas.",T_BAN)}
+    ${u.banco("e10b","Las hormonas son mensajeros ___. Las glándulas las secretan hacia la ___. Trabajan más ___ que los nervios. Regulan el crecimiento, el ___, la ___ y el estado de ___. Durante el embarazo, la ___ también actúa como una glándula.",["metabolismo","rápido","placenta","químicos","ánimo","eléctricos","sangre","lento","reproducción"])}</div>
+  <div class="ex-q full">${u.q(5,"Qué regula cada hormona.","Una con flechas. "+T_FLE)}
+    ${u.une("e11m",["Glucagón","Noradrenalina","Estrógenos","Testosterona","T3 y T4","Calcitonina"],["Concentración de sales minerales en la sangre","Respuesta al estrés","Concentración de glucosa en la sangre","Ciclo menstrual y caracteres femeninos","Caracteres sexuales masculinos","Procesos metabólicos"])}</div>
   <div class="ex-2">
     <div class="ex-c">
-      <div class="ex-q">${u.q(4,"Dos formas de responder.","Una curva es una respuesta nerviosa. La otra es una respuesta por hormonas.")}${exLam("velocidad")}
+      <div class="ex-q">${u.q(6,"Dos formas de responder.","Una curva es una respuesta nerviosa. La otra es una respuesta por hormonas.")}${exLam("velocidad")}
         ${u.fila("La curva A es",u.sel("e4a","Tipo de respuesta de la curva A",["nerviosa","hormonal"]))}${u.fila("La curva B es",u.sel("e4b","Tipo de respuesta de la curva B",["nerviosa","hormonal"]))}<p>¿Cómo se dio cuenta?</p>${u.area("e4c","Cómo se dio cuenta",2)}</div>
-      <div class="ex-q">${u.q(5,"El viaje de una hormona.","Ordene del 1 al 4.")}${exElige(u,"e5o",["Viaja por el torrente sanguíneo.","El órgano cambia su actividad.","La glándula la produce y la secreta.","Llega al órgano que tiene que regular."],_rg(4))}</div>
-      <div class="ex-q">${u.q(6,"El páncreas.","Pertenece a dos sistemas a la vez. ¿A cuáles y por qué?")}${u.area("e7a","A qué dos sistemas pertenece el páncreas y por qué",3)}</div>
+      <div class="ex-q">${u.q(7,"El viaje de una hormona.","Ordene del 1 al 4.")}${exElige(u,"e5o",["Viaja por el torrente sanguíneo.","El órgano cambia su actividad.","La glándula la produce y la secreta.","Llega al órgano que tiene que regular."],_rg(4))}</div>
+      <div class="ex-q">${u.q(8,"El páncreas.","Pertenece a dos sistemas a la vez. ¿A cuáles y por qué?")}${u.area("e7a","A qué dos sistemas pertenece el páncreas y por qué",3)}</div>
     </div>
     <div class="ex-c">
-      <div class="ex-q">${u.q(7,"La regulación.","El gráfico muestra las hormonas de la tiroides. La franja verde es lo normal.")}${exLam("hormona")}
+      <div class="ex-q">${u.q(9,"La retroalimentación.","El gráfico muestra las hormonas de la tiroides. La franja verde es lo normal.")}${exLam("hormona")}
         <div class="ex-r">${u.sel("e6a","En el punto A, la TSH de la hipófisis",["aumenta","disminuye"])}<span>En el punto A, la TSH que produce la hipófisis…</span></div>
         <div class="ex-r">${u.sel("e6b","En el punto B, la TSH de la hipófisis",["aumenta","disminuye"])}<span>En el punto B, la TSH que produce la hipófisis…</span></div>
-        <p>¿Cómo se llama este mecanismo y para qué le sirve al cuerpo?</p>${u.area("e6c","Nombre del mecanismo y para qué sirve",3)}</div>
-      <div class="ex-q">${u.q(8,"Una situación.","Faltan cinco minutos para su prueba y siente nervios.")}${u.fila("Glándulas que actúan:",u.inp("e8a","Glándulas que actúan"))}${u.fila("Una hormona que liberan:",u.inp("e8b","Hormona que liberan"))}<p>¿Para qué le sirve al cuerpo esa respuesta?</p>${u.area("e8c","Para qué sirve esa respuesta",2)}</div>
-      <div class="ex-q">${u.q(9,"Hormonas y músculo.","Elija A (anabólica, construye) o C (catabólica, degrada).")}${exElige(u,"e9s",["Testosterona","Cortisol","Hormona de crecimiento","Insulina"],["A","C"])}</div>
+        <p>¿Cómo se llama este mecanismo y para qué le sirve al cuerpo?</p>${u.area("e6c","Nombre del mecanismo y para qué sirve",3)}
+        <p>Otro caso: el bebé succiona, aumenta la oxitocina, baja más leche y el bebé sigue succionando. ¿Qué tipo de retroalimentación es?</p>${u.sel("e6d","Tipo de retroalimentación en la lactancia",["positiva","negativa"])}</div>
+      <div class="ex-q">${u.q(10,"Una situación.","Faltan cinco minutos para su prueba y siente nervios.")}${u.fila("Glándulas que actúan:",u.inp("e8a","Glándulas que actúan"))}${u.fila("Una hormona que liberan:",u.inp("e8b","Hormona que liberan"))}<p>¿Para qué le sirve al cuerpo esa respuesta?</p>${u.area("e8c","Para qué sirve esa respuesta",2)}</div>
+      <div class="ex-q">${u.q(11,"Hormonas y músculo.","Elija A (anabólica, construye) o C (catabólica, degrada).")}${exElige(u,"e9s",["Testosterona","Cortisol","Hormona de crecimiento","Insulina"],["A","C"])}</div>
     </div>
   </div>`; }
+
+/* ---------- Unir con flechas y banco de palabras ---------- */
+const FL_COL=["#2463A8","#D97E06","#1E8E4E","#8E3B6E","#C8202A","#0B8C99","#5B3A94","#7A4A05"];
+/* todas las filas miden lo mismo: la línea sale siempre del centro de cada una, en cualquier pantalla */
+const flCol=m=>m===1?"#1E8E4E":m===0?"#C8202A":"#A96A00";
+const flLineas=(vals,n,marks)=>vals.map((v,i)=>{ const j=LETRAS.indexOf(v); if(!v||j<0||j>=n) return ""; const y=k=>((k+.5)*100/n).toFixed(2), c=marks?flCol(marks[i]):FL_COL[i%8]; return `<path data-i="${i}" d="M0 ${y(i)}C35 ${y(i)} 65 ${y(j)} 100 ${y(j)}" stroke="${c}"/>`; }).join("");
+function flPinta(f){ const ins=[...f.querySelectorAll("input[data-x]")], v=ins.map(x=>x.value), s=f.dataset.s||""; f.querySelector("svg").innerHTML=flLineas(v,ins.length); f.querySelectorAll("[data-l]").forEach(b=>{ const i=+b.dataset.l; b.classList.toggle("sel",s==="l"+i); b.style.borderColor=v[i]?FL_COL[i%8]:""; }); f.querySelectorAll("[data-d]").forEach(b=>{ const i=v.indexOf(b.dataset.d); b.classList.toggle("sel",s==="d"+b.dataset.d); b.style.borderColor=i>=0?FL_COL[i%8]:""; b.classList.toggle("con",i>=0); b.style.setProperty("--c",FL_COL[Math.max(0,i)%8]); }); }
+document.addEventListener("click",e=>{ const b=e.target.closest("button[data-l],button[data-d]"), f=b&&b.closest("[data-fl]"); if(!f) return; const ins=[...f.querySelectorAll("input[data-x]")]; if(ins[0].disabled) return;
+  const yo=b.dataset.l!=null?"l"+b.dataset.l:"d"+b.dataset.d, s=f.dataset.s||"", pon=(x,v)=>{ if(x.value!==v){ x.value=v; x.dispatchEvent(new Event("input")); } };
+  if(s===yo){ const i=yo[0]==="l"?+yo.slice(1):ins.findIndex(x=>x.value===yo.slice(1)); if(i>=0) pon(ins[i],""); f.dataset.s=""; }
+  else if(!s||s[0]===yo[0]) f.dataset.s=yo;
+  else { const i=+(yo[0]==="l"?yo:s).slice(1), d=(yo[0]==="d"?yo:s).slice(1); ins.forEach((x,k)=>{ if(k!==i&&x.value===d) pon(x,""); }); pon(ins[i],d); f.dataset.s=""; }
+  flPinta(f); });
+const bkTacha=k=>{ const v=[...k.querySelectorAll("select")].map(x=>x.value); k.querySelectorAll(".bk-w span").forEach(w=>w.classList.toggle("ya",v.includes(w.textContent))); };
+document.addEventListener("input",e=>{ const k=e.target.closest&&e.target.closest(".bk"); if(k) bkTacha(k); });
+const MIN0=Object.fromEntries(Object.entries(EXAMENES).map(([k,e])=>[k,e.minutos]));
 
 /* ---------- Exámenes creados por el entrenador ----------
    El índice (título, minutos, habilitado) está en config.teo; las consignas en "examenes" y las respuestas correctas en "claves". */
@@ -1580,7 +1662,7 @@ const cfgEx=ex=>(S.config.teo&&S.config.teo[ex])||{};
 const exVisibles=()=>Object.keys(EXAMENES).filter(ex=>!cfgEx(ex).oculta);
 function conEx(c){ const T=c.teo||{};
   Object.keys(EXAMENES).forEach(k=>{ if(EXAMENES[k].custom&&!T[k]) delete EXAMENES[k]; });
-  Object.entries(T).forEach(([k,x])=>{ if(x.custom) EXAMENES[k]={qs:null,...(EXAMENES[k]||{}),custom:true,titulo:x.titulo,sub:"Ingreso a la carrera de Educación Física",minutos:x.minutos,cant:x.cant,html:u=>examCustom(k,u)}; });
+  Object.entries(T).forEach(([k,x])=>{ if(!x.custom&&EXAMENES[k]&&x.minutos) EXAMENES[k].minutos=x.minutos; if(x.custom) EXAMENES[k]={qs:null,...(EXAMENES[k]||{}),custom:true,titulo:x.titulo,sub:"Ingreso a la carrera de Educación Física",minutos:x.minutos,cant:x.cant,html:u=>examCustom(k,u)}; });
   return c; }
 const LETRAS="ABCDEFGH";
 /* Los puntos que puso el entrenador se llevan siempre a una nota sobre 10 */
@@ -1737,21 +1819,24 @@ async function renderExamen(){
 /* ---------- Panel del entrenador ---------- */
 async function teoriaCoach(){
   const al=(await Store.listAlumnos()).sort((x,y)=>fullName(x).localeCompare(fullName(y))), ya=Date.now(), D={}; let h="";
+  /* si una prueba incluida cambió su duración, se actualiza también para las reglas del servidor */
+  for(const ex of exVisibles()) if(MIN0[ex]&&cfgEx(ex).minutos&&cfgEx(ex).minutos!==MIN0[ex]){ try{ await Store.saveTeo(ex,{minutos:MIN0[ex]}); EXAMENES[ex].minutos=MIN0[ex]; }catch(e){} }
   Store._lote={}; try{ for(const ex of exVisibles()){
-    const E=EXAMENES[ex], [T,C,I,M,k]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex),Store.getClave(ex)]), on=teoOn(ex);
+    const E=EXAMENES[ex], [T,C,I,M,K]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex),Store.getClave(ex)]), on=teoOn(ex), vieja=!!K&&!E.custom&&exFields(ex).some(id=>!K.campos[id]), k=vieja?null:K;
     D[ex]={}; al.forEach(a=>D[ex][a.id]=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya));
     const hay=al.some(a=>D[ex][a.id].xs.length);
-    h+=`<div class="card mt" data-card="${ex}"><div class="ex-card"><div class="tx"><h3>${esc(E.titulo)}</h3><p class="muted small" style="margin:0 0 8px">${E.custom?E.cant:E.qs.length} consignas · ${E.minutos} minutos</p><label class="chk"><input type="checkbox" data-on="${ex}" ${on?"checked":""}> <b>Habilitada para todos</b></label></div>
+    const nx=al.reduce((o,a)=>{ const e=D[ex][a.id]; if(e.xs.some(x=>!x.curso&&!x.cor)) o.c++; if(e.xs.some(x=>x.curso)) o.r++; if(e.xs.length) o.h++; return o; },{c:0,r:0,h:0});
+    h+=`<details class="card mt exd" data-card="${ex}" ${S.abre.has(ex)?"open":""}><summary><h3>${esc(E.titulo)}</h3>${on?teoPill("lv-4","Habilitada"):teoPill("lv-0","No habilitada")}${nx.r?teoPill("lv-2",nx.r+" rindiendo"):""}${nx.c?teoPill("lv-1",nx.c+" para corregir"):""}<span class="small muted">${nx.h} de ${al.length} ${nx.h===1?"rindió":"rindieron"}</span></summary><div class="ex-card"><div class="tx"><p class="muted small" style="margin:0 0 8px">${E.custom?E.cant:E.qs.length} consignas · ${E.minutos} minutos</p><label class="chk"><input type="checkbox" data-on="${ex}" ${on?"checked":""}> <b>Habilitada para todos</b></label></div>
       ${k?`<button class="btn btn-n btn-sm" data-resp="${ex}">Respuestas correctas</button>`:""}<button class="btn btn-g btn-sm" data-prev="${ex}">Vista previa</button>
       ${E.custom?`<button class="btn btn-g btn-sm" data-edit="${ex}">Editar</button><button class="btn btn-g btn-sm" data-dup="${ex}">Duplicar</button>`:`<label class="btn btn-sm ${k?"btn-g":"btn-n"}">${k?"Cambiar clave":"Cargar clave"}<input type="file" data-clave="${ex}" accept=".json,application/json" hidden></label>`}
       ${hay?`<button class="btn btn-d btn-sm" data-vac="${ex}">Eliminar todos los intentos</button>`:""}<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar examen</button></div>
-      ${k?"":`<div class="tnote">Cargá el archivo “${ex==="t1"?"Clave de correccion - Prueba 1.json":"Claves de correccion - Pruebas 2 a 6.json"}” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
+      ${k?"":`<div class="tnote">${vieja?"<b>Esta prueba tiene consignas nuevas.</b> Volvé a cargar la clave actualizada. ":""}Cargá el archivo “${ex==="t1"?"Clave de correccion - Prueba 1.json":"Claves de correccion - Pruebas 2 a 6.json"}” una sola vez: las respuestas correctas quedan guardadas acá y sólo las ves vos. Con ellas, la app corrige sola los números y los nombres.</div>`}
       <div class="row" style="margin-top:14px;justify-content:space-between"><b style="color:var(--navy)">Alumnos</b>${al.length?`<div class="row"><button class="btn btn-g btn-sm" data-todos="${ex}|1">Tildar todos</button><button class="btn btn-g btn-sm" data-todos="${ex}|0">Destildar todos</button></div>`:""}</div>
       ${al.map(a=>{ const e=D[ex][a.id], t=e.t, cur=e.xs.find(x=>x.curso), puede=!!cur||(t?t.estado==="permitida":on), V=e.xs.find(x=>x.n===e.vale), sig=t&&t.intento||1, K=`${a.id}|${ex}`;
         return `<div class="alu" data-alu="${K}"><div class="alu-h"><b>${esc(fullName(a))}</b><label class="chk"><input type="checkbox" data-puede="${K}" ${puede?"checked":""}> Puede rendir</label><span class="small muted">${cur?"":puede?(sig>1?`Tiene permitido el intento ${sig}`:"Todavía no empezó"):e.xs.length?"":"No puede entrar"}</span><span class="sp"></span>${V?`<span>Nota que vale: <b>${f2(V.cor.nota)}</b></span>`:""}</div>
         ${e.xs.map(x=>{ const q=`${K}|${x.n}`, c=x.cor; return `<div class="int"><b>Intento ${x.n}</b><span class="small muted">${fmtDate(hoyLocal(x.teo.entregada||x.teo.inicio))}</span>
           ${x.curso?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,x.teo,ya)/6e4)} min`):c?`<b>${f2(c.nota)} / 10</b><label class="chk"><input type="radio" name="vale-${a.id}-${ex}" data-vale="${q}" ${x.n===e.vale?"checked":""}> Es la que vale</label><label class="chk"><input type="checkbox" data-nota="${q}" ${c.ver>0?"checked":""}> Ve la nota</label><label class="chk"><input type="checkbox" data-corr="${q}" ${c.ver===2?"checked":""}> Ve la corrección</label>`:teoPill("lv-1","Para corregir")}
-          <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</div>`;
+          <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</details>`;
   } }finally{ Store._lote=null; }
   const guard=Object.keys(EXAMENES).filter(ex=>cfgEx(ex).oculta);
   if(guard.length) h+=`<div class="card mt"><h3>Exámenes guardados</h3>${guard.map(ex=>`<div class="int"><b>${esc(EXAMENES[ex].titulo)}</b><span class="small muted">Los alumnos no lo ven</span><span class="sp"></span><button class="btn btn-n btn-sm" data-vuelve="${ex}">Volver a agregar</button>${EXAMENES[ex].custom?`<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar</button>`:""}</div>`).join("")}</div>`;
@@ -1760,6 +1845,7 @@ async function teoriaCoach(){
     /* Hace el cambio y vuelve a dibujar sin mover la pantalla. Si no hay conexión, avisa y las tildes vuelven a como estaban. */
     const hacer=async(fn,msg)=>{ const y=window.scrollY; app.querySelectorAll("main button,main input").forEach(b=>b.disabled=true); try{ await fn(); if(msg) toast(msg); }catch(e){ await say("No se pudo guardar: "+(e.code==="permission-denied"?"Firebase no dio permiso. Actualizá las reglas de Firestore.":e.message)); } await renderTeoria(); window.scrollTo(0,y); };
     const no=()=>{ const y=window.scrollY; renderTeoria().then(()=>window.scrollTo(0,y)); };
+    $("details.exd",d=>d.ontoggle=()=>{ d.open?S.abre.add(d.dataset.card):S.abre.delete(d.dataset.card); });
     app.querySelector("#ex-nuevo").onclick=()=>go("editor",{edit:exBlanco()});
     $("[data-on]",b=>b.onchange=()=>{ const on=b.checked; hacer(()=>Store.saveTeo(b.dataset.on,{on,...(EXAMENES[b.dataset.on].custom?{}:{minutos:EXAMENES[b.dataset.on].minutos})}),on?"Habilitada: pueden rendir los que no están destildados ✔":"Cerrada: sólo pueden rendir los que tildaste uno por uno"); });
     $("[data-prev]",b=>b.onclick=()=>go("previa",{ex:b.dataset.prev}));
@@ -1888,7 +1974,7 @@ async function renderCorregir(){
     <div class="tnote" style="max-width:920px;margin:12px auto 0">${["El alumno todavía no ve nada de este intento.","El alumno ve la nota de este intento.","El alumno ve la nota y la corrección de este intento."][ver]} También lo podés cambiar con las tildes de la lista.</div>
     <div class="sticky-total no-print" style="max-width:920px;margin-left:auto;margin-right:auto"><div><div class="small" style="color:#FFD49A;font-weight:700">Nota</div><div class="big" id="ex-nota"></div></div><div class="small" id="ex-pend" role="status"></div><div class="sp"></div><button class="btn btn-g btn-sm" id="ex-bor">${ver?"Guardar y ocultar":"Guardar sin mostrar"}</button><button class="btn btn-g" id="ex-pub">Mostrar sólo la nota</button><button class="btn btn-p" id="ex-final">Mostrar nota y corrección</button></div>`,()=>{
     const upd=()=>{ const r=exNota(ex,marks); app.querySelector("#ex-nota").textContent=f2(r.total)+" / 10"; app.querySelector("#ex-pend").textContent=r.pend?`Falta corregir: ${r.pend}`:"Todo corregido ✔"; EXAMENES[ex].qs.forEach(q=>{ app.querySelector("#ex-p"+q.n).textContent=f2(r.q[q.n])+" / "+f2(q.max)+" pt"; }); }; upd();
-    app.querySelectorAll("[data-ciclo]").forEach(b=>b.onclick=()=>{ const i=b.dataset.ciclo, m=marks[i]===1?.5:marks[i]===.5?0:1; marks[i]=m; b.className="ex-b "+(m===1?"k1":m===0?"k0":"k5"); b.textContent=m===1?"✓":m===0?"✗":"½"; const tx=m===1?"Bien":m===0?"Mal":"Regular"; b.title=tx+" (tocá para cambiar)"; b.setAttribute("aria-label",tx+". Tocá para cambiar"); upd(); });
+    app.querySelectorAll("[data-ciclo]").forEach(b=>b.onclick=()=>{ const i=b.dataset.ciclo, m=marks[i]===1?.5:marks[i]===.5?0:1; marks[i]=m; b.className="ex-b "+(m===1?"k1":m===0?"k0":"k5"); b.textContent=m===1?"✓":m===0?"✗":"½"; const tx=m===1?"Bien":m===0?"Mal":"Regular"; b.title=tx+" (tocá para cambiar)"; b.setAttribute("aria-label",tx+". Tocá para cambiar"); const fl=b.closest(".fl"); if(fl){ const p=fl.querySelector(`path[data-i="${b.closest("[data-l]").dataset.l}"]`), r=fl.querySelector(`[data-d="${t.resp[i]}"]`); if(p) p.setAttribute("stroke",flCol(m)); if(r) r.style.setProperty("--c",flCol(m)); } upd(); });
     app.querySelectorAll("[data-tres]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ marks[g.dataset.tres]=Number(b.dataset.m); g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); upd(); }));
     const save=async(pub,final=false)=>{ const r=exNota(ex,marks); if(pub&&r.pend){ await say(`Todavía hay ${r.pend} ${r.pend===1?"respuesta":"respuestas"} sin corregir (marcadas con ? o sin elegir Bien, Regular o Mal).`); return; }
       if(final&&!k){ await say("Para mostrar la prueba correcta, primero cargá la clave en Evaluaciones teóricas."); return; }
@@ -2097,8 +2183,72 @@ const JUEGOS0={
     _om("¿Por dónde viajan las hormonas?","Por la sangre",["Por los nervios","Por el aire","Por los huesos"],"Las glándulas las secretan hacia el torrente sanguíneo.")]}
 };
 
+/* une = "concepto = definición" por renglón · llena = texto con [palabras] y otras que sobran · orden = un paso por renglón */
+const _un=(txt,...l)=>({t:"une",txt,lista:l.join("\n"),exp:"",img:""}), _ll=(txt,texto,extra,exp,img)=>({t:"llena",txt,texto,extra,exp:exp||"",img:img||""}), _or=(txt,l,exp,img)=>({t:"orden",txt,lista:l.join("\n"),exp:exp||"",img:img||""});
+const SISTEMAS={b1:["Introducción a la fisiología","lam:equilibrio"],b2:["Sistema nervioso","lam:encefalo"],b3:["Sistema cardiovascular","lam:corazon"],b4:["Sistema digestivo","lam:digestivo"],b5:["Sistema respiratorio","lam:respiratorio"],b6:["Sistema endocrino","lam:endocrino"]};
+Object.assign(JUEGOS0,{
+  b1p:{titulo:"Parejas en equilibrio",tema:"Niveles, metabolismo y célula",qs:[
+    _un("Uní cada nivel del cuerpo con su comparación en un libro.","Químico = Letras","Células = Palabras","Tejidos = Oraciones","Órganos = Párrafos","Sistemas = Capítulos"),
+    _un("Uní cada palabra con su significado.","Anatomía = Estudia las estructuras","Fisiología = Estudia las funciones","Anabolismo = Construye moléculas","Catabolismo = Degrada moléculas","Homeostasis = Mantiene el equilibrio interno"),
+    _un("Uní cada parte de la célula con su trabajo.","Mitocondria = Da energía","Lisosoma = Digiere sustancias","Aparato de Golgi = Empaqueta","Membrana plasmática = Controla qué entra y sale","Cromatina = Guarda la información genética")]},
+  b1r:{titulo:"El cuerpo paso a paso",tema:"Niveles, energía y regulación",qs:[
+    _or("Ordená de lo más simple a lo más complejo.",["Átomo","Célula","Tejido","Órgano","Organismo"],"Cada nivel está formado por el anterior."),
+    _ll("Completá el texto.","El anabolismo [construye] moléculas y [consume] energía. El catabolismo las [degrada] y [libera] energía en forma de [ATP].","ADN; agua","Los dos procesos ocurren al mismo tiempo."),
+    _or("Te salteaste el desayuno. Ordená lo que pasa.",["Baja la glucosa en la sangre","El cuerpo detecta el cambio","Actúan el sistema nervioso y el endocrino","La glucosa vuelve a lo normal"],"Eso es homeostasis.","lam:equilibrio"),
+    _ll("Completá el texto.","La difusión es un transporte [pasivo]: va de donde hay [más] concentración a donde hay [menos], sin gastar [energía].","activo; agua","El transporte activo hace lo contrario y sí gasta energía.")]},
+  b2p:{titulo:"Conexión de neuronas",tema:"Encéfalo, protección y nervios",qs:[
+    _un("Uní cada parte con lo que hace.","Tálamo = Reparte los impulsos a la corteza","Hipotálamo = Regula el hambre y la sed","Glándula pineal = Regula el sueño","Mesencéfalo = Mueve los ojos y achica la pupila","Bulbo raquídeo = Controla la tos y el hipo"),
+    _un("Uní cada palabra con su pista.","Duramadre = La meninge más resistente","Piamadre = Pegada al encéfalo","Líquido cefalorraquídeo = Amortigua los golpes","Sustancia gris = Procesa la información","Sustancia blanca = Transmite la información"),
+    _un("Uní cada sistema con un ejemplo.","Somático = Levantar la mano","Simpático = Correr ante un peligro","Parasimpático = Descansar después de comer","Entérico = Mariposas en el estómago","Límbico = Emocionarse con un recuerdo")]},
+  b2r:{titulo:"El viaje del impulso",tema:"Neurona, reflejos y encéfalo",qs:[
+    _or("Ordená el camino del impulso dentro de la neurona.",["Dendritas","Cuerpo neuronal","Axón","Botones sinápticos"],"De ahí pasa a la neurona siguiente.","lam:neurona"),
+    _ll("Completá el texto.","Los axones pueden tener una vaina de [mielina], que forman las células de [Schwann]. Los espacios sin cubrir son los nódulos de [Ranvier].","Golgi; Broca","","lam:neurona"),
+    _or("Tocás algo caliente. Ordená lo que pasa.",["La piel detecta el calor","La señal entra a la médula por la raíz dorsal","La médula elabora la respuesta","La orden sale por la raíz ventral","El músculo aparta la mano"],"Es un reflejo: la médula responde sin esperar al cerebro.","lam:medula"),
+    _ll("Completá el texto.","El encéfalo tiene tres partes: el [cerebro], el [cerebelo] y el [tronco] encefálico. Junto con la [médula] forman el sistema nervioso [central].","nervio; periférico","","lam:encefalo")]},
+  b3p:{titulo:"Parejas del corazón",tema:"Cavidades, vasos y sangre",qs:[
+    _un("Uní cada cavidad o vaso con su trabajo.","Aurícula derecha = Recibe la sangre del cuerpo","Ventrículo derecho = Bombea a los pulmones","Aurícula izquierda = Recibe la sangre con oxígeno","Ventrículo izquierdo = Bombea a todo el cuerpo","Tabique = Separa los dos lados"),
+    _un("Uní cada palabra con su pista.","Sístole = El corazón se contrae","Diástole = El corazón se relaja","Válvulas = Comunican aurículas y ventrículos","Aorta = La arteria que sale hacia el cuerpo","Capilares = Los vasos más finos"),
+    _un("Uní cada parte de la sangre con su pista.","Glóbulos rojos = Llevan oxígeno","Glóbulos blancos = Atrapan microbios","Plaquetas = Ayudan a frenar un sangrado","Plasma = La parte líquida")]},
+  b3r:{titulo:"La vuelta de la sangre",tema:"Circulación mayor y menor",qs:[
+    _or("Seguí la sangre desde que vuelve del cuerpo.",["Vena cava","Aurícula derecha","Ventrículo derecho","Arteria pulmonar","Pulmones"],"Esta es la primera mitad del viaje.","lam:corazon"),
+    _or("Ahora seguila desde los pulmones.",["Venas pulmonares","Aurícula izquierda","Ventrículo izquierdo","Arteria aorta","Todo el cuerpo"],"Y vuelve a empezar.","lam:circuito"),
+    _ll("Completá el texto.","En la [sístole] el corazón se contrae y [expulsa] la sangre. En la [diástole] se relaja y se [llena].","coagula; vena","","lam:latido"),
+    _ll("Completá el texto.","Las [arterias] llevan la sangre desde el corazón y tienen paredes [gruesas]. Las [venas] la traen y tienen paredes [delgadas]. Los [capilares] las unen.","nervios; huecas","")]},
+  b4p:{titulo:"Parejas a la mesa",tema:"Órganos y jugos digestivos",qs:[
+    _un("Uní cada órgano con lo que hace.","Boca = Tritura y humedece","Estómago = Forma el quimo","Hígado = Produce la bilis","Intestino delgado = Absorbe nutrientes","Intestino grueso = Absorbe agua"),
+    _un("Uní cada palabra con su pista.","Bolo = Se forma en la boca","Quimo = Papilla del estómago","Píloro = Puerta de salida del estómago","Válvula ileocecal = Evita que el contenido vuelva","Enzimas = Rompen los alimentos en partes simples"),
+    _un("Uní cada parte con el lugar al que pertenece.","Duodeno = Principio del intestino delgado","Íleon = Final del intestino delgado","Ciego = Principio del intestino grueso","Recto = Final del intestino grueso","Vesícula = Junto al hígado")]},
+  b4r:{titulo:"La ruta del almuerzo",tema:"El recorrido por el tubo digestivo",qs:[
+    _or("Ordená los órganos por donde pasa la comida.",["Boca","Faringe","Esófago","Estómago","Intestino delgado","Intestino grueso"],"El tubo termina en el recto y el ano.","lam:digestivo"),
+    _ll("Completá el texto.","En la boca, los [dientes] trituran y la [saliva] humedece. En el estómago actúa el jugo [gástrico]. En el duodeno llegan la [bilis] y los jugos del [páncreas].","sangre; pulmón",""),
+    _or("Ordená las partes de los dos intestinos.",["Duodeno","Yeyuno","Íleon","Ciego","Colon","Recto"],"Los tres primeros son del delgado y los otros, del grueso."),
+    _ll("Completá el texto.","Las [vellosidades] del intestino [delgado] pasan los nutrientes a la [sangre]. El intestino [grueso] absorbe agua y forma las [heces].","cilios; bilis","")]},
+  b5p:{titulo:"Parejas al aire",tema:"Vías respiratorias y gases",qs:[
+    _un("Uní cada parte con lo que hace.","Nariz = Atrapa el polvo","Laringe = Tiene las cuerdas vocales","Tráquea = Lleva el aire a los bronquios","Alvéolos = Intercambian los gases","Diafragma = Se aplana al inspirar"),
+    _un("Uní cada palabra con su pista.","Inspiración = Entra el aire","Espiración = Sale el aire","Difusión = Así pasan los gases","Pleura = Cubre los pulmones","Cilios = Barren el moco"),
+    _un("Uní cada palabra con su pista.","Oxígeno = Va del alvéolo a la sangre","Dióxido de carbono = Va de la sangre al alvéolo","Hemoglobina = En los glóbulos rojos","Mioglobina = En los músculos")]},
+  b5r:{titulo:"El camino del oxígeno",tema:"Del aire a las células",qs:[
+    _or("Ordená el camino del aire.",["Nariz","Faringe","Laringe","Tráquea","Bronquios","Alvéolos"],"Entre los bronquios y los alvéolos están los bronquiolos.","lam:respiratorio"),
+    _or("Ordená lo que pasa cuando inspirás.",["El diafragma se contrae","El tórax se agranda","Baja la presión en los pulmones","Entra el aire"],"","lam:ventilacion"),
+    _ll("Completá el texto.","En los [alvéolos], el oxígeno pasa a la [sangre] y el dióxido de [carbono] pasa al aire. Este paso se llama [difusión].","digestión; plasma","","lam:alveolo"),
+    _ll("Completá el texto.","La [hemoglobina] transporta el oxígeno en los glóbulos [rojos]. En el [músculo], la [mioglobina] guarda una reserva para el ejercicio [intenso].","blancos; insulina","")]},
+  b6p:{titulo:"Parejas químicas",tema:"Glándulas y hormonas",qs:[
+    _un("Uní cada glándula con su hormona.","Páncreas = Insulina","Suprarrenales = Adrenalina","Ovarios = Estrógenos","Testículos = Testosterona","Tiroides = Tiroxina"),
+    _un("Uní cada glándula con su lugar.","Hipófisis = Debajo del hipotálamo","Tiroides = En el cuello","Paratiroides = Detrás de la tiroides","Suprarrenales = Sobre los riñones","Placenta = Sólo durante el embarazo"),
+    _un("Uní cada palabra con su pista.","Hormona = Mensajero químico","Retroalimentación negativa = Frena el cambio","Retroalimentación positiva = Aumenta el cambio","Cortisol = Hormona catabólica","Hormona de crecimiento = Hormona anabólica")]},
+  b6r:{titulo:"El mensaje llega a destino",tema:"Regulación y viaje de las hormonas",qs:[
+    _or("Ordená el viaje de una hormona.",["La glándula la produce","Pasa a la sangre","Llega al órgano","El órgano cambia su actividad"]),
+    _or("Sube mucho la hormona de la tiroides. Ordená lo que pasa.",["Suben T3 y T4","La hipófisis frena la TSH","La tiroides recibe menos estímulo","T3 y T4 vuelven a lo normal"],"Es retroalimentación negativa.","lam:hormona"),
+    _ll("Completá el texto.","El [hipotálamo] controla a la [hipófisis], que produce la [TSH]. Esa hormona estimula a la [tiroides], que está en el [cuello].","riñón; páncreas","","lam:endocrino"),
+    _ll("Completá el texto.","El páncreas es de dos sistemas: el [digestivo], porque sus jugos llegan al [duodeno], y el [endocrino], porque produce [insulina].","nervioso; bilis","")]}
+});
+
 /* ===================== Juegos, ranking y muro ===================== */
-const J_SEG=25, J_BIEN=100, J_RAPIDO=50;
+const J_TIPO={om:[25,150],vf:[25,150],corta:[25,150],une:[75,300],llena:[90,300],orden:[75,300]}; /* segundos y puntaje máximo de cada pregunta */
+const renglones=s=>String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const pares=q=>renglones(q.lista).map(l=>{ const i=l.indexOf("="); return i<0?null:[l.slice(0,i).trim(),l.slice(i+1).trim()]; }).filter(p=>p&&p[0]&&p[1]);
+const huecos=q=>[...String(q.texto||"").matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+const J_CLASE=j=>{ const t=new Set(j.qs.map(q=>q.t)); return t.size===1&&t.has("une")?"Unir parejas":[...t].every(x=>x==="llena"||x==="orden")?"Ordenar y completar":"Trivia"; };
 const coach=()=>S.session&&S.session.role==="coach";
 const f0=n=>Math.round(n||0).toLocaleString("es-AR");
 /* Lo que ven los compañeros: primer nombre e inicial del apellido. Las reglas de Firestore exigen este mismo formato. */
@@ -2107,7 +2257,7 @@ const juegoImg=i=>{ if(!i) return ""; if(fotoOk(i)) return `<img src="${i}" alt=
 /* une los juegos incluidos con los cambios guardados y los creados por el profesor */
 function armaJuegos(docs){ const o={}; Object.keys(JUEGOS0).forEach(k=>{ o[k]={id:k,base:true,on:true,...JUEGOS0[k],...(docs[k]||{})}; }); Object.keys(docs).forEach(k=>{ if(!o[k]&&Array.isArray(docs[k].qs)) o[k]={on:false,...docs[k],id:k}; }); return Object.values(o); }
 async function leeJuegos(){ try{ return {xs:armaJuegos(await Store.listJuegos()),ok:true}; }catch(e){ return {xs:armaJuegos({}),ok:false}; } }
-const juegoMax=j=>j.qs.length*(J_BIEN+J_RAPIDO);
+const juegoMax=qs=>qs.reduce((s,q)=>s+J_TIPO[q.t][1],0);
 /* suma el mejor puntaje de cada juego: repetir el mismo no acumula */
 function ranking(ps){ const o={}; ps.forEach(p=>{ const r=o[p.uid]=o[p.uid]||{uid:p.uid,nombre:p.nombre,pts:0,n:0}; r.pts+=p.pts; r.n++; }); return Object.values(o).sort((a,b)=>b.pts-a.pts||a.nombre.localeCompare(b.nombre)); }
 const FALLO_REGLAS="Falta actualizar las reglas de Firestore para que funcionen los juegos, el ranking y el muro.";
@@ -2135,22 +2285,22 @@ const conMuro=h=>`<div class="jg"><div class="jg-m">${h}</div>${muroCaja()}</div
 async function renderJuegos(){
   const [{xs,ok},ps,yo,cfg]=await Promise.all([leeJuegos(),Store.listPuntajes().catch(()=>null),coach()?null:Store.getAlumno(S.session.id),Store.getConfig()]); S.config=cfg;
   const P=(ps||[]).filter(p=>xs.some(j=>j.id===p.juego)), R=ranking(P), C=coach(), ver=xs.filter(j=>C||j.on), id=Store.miId(), pos=R.findIndex(r=>r.uid===id);
-  const card=j=>{ const mejor=P.filter(p=>p.juego===j.id).sort((a,b)=>b.pts-a.pts)[0], mio=P.find(p=>p.juego===j.id&&p.uid===id), con=j.qs.find(q=>q.img);
-    return `<div class="card jc ${j.on?"":"off"}"><div class="jc-i">${con?juegoImg(con.img):""}</div><div class="jc-t"><h3>${esc(j.titulo)}</h3><p class="muted small">${esc(j.tema||"")} · ${j.qs.length} preguntas</p>
-      <p class="small">${mejor?`A superar: <b>${esc(mejor.nombre)}</b>, ${f0(mejor.pts)} puntos`:"Todavía no jugó nadie. Podés ser el primer puesto."}${mio?`<br>Tu mejor: <b>${f0(mio.pts)}</b>`:""}</p>
-      <div class="row"><button class="btn btn-p btn-sm" data-jug="${j.id}">${C?"Probar":mio?"Jugar otra vez":"Jugar"}</button>${C?`<label class="chk"><input type="checkbox" data-jon="${j.id}" ${j.on?"checked":""}> Abierto para todos</label>`:""}</div>
-      ${C?`<div class="row" style="margin-top:8px"><button class="btn btn-g btn-sm" data-jed="${j.id}">Editar</button><button class="btn btn-g btn-sm" data-jdu="${j.id}">Duplicar</button><button class="btn btn-g btn-sm" data-jre="${j.id}">Borrar puntajes</button>${j.base?"":`<button class="btn btn-d btn-sm" data-jel="${j.id}">Eliminar</button>`}</div>`:""}</div></div>`; };
+  const fila=j=>{ const mejor=P.filter(p=>p.juego===j.id).sort((a,b)=>b.pts-a.pts)[0], mio=P.find(p=>p.juego===j.id&&p.uid===id);
+    return `<div class="jr ${j.on?"":"off"}"><div class="row"><div><b style="font-size:16px;color:var(--navy)">${esc(j.titulo)}</b><span class="jt">${J_CLASE(j)}</span><div class="small muted">${esc(j.tema||"")}</div><div class="small">${mejor?`A superar: <b>${esc(mejor.nombre)}</b>, ${f0(mejor.pts)}`:"Todavía no jugó nadie"}${mio?` · Tu mejor: <b>${f0(mio.pts)}</b>`:""}</div></div><button class="btn btn-p btn-sm" data-jug="${j.id}">${C?"Probar":mio?"Jugar otra vez":"Jugar"}</button></div>
+      ${C?`<div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" data-jon="${j.id}" ${j.on?"checked":""}> Abierto para todos</label><button class="btn btn-g btn-sm" data-jed="${j.id}">Editar</button><button class="btn btn-g btn-sm" data-jdu="${j.id}">Duplicar</button><button class="btn btn-g btn-sm" data-jre="${j.id}">Borrar puntajes</button>${j.base?"":`<button class="btn btn-d btn-sm" data-jel="${j.id}">Eliminar</button>`}</div>`:""}</div>`; };
+  const grupo=(t,img,js)=>js.length?`<div class="card jc-g jgr"><div class="jc-i">${juegoImg(img)}</div><div><h3>${esc(t)}</h3>${js.map(fila).join("")}</div></div>`:"";
+  const card=Object.entries(SISTEMAS).map(([k,[t,img]])=>grupo(t,img,ver.filter(j=>j.base&&j.id.slice(0,2)===k))).join("")+grupo("Más juegos de tu profesor","",ver.filter(j=>!j.base));
   shell(`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h1 style="font-size:26px;text-transform:uppercase;color:var(--navy)">Juegos</h1><div class="muted small">Practicá, sumá puntos y subí en el ranking.</div></div>${C?`<div class="row"><label class="chk"><input type="checkbox" id="mu-on" ${S.config.muro===false?"":"checked"}> Muro abierto</label><button class="btn btn-p" id="j-n">+ Crear juego</button></div>`:""}</div>
     ${(!ok||!ps)&&C?`<div class="tnote" style="margin-bottom:14px"><b>${FALLO_REGLAS}</b></div>`:""}
     ${conMuro(`<div class="card"><h3>Ranking</h3>${R.length?`<ol class="rk">${R.slice(0,10).map((r,i)=>`<li class="${r.uid===id?"yo":""}"><span class="rk-n">${["🥇","🥈","🥉"][i]||i+1}</span><b>${esc(r.nombre)}</b><span class="small muted">${r.n} ${r.n===1?"juego":"juegos"}</span><span class="sp"></span><b>${f0(r.pts)}</b></li>`).join("")}${pos>9?`<li class="yo"><span class="rk-n">${pos+1}</span><b>${esc(R[pos].nombre)}</b><span class="sp"></span><b>${f0(R[pos].pts)}</b></li>`:""}</ol>`:`<p class="muted" style="margin:0">El ranking está vacío. Jugá una partida para estrenarlo.</p>`}<p class="small muted" style="margin:10px 0 0">Cuenta tu mejor puntaje en cada juego.</p></div>
-      <div class="jl">${ver.map(card).join("")||`<div class="card empty">Todavía no hay juegos abiertos.</div>`}</div>`)}`,()=>{
+      <div class="jl">${card||`<div class="card empty">Todavía no hay juegos abiertos.</div>`}</div>`)}`,()=>{
     montaMuro(yo); const $=(s,f)=>app.querySelectorAll(s).forEach(f), J=k=>xs.find(j=>j.id===k), mal=e=>say("No se pudo guardar: "+(e.code==="permission-denied"?FALLO_REGLAS:e.message));
     $("[data-jug]",b=>b.onclick=()=>go("jugar",{juego:b.dataset.jug}));
     if(!C) return;
     app.querySelector("#j-n").onclick=()=>go("juegoed",{jed:{id:null,titulo:"",tema:"",qs:[jNueva()]}});
     app.querySelector("#mu-on").onchange=async e=>{ const v=e.target.checked; try{ await Store.saveConfig({...S.config,muro:v}); S.config.muro=v; toast(v?"Muro abierto ✔":"Muro cerrado: nadie puede comentar"); }catch(x){ e.target.checked=!v; mal(x); } };
     $("[data-jon]",b=>b.onchange=async()=>{ const j=J(b.dataset.jon); try{ await Store.saveJuego(j.id,{on:b.checked}); toast(b.checked?"Juego abierto para todos ✔":"Juego cerrado"); renderJuegos(); }catch(e){ b.checked=!b.checked; mal(e); } });
-    const copia=(j,id,t)=>({id,titulo:t,tema:j.tema||"",qs:JSON.parse(JSON.stringify(j.qs)).map(q=>({ops:["",""],acep:"",exp:"",img:"",...q}))});
+    const copia=(j,id,t)=>({id,titulo:t,tema:j.tema||"",qs:JSON.parse(JSON.stringify(j.qs)).map(q=>({...jNueva(),ops:["",""],...q}))});
     $("[data-jed]",b=>b.onclick=()=>{ const j=J(b.dataset.jed); go("juegoed",{jed:copia(j,j.id,j.titulo)}); });
     $("[data-jdu]",b=>b.onclick=()=>{ const j=J(b.dataset.jdu); go("juegoed",{jed:copia(j,null,j.titulo+" (copia)")}); });
     $("[data-jre]",b=>b.onclick=async()=>{ const j=J(b.dataset.jre); if(!await ask(`¿Borrar los puntajes de todos en “${j.titulo}”? No se puede deshacer.`)) return; try{ await Store.borraPuntajes(p=>p.juego===j.id); toast("Puntajes borrados"); }catch(e){ mal(e); } renderJuegos(); });
@@ -2161,22 +2311,42 @@ async function renderJuegos(){
 /* ---------- Partida ---------- */
 const mezcla=xs=>{ const a=[...xs]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const jBien=(q,v)=>q.t==="corta"?String(q.acep||"").split(";").map(exNorm).filter(Boolean).some(x=>{ const t=exNorm(v); return t===x||(x.length>5&&exDist(t,x)<=1); }):String(v)===String(q.ok);
+/* Cada juego arma su tablero y avisa con listo(parte bien, texto). Devuelve qué hacer si se termina el tiempo. */
+const J_ARMA={
+  une(H,q,listo){ const P=pares(q), D=mezcla(P.map((_,i)=>i)), I=mezcla(P.map((_,i)=>i)); let s=null,err=0,ok=0; H.innerHTML=`<p class="muted" style="margin:0 0 10px">Tocá una tarjeta de cada lado. Cada error resta.</p><div class="ju"><div>${I.map(i=>`<button type="button" data-ju="0|${i}">${esc(P[i][0])}</button>`).join("")}</div><div>${D.map(i=>`<button type="button" data-ju="1|${i}">${esc(P[i][1])}</button>`).join("")}</div></div>`;
+    const fin=()=>{ H.querySelectorAll("button").forEach(b=>b.disabled=true); listo(Math.max(0,Math.round((ok-err*.5)/P.length*100)/100),ok===P.length?(err?`Uniste todas, con ${err} ${err===1?"error":"errores"}.`:"Todas a la primera."):`Uniste ${ok} de ${P.length}. Se terminó el tiempo.`); };
+    H.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const [l,i]=b.dataset.ju.split("|"); if(!s||s.l===l){ if(s) s.b.classList.remove("sel"); s=s&&s.b===b?null:{l,i,b}; if(s) b.classList.add("sel"); return; }
+      const a=s.b; a.classList.remove("sel"); if(P[s.i][1]===P[i][1]||P[s.i][0]===P[i][0]){ [a,b].forEach(x=>{ x.classList.add("bien"); x.disabled=true; }); s=null; if(++ok===P.length) fin(); } else { err++; s=null; [a,b].forEach(x=>{ x.classList.add("mal"); setTimeout(()=>x.classList.remove("mal"),550); }); } }); return fin; },
+  llena(H,q,listo){ const W=huecos(q), F=mezcla([...W,...String(q.extra||"").split(";").map(x=>x.trim()).filter(Boolean)]), v=W.map(()=>null); let act=0, fijo=false; let k=0; const T=esc(q.texto).replace(/\[[^\]]+\]/g,()=>`<button type="button" data-jh="${k++}"></button>`);
+    H.innerHTML=`<p class="muted" style="margin:0 0 6px">Tocá una palabra para ponerla en el espacio marcado.</p><div class="jl-t">${T}</div><div class="jl-p">${F.map((w,i)=>`<button type="button" data-jw="${i}">${esc(w)}</button>`).join("")}</div><button type="button" class="btn btn-p" id="ja-ok">Revisar</button>`;
+    const B=[...H.querySelectorAll("[data-jh]")], pinta=()=>{ B.forEach((b,i)=>{ b.textContent=v[i]==null?"\u00a0":F[v[i]]; b.classList.toggle("sel",i===act&&!fijo); b.setAttribute("aria-label",`Espacio ${i+1}: ${v[i]==null?"vacío":F[v[i]]}`); }); H.querySelectorAll("[data-jw]").forEach(b=>b.disabled=fijo||v.includes(+b.dataset.jw)); }; pinta();
+    B.forEach((b,i)=>b.onclick=()=>{ act=i; v[i]=null; pinta(); }); H.querySelectorAll("[data-jw]").forEach(b=>b.onclick=()=>{ v[act]=+b.dataset.jw; const n=v.findIndex(x=>x==null); if(n>=0) act=n; pinta(); });
+    const fin=()=>{ let n=0; fijo=true; pinta(); B.forEach((b,i)=>{ const ok=v[i]!=null&&F[v[i]]===W[i]; if(ok) n++; b.disabled=true; b.classList.add(ok?"bien":"mal"); if(!ok) b.textContent=W[i]; }); H.querySelector("#ja-ok").remove(); H.querySelector(".jl-p").remove(); listo(Math.round(n/W.length*100)/100,`${n} de ${W.length} palabras en su lugar.${n<W.length?" En rojo están las que iban.":""}`); };
+    H.querySelector("#ja-ok").onclick=()=>{ const f=v.filter(x=>x==null).length; if(f) return toast(f===1?"Falta completar 1 espacio":`Faltan completar ${f} espacios`); fin(); }; return fin; },
+  orden(H,q,listo){ const L=renglones(q.lista), M=mezcla(L.map((_,i)=>i)); let o=[]; if(L.length>1&&M.every((x,i)=>x===i)) M.reverse(); H.innerHTML=`<p class="muted" style="margin:0 0 10px">Tocá las tarjetas en orden. Si te equivocás, tocá otra vez para sacarla.</p><div class="jo">${M.map(i=>`<button type="button" data-jp="${i}"><span class="n"></span><span>${esc(L[i])}</span></button>`).join("")}</div><button type="button" class="btn btn-p" id="ja-ok" style="margin-top:12px">Revisar</button>`;
+    const B=[...H.querySelectorAll("[data-jp]")], pinta=()=>B.forEach(b=>{ const k=o.indexOf(+b.dataset.jp); b.querySelector(".n").textContent=k<0?"":k+1; b.classList.toggle("sel",k>=0); }); B.forEach(b=>b.onclick=()=>{ const i=+b.dataset.jp; o=o.includes(i)?o.filter(x=>x!==i):[...o,i]; pinta(); });
+    const fin=()=>{ let n=0; B.forEach(b=>{ const i=+b.dataset.jp, ok=L[o.indexOf(i)]===L[i]; if(ok) n++; b.disabled=true; b.classList.add(ok?"bien":"mal"); b.querySelector(".n").textContent=i+1; }); H.querySelector("#ja-ok").remove(); H.querySelector(".jo").append(...[...B].sort((a,b)=>a.dataset.jp-b.dataset.jp)); listo(Math.round(n/L.length*100)/100,n===L.length?"Todo en orden.":`${n} de ${L.length} en su lugar. Así era el orden.`); };
+    H.querySelector("#ja-ok").onclick=()=>{ if(o.length<L.length) return toast("Te falta numerar "+(L.length-o.length)); fin(); }; return fin; }
+};
 async function renderJugar(){
   const {xs}=await leeJuegos(), j=xs.find(x=>x.id===S.juego), yo=coach()?null:await Store.getAlumno(S.session.id); if(!j||(!j.on&&!coach())) return go("juegos");
-  const qs=mezcla(j.qs); let i=0,pts=0,bien=0,racha=0,mejorR=0,fin=0,abierta=false; const repaso=[];
+  const qs=J_CLASE(j)==="Ordenar y completar"?[...j.qs]:mezcla(j.qs); let i=0,pts=0,bien=0,racha=0,mejorR=0,fin=0,abierta=false,SEG=25,MX=150,corta=null; const repaso=[];
   shell(`<div class="row" style="margin-bottom:12px"><button class="btn btn-g btn-sm" data-go="juegos">← Salir</button><h1 style="font-size:22px;color:var(--navy)">${esc(j.titulo)}</h1></div>${conMuro(`<div class="card jq" id="jq"></div>`)}`,()=>{ montaMuro(yo); const C=app.querySelector("#jq");
     const parar=()=>{ clearInterval(S.reloj); S.tic=null; };
-    const pregunta=()=>{ const q=qs[i]; abierta=true; fin=Date.now()+J_SEG*1000; const im=juegoImg(q.img);
+    const pregunta=()=>{ const q=qs[i]; abierta=true; SEG=J_TIPO[q.t][0]; MX=J_TIPO[q.t][1]; fin=Date.now()+SEG*1000; const im=juegoImg(q.img);
       C.innerHTML=`<div class="row jq-h"><b>${i+1} de ${qs.length}</b><span class="sp"></span>${racha>1?`<span class="pill lv-2">🔥 ${racha} seguidas</span>`:""}<b>${f0(pts)} puntos</b></div><div class="bar" style="height:12px"><i id="jq-b" style="width:100%;background:var(--orange)"></i></div>
         ${im?`<div class="jq-i">${im}</div>`:""}<h2 class="jq-p" tabindex="-1">${esc(q.txt)}</h2>
         ${q.t==="corta"?`<form id="jq-f" class="row"><input id="jq-c" class="search" style="flex:1;font-size:18px" maxlength="60" autocomplete="off" aria-label="Tu respuesta" placeholder="Escribí tu respuesta"><button class="btn btn-p">Responder</button></form>`
-        :`<div class="jq-o">${(q.t==="vf"?[["V","Verdadero"],["F","Falso"]]:mezcla(q.ops.map((t,k)=>[k,t]))).map(([v,t])=>`<button type="button" data-v="${v}">${esc(t)}</button>`).join("")}</div>`}<div id="jq-r" role="status"></div>`;
-      C.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>responde(b.dataset.v)); const f=C.querySelector("#jq-f"); if(f){ f.onsubmit=e=>{ e.preventDefault(); const v=C.querySelector("#jq-c").value.trim(); if(v) responde(v); }; C.querySelector("#jq-c").focus(); } else C.querySelector(".jq-p").focus();
-      parar(); S.tic=()=>{ if(!abierta) return; const r=fin-Date.now(), b=C.querySelector("#jq-b"); if(!b) return parar(); b.style.width=Math.max(0,r/J_SEG/10)+"%"; if(r<6000) b.style.background="var(--red)"; if(r<=0) responde(null); }; S.reloj=setInterval(S.tic,200); };
-    const responde=v=>{ if(!abierta) return; abierta=false; parar(); const q=qs[i], ok=v!==null&&jBien(q,v), corr=q.t==="om"?q.ops[q.ok]:q.t==="vf"?(q.ok==="V"?"Verdadero":"Falso"):String(q.acep).split(";")[0].trim(); let g=0;
-      if(ok){ g=J_BIEN+Math.round(J_RAPIDO*Math.max(0,fin-Date.now())/(J_SEG*1000)); pts+=g; bien++; racha++; mejorR=Math.max(mejorR,racha); } else { racha=0; repaso.push([q.txt,corr]); }
+        :q.t in J_ARMA?`<div id="jq-a"></div>`:`<div class="jq-o">${(q.t==="vf"?[["V","Verdadero"],["F","Falso"]]:mezcla(q.ops.map((t,k)=>[k,t]))).map(([v,t])=>`<button type="button" data-v="${v}">${esc(t)}</button>`).join("")}</div>`}<div id="jq-r" role="status"></div>`;
+      corta=J_ARMA[q.t]?J_ARMA[q.t](C.querySelector("#jq-a"),q,(fr,txt)=>responde(null,fr,txt)):null;
+      C.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>responde(b.dataset.v)); const f=C.querySelector("#jq-f"); if(f){ f.onsubmit=e=>{ e.preventDefault(); const v=C.querySelector("#jq-c").value.trim(); if(v) responde(v); }; C.querySelector("#jq-c").focus(); } else C.querySelector(".jq-p").focus({preventScroll:true});
+      parar(); S.tic=()=>{ if(!abierta) return; const r=fin-Date.now(), b=C.querySelector("#jq-b"); if(!b) return parar(); b.style.width=Math.max(0,r/SEG/10)+"%"; if(r<6000) b.style.background="var(--red)"; if(r<=0) corta?corta():responde(null); }; S.reloj=setInterval(S.tic,200); };
+    /* fr: parte que hizo bien (0 a 1), en los juegos de unir, completar y ordenar */
+    const responde=(v,fr=null,txt="")=>{ if(!abierta) return; abierta=false; parar(); const q=qs[i], ok=fr!=null?fr===1:v!==null&&jBien(q,v), corr=q.t==="om"?q.ops[q.ok]:q.t==="vf"?(q.ok==="V"?"Verdadero":"Falso"):q.t==="corta"?String(q.acep).split(";")[0].trim():""; let g=0; const base=MX*2/3;
+      if(ok||fr>0) g=Math.round(base*(fr==null?1:fr)+(ok?MX/3*Math.max(0,fin-Date.now())/(SEG*1000):0)); pts+=g;
+      if(ok){ bien++; racha++; mejorR=Math.max(mejorR,racha); } else { racha=0; repaso.push([q.txt,corr||(q.t==="une"?pares(q).map(p=>p.join(": ")).join(" · "):q.t==="orden"?renglones(q.lista).join(" → "):String(q.texto).replace(/[\[\]]/g,""))]); }
       C.querySelectorAll("[data-v]").forEach(b=>{ b.disabled=true; if(jBien(q,b.dataset.v)) b.classList.add("bien"); else if(b.dataset.v===String(v)) b.classList.add("mal"); }); C.querySelectorAll("#jq-f input,#jq-f button").forEach(b=>b.disabled=true);
-      C.querySelector("#jq-r").innerHTML=`<div class="jq-e ${ok?"si":"no"}"><b>${ok?`¡Bien! +${g}`:v===null?"Se terminó el tiempo":"Casi"}</b>${ok?"":`<div>La correcta: <b>${esc(corr)}</b></div>`}${q.exp?`<div>${esc(q.exp)}</div>`:""}</div><button class="btn btn-n" id="jq-s">${i<qs.length-1?"Siguiente":"Ver mi resultado"}</button>`;
+      C.querySelector("#jq-r").innerHTML=`<div class="jq-e ${ok?"si":"no"}"><b>${ok?`¡Bien! +${g}`:fr!=null?(g?`Casi: +${g}`:"A repasar"):v===null?"Se terminó el tiempo":"Casi"}</b>${txt?`<div>${esc(txt)}</div>`:""}${ok||!corr?"":`<div>La correcta: <b>${esc(corr)}</b></div>`}${q.exp?`<div>${esc(q.exp)}</div>`:""}</div><button class="btn btn-n" id="jq-s">${i<qs.length-1?"Siguiente":"Ver mi resultado"}</button>`;
       const s=C.querySelector("#jq-s"); s.onclick=()=>{ i++; i<qs.length?pregunta():final(); }; s.focus({preventScroll:true}); s.scrollIntoView({block:"nearest"}); };
     const final=async()=>{ parar(); let aviso="",rec=false; C.innerHTML=`<div class="empty">Guardando tu puntaje…</div>`;
       if(yo){ try{ rec=await Store.savePuntaje({uid:Store.miId(),nombre:apodo(yo),juego:j.id,pts}); }catch(e){ aviso="Tu puntaje no se pudo guardar en el ranking. Revisá tu conexión o avisale a tu profesor."; } }
@@ -2193,8 +2363,8 @@ async function renderJugar(){
 }
 
 /* ---------- Crear o editar un juego ---------- */
-const J_TIPOS=[["om","Opción múltiple"],["vf","Verdadero o falso"],["corta","Completar"]];
-const jNueva=(t="om")=>({t,txt:"",ops:["","","",""],ok:"",acep:"",exp:"",img:""});
+const J_TIPOS=[["om","Opción múltiple"],["vf","Verdadero o falso"],["corta","Escribir la palabra"],["une","Unir parejas"],["llena","Completar un texto"],["orden","Ordenar pasos"]];
+const jNueva=(t="om")=>({t,txt:"",ops:["","","",""],ok:"",acep:"",exp:"",img:"",lista:"",texto:"",extra:""});
 /* Lee preguntas pegadas: P: / A) / *B) / V o F / R: / E: */
 function jPegar(txt){ const out=[]; let q=null; const cierra=()=>{ if(!q) return; if(q.t==="om"&&q.ops.length<2&&q.acep) q.t="corta"; if(q.t==="om") while(q.ops.length<2) q.ops.push(""); out.push(q); q=null; };
   String(txt).split("\n").forEach(l=>{ l=l.replace(/\*\*/g,"").trim(); if(!l) return; let m;
@@ -2233,6 +2403,9 @@ function renderJuegoEd(){
         <label class="f" style="margin-top:10px">Pregunta<textarea data-k="txt" rows="2" maxlength="400">${esc(q.txt)}</textarea></label>
         ${q.t==="om"?`<div class="small muted" style="margin:10px 0 4px">Escribí las opciones y marcá la correcta.</div>${q.ops.map((o,k)=>`<div class="ed-op"><input type="radio" name="jo${i}" data-ok="${k}" ${q.ok===k?"checked":""} aria-label="La opción ${LETRAS[k]} es la correcta"><b>${LETRAS[k]}</b><input data-op="${k}" maxlength="160" value="${esc(o)}" aria-label="Opción ${LETRAS[k]}"></div>`).join("")}${q.ops.length<6?`<button type="button" class="mlink" data-jo="1">+ Agregar opción</button>`:""}`
         :q.t==="vf"?`<div class="row" style="margin-top:10px"><span class="muted">La correcta es:</span>${[["V","Verdadero"],["F","Falso"]].map(([v,t])=>`<label class="chk"><input type="radio" name="jo${i}" data-ok="${v}" ${q.ok===v?"checked":""}> ${t}</label>`).join("")}</div>`
+        :q.t==="une"?`<label class="f" style="margin-top:10px">Una pareja por renglón, con un signo igual<textarea data-k="lista" rows="5" maxlength="1500" placeholder="Hígado = Produce la bilis">${esc(q.lista)}</textarea></label>`
+        :q.t==="orden"?`<label class="f" style="margin-top:10px">Un paso por renglón, ya en el orden correcto<textarea data-k="lista" rows="5" maxlength="1500">${esc(q.lista)}</textarea></label>`
+        :q.t==="llena"?`<label class="f" style="margin-top:10px">Texto, con las palabras a completar entre corchetes<textarea data-k="texto" rows="4" maxlength="1500" placeholder="El [corazón] bombea la [sangre].">${esc(q.texto)}</textarea></label><label class="f" style="margin-top:10px">Palabras que sobran, separadas por punto y coma<input data-k="extra" maxlength="200" value="${esc(q.extra)}"></label>`
         :`<label class="f" style="margin-top:10px">Respuestas que valen, separadas por punto y coma<input data-k="acep" maxlength="300" value="${esc(q.acep)}"></label>`}
         <div class="grid g2" style="margin-top:10px"><label class="f">Explicación (la ven al responder)<textarea data-k="exp" rows="2" maxlength="300">${esc(q.exp)}</textarea></label><div><label class="f">Imagen<select data-im="1"><option value="">Sin imagen</option>${fotoOk(q.img)?`<option value="_" selected>Foto subida</option>`:""}${lams.map(([v,t])=>`<option value="${v}" ${v===q.img?"selected":""}>${esc(t)}</option>`).join("")}</select></label><label class="btn btn-g btn-sm" style="margin-top:8px">Subir una imagen<input type="file" accept="image/*" data-if="1" hidden></label></div></div>${q.img?`<div class="jq-i">${juegoImg(q.img)}</div>`:""}</div>`).join("");
       Q.querySelectorAll(".ed-q").forEach(c=>{ const i=+c.dataset.i, q=X.qs[i];
@@ -2248,10 +2421,14 @@ function renderJuegoEd(){
     app.querySelector("#je-a").onclick=()=>{ const t=app.querySelector("#je-p"), n=jPegar(t.value); if(!n.length) return say("No encontré preguntas en ese texto. Cada una tiene que empezar con “P:”."); X.qs=X.qs.filter(q=>q.txt.trim()).concat(n); sucio=true; t.value=""; pinta(); toast(`${n.length} ${n.length===1?"pregunta agregada":"preguntas agregadas"}. Revisalas antes de guardar.`); };
     S.flush=async()=>!sucio||modal("Hay cambios sin guardar en este juego. ¿Salir igual?",[["Salir sin guardar","btn-d",true],["Seguir editando","btn-p",false]]);
     app.querySelector("#je-ok").onclick=async ev=>{ const mal=(t,i)=>say(t).then(()=>{ if(i!=null&&Q.children[i]) Q.children[i].scrollIntoView({block:"center"}); }), qs=[];
-      if(!X.titulo.trim()) return mal("Escribí el nombre del juego."); if(!X.qs.length) return mal("Agregá al menos una pregunta."); if(X.qs.length>40) return mal("El máximo es 40 preguntas por juego.");
+      if(!X.titulo.trim()) return mal("Escribí el nombre del juego."); if(!X.qs.length) return mal("Agregá al menos una pregunta."); if(juegoMax(X.qs)>6000) return mal("El juego es demasiado largo. Repartí las preguntas en dos juegos.");
       for(let i=0;i<X.qs.length;i++){ const q=X.qs[i], N=`Pregunta ${i+1}: `, o={t:q.t,txt:q.txt.trim(),exp:(q.exp||"").trim(),img:q.img||""}; if(!o.txt) return mal(N+"falta escribirla.",i);
         if(q.t==="om"){ const l=q.ops.map((t,k)=>({t:t.trim(),k})).filter(x=>x.t); if(l.length<2) return mal(N+"escribí al menos dos opciones.",i); o.ok=l.findIndex(x=>x.k===q.ok); if(o.ok<0) return mal(N+"marcá cuál es la opción correcta.",i); o.ops=l.map(x=>x.t); }
-        else if(q.t==="vf"){ if(!q.ok) return mal(N+"marcá si es verdadero o falso.",i); o.ok=q.ok; } else { o.acep=(q.acep||"").trim(); if(!o.acep.split(";").some(x=>exNorm(x))) return mal(N+"escribí al menos una respuesta que valga.",i); }
+        else if(q.t==="vf"){ if(!q.ok) return mal(N+"marcá si es verdadero o falso.",i); o.ok=q.ok; }
+        else if(q.t==="une"){ const p=pares(q), z=renglones(q.lista).length; if(p.length<2||p.length!==z) return mal(N+"escribí al menos dos parejas, una por renglón y con un signo igual.",i); if(p.length>8) return mal(N+"el máximo es 8 parejas.",i); o.lista=p.map(x=>x.join(" = ")).join("\n"); }
+        else if(q.t==="orden"){ const l=renglones(q.lista); if(l.length<3||l.length>9) return mal(N+"escribí entre 3 y 9 pasos, uno por renglón.",i); o.lista=l.join("\n"); }
+        else if(q.t==="llena"){ if(!huecos(q).length) return mal(N+"poné entre corchetes las palabras a completar.",i); o.texto=q.texto.trim(); o.extra=(q.extra||"").trim(); }
+        else { o.acep=(q.acep||"").trim(); if(!o.acep.split(";").some(x=>exNorm(x))) return mal(N+"escribí al menos una respuesta que valga.",i); }
         qs.push(o); }
       const d={titulo:X.titulo.trim(),tema:X.tema.trim(),qs}; if(JSON.stringify(d).length>900000) return mal("Las imágenes ocupan demasiado. Quitá alguna o repartí las preguntas en dos juegos.");
       ev.target.disabled=true; try{ await Store.saveJuego(X.id||"j"+uid(),{...d,...(X.id?{}:{on:false})}); S.flush=null; S.jed=null; const n=!X.id; await go("juegos"); toast(n?"Juego guardado. Tildá “Abierto para todos” cuando quieras ✔":"Juego guardado ✔"); }catch(e){ ev.target.disabled=false; say("No se pudo guardar: "+(e.code==="permission-denied"?FALLO_REGLAS:e.message)); } }; });
