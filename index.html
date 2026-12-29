@@ -404,6 +404,9 @@ details.exd[open]>summary{border-bottom:1px solid var(--line);padding-bottom:12p
 @media(max-width:760px){.ex-vf{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.35fr)}.fl-c>*{font-size:14px;padding:6px 7px;gap:6px;hyphens:auto}.fl-c b.k{width:20px;height:20px;font-size:12px}}
 @media(max-width:560px){.jgr{grid-template-columns:minmax(0,1fr)}.jgr .jc-i{display:none}.ju{gap:8px 12px}.ju button{font-size:14px;padding:8px}}
 @media print{.fl-c>*{font-size:12px;min-height:0;padding:4px 8px}.bk p{line-height:2.1}.ex-vf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.det-i{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px 26px;background:#F7F9FB;border-left:3px solid var(--orange);border-radius:6px;padding:9px 12px}
+.det-i span{display:block;font-size:12px;color:var(--ink-2)}.det-i b{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1467,20 +1470,20 @@ const EXSUB="Ingreso a la carrera de Educación Física 2027";
 const exVF=(u,p,xs)=>exElige(u,p,xs,["V","F"]);
 const T_FLE="Toque un elemento de la izquierda y después el que le corresponde a la derecha.", T_BAN="Complete el texto con las palabras del recuadro. Sobran dos.";
 Object.assign(EXAMENES,{
-  t2:{titulo:"Prueba 2: Sistema nervioso",sub:EXSUB,minutos:90,html:examT2,qs:[
+  t2:{titulo:"Prueba 2: Sistema nervioso",sub:EXSUB,minutos:60,html:examT2,qs:[
     {n:1,max:.75,f:{n1a:2,..._s("n1s",3)}},{n:2,max:.75,f:_s("n4c",6)},{n:3,max:1,f:_nt("n2",6)},{n:4,max:.5,f:{..._s("n3o",4),n3a:2}},{n:5,max:1,f:{..._s("n6s",3),..._s("n5b",7)}},
     {n:6,max:1,f:_nt("n5",7)},{n:7,max:1.25,f:_nt("n10",7)},{n:8,max:1,f:_s("n11m",6)},{n:9,max:.5,f:_s("n7s",4)},{n:10,max:.5,f:{..._s("n8s",4),n8a:3}},
     {n:11,max:.75,f:{n9a:1,n9b:1,n9d:1,n9e:1,n9c:2}},{n:12,max:.5,f:_s("n12m",5)},{n:13,max:.5,f:_s("n13v",6)}]},
-  t3:{titulo:"Prueba 3: Sistema cardiovascular",sub:EXSUB,minutos:75,html:examT3,qs:[
+  t3:{titulo:"Prueba 3: Sistema cardiovascular",sub:EXSUB,minutos:60,html:examT3,qs:[
     {n:1,max:.75,f:{c1a:2,c1b:1}},{n:2,max:.75,f:{..._s("c4s",3),c4a:2}},{n:3,max:1,f:{..._s("c2t",4),..._s("c2s",4)}},{n:4,max:2,f:_nt("c3",9)},{n:5,max:1,f:{c5a:2,c5b:2,..._s("c5s",4)}},
     {n:6,max:.5,f:{c8a:1,c8b:1}},{n:7,max:1,f:{c6a:2,c6b:2,c6c:1,c6d:1,c6e:2}},{n:8,max:1.25,f:_s("c12b",8)},{n:9,max:.75,f:_s("c10m",5)},{n:10,max:.5,f:_s("c11v",5)},{n:11,max:.5,f:{c9a:1}}]},
-  t4:{titulo:"Prueba 4: Sistema digestivo",sub:EXSUB,minutos:75,html:examT4,qs:[
+  t4:{titulo:"Prueba 4: Sistema digestivo",sub:EXSUB,minutos:60,html:examT4,qs:[
     {n:1,max:.75,f:{d1a:2,d1b:1}},{n:2,max:.75,f:_s("d3o",6)},{n:3,max:2,f:_nt("d2",10)},{n:4,max:.5,f:_s("d4s",5)},{n:5,max:.75,f:{d5a:1,d5b:1}},{n:6,max:.5,f:{d8a:1}},
     {n:7,max:1,f:_s("d6t",6)},{n:8,max:.5,f:{d7a:1,d7b:1}},{n:9,max:1,f:_s("d10m",6)},{n:10,max:1,f:_s("d11b",7)},{n:11,max:.5,f:_s("d12v",5)},{n:12,max:.75,f:{d9a:2,d9b:1}}]},
-  t5:{titulo:"Prueba 5: Sistema respiratorio",sub:EXSUB,minutos:75,html:examT5,qs:[
+  t5:{titulo:"Prueba 5: Sistema respiratorio",sub:EXSUB,minutos:60,html:examT5,qs:[
     {n:1,max:1,f:{r1a:1,r1b:1}},{n:2,max:.75,f:_s("r3o",6)},{n:3,max:1.75,f:_nt("r2",8)},{n:4,max:1.75,f:{r4a:1,r4b:1,..._s("r4h",8)}},{n:5,max:.5,f:{r6a:1,r6b:1}},
     {n:6,max:1.25,f:{r5a:1,r5b:1,r5c:1,r5d:2}},{n:7,max:1,f:_s("r9m",5)},{n:8,max:1.25,f:{..._s("r7s",4),r7a:3}},{n:9,max:.75,f:_s("r10v",5)}]},
-  t6:{titulo:"Prueba 6: Sistema endocrino",sub:EXSUB,minutos:75,html:examT6,qs:[
+  t6:{titulo:"Prueba 6: Sistema endocrino",sub:EXSUB,minutos:60,html:examT6,qs:[
     {n:1,max:.75,f:{e1a:1}},{n:2,max:1,f:_s("e3t",6)},{n:3,max:2,f:_nt("e2",7)},{n:4,max:1,f:_s("e10b",7)},{n:5,max:1,f:_s("e11m",6)},{n:6,max:1,f:{e4a:1,e4b:1,e4c:2}},{n:7,max:.5,f:_s("e5o",4)},
     {n:8,max:.75,f:{e7a:1}},{n:9,max:1,f:{e6a:1,e6b:1,e6c:3,e6d:1}},{n:10,max:.5,f:{e8a:1,e8b:1,e8c:2}},{n:11,max:.5,f:_s("e9s",4)}]}
 });
@@ -1654,6 +1657,16 @@ document.addEventListener("click",e=>{ const b=e.target.closest("button[data-l],
   flPinta(f); });
 const bkTacha=k=>{ const v=[...k.querySelectorAll("select")].map(x=>x.value); k.querySelectorAll(".bk-w span").forEach(w=>w.classList.toggle("ya",v.includes(w.textContent))); };
 document.addEventListener("input",e=>{ const k=e.target.closest&&e.target.closest(".bk"); if(k) bkTacha(k); });
+
+/* ---------- Detalle de cada intento, para el entrenador ----------
+   Las horas de inicio y de entrega las puso el servidor. Si se cumplió el tiempo sin entregar, el final es inicio + duración. */
+const horaTxt=ms=>new Date(ms).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
+const diaTxt=ms=>{ const d=new Date(ms).toLocaleDateString("es-AR",{weekday:"long"}); return d.charAt(0).toUpperCase()+d.slice(1)+" "+fmtDate(hoyLocal(ms)); };
+const durTxt=ms=>{ const t=Math.max(0,Math.round(ms/1000)), m=Math.floor(t/60), s=t%60; return m?`${m} min${s?` ${s} s`:""}`:`${s} s`; };
+function detIntento(ex,t){ const ini=t&&t.inicio?new Date(t.inicio).getTime():0; if(!ini) return null; const lim=EXAMENES[ex].minutos*6e4, ent=t.entregada?new Date(t.entregada).getTime():0, fin=ent||ini+lim, r=Object.values(t.resp||{}).filter(v=>!exVacia(v)).length;
+  return {ini,fin,dur:fin-ini,agotado:!ent||fin-ini>=lim-3000,resp:r,total:EXAMENES[ex].qs?exFields(ex).length:null}; }
+const detHTML=(ex,t,curso)=>{ const d=detIntento(ex,t); if(!d) return ""; const it=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+  return `<div class="det-i">${it("Día",diaTxt(d.ini))}${it("Empezó",horaTxt(d.ini)+" h")}${curso?"":it("Terminó",horaTxt(d.fin)+" h")+it("Duración",durTxt(d.dur))}${it("Respondió",d.resp+(d.total?" de "+d.total:""))}${curso?"":it("Cierre",d.agotado?"Se terminó el tiempo":"Finalizó antes del límite")}</div>`; };
 const MIN0=Object.fromEntries(Object.entries(EXAMENES).map(([k,e])=>[k,e.minutos]));
 
 /* ---------- Exámenes creados por el entrenador ----------
@@ -1834,9 +1847,9 @@ async function teoriaCoach(){
       <div class="row" style="margin-top:14px;justify-content:space-between"><b style="color:var(--navy)">Alumnos</b>${al.length?`<div class="row"><button class="btn btn-g btn-sm" data-todos="${ex}|1">Tildar todos</button><button class="btn btn-g btn-sm" data-todos="${ex}|0">Destildar todos</button></div>`:""}</div>
       ${al.map(a=>{ const e=D[ex][a.id], t=e.t, cur=e.xs.find(x=>x.curso), puede=!!cur||(t?t.estado==="permitida":on), V=e.xs.find(x=>x.n===e.vale), sig=t&&t.intento||1, K=`${a.id}|${ex}`;
         return `<div class="alu" data-alu="${K}"><div class="alu-h"><b>${esc(fullName(a))}</b><label class="chk"><input type="checkbox" data-puede="${K}" ${puede?"checked":""}> Puede rendir</label><span class="small muted">${cur?"":puede?(sig>1?`Tiene permitido el intento ${sig}`:"Todavía no empezó"):e.xs.length?"":"No puede entrar"}</span><span class="sp"></span>${V?`<span>Nota que vale: <b>${f2(V.cor.nota)}</b></span>`:""}</div>
-        ${e.xs.map(x=>{ const q=`${K}|${x.n}`, c=x.cor; return `<div class="int"><b>Intento ${x.n}</b><span class="small muted">${fmtDate(hoyLocal(x.teo.entregada||x.teo.inicio))}</span>
+        ${e.xs.map(x=>{ const q=`${K}|${x.n}`, c=x.cor; return `<div class="int"><b>Intento ${x.n}</b>
           ${x.curso?teoPill("lv-2",`En curso: quedan ${Math.ceil(teoResta(ex,x.teo,ya)/6e4)} min`):c?`<b>${f2(c.nota)} / 10</b><label class="chk"><input type="radio" name="vale-${a.id}-${ex}" data-vale="${q}" ${x.n===e.vale?"checked":""}> Es la que vale</label><label class="chk"><input type="checkbox" data-nota="${q}" ${c.ver>0?"checked":""}> Ve la nota</label><label class="chk"><input type="checkbox" data-corr="${q}" ${c.ver===2?"checked":""}> Ve la corrección</label>`:teoPill("lv-1","Para corregir")}
-          <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</details>`;
+          <span class="sp"></span>${x.curso?"":`<button class="btn btn-n btn-sm" data-cor="${q}">${c?"Ver o cambiar corrección":"Corregir"}</button>`}<button class="btn btn-d btn-sm" data-del="${q}" aria-label="Eliminar el intento ${x.n} de ${esc(fullName(a))}">Eliminar</button>${detHTML(ex,x.teo,x.curso)}</div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Todavía no cargaste alumnos.</div>`}</details>`;
   } }finally{ Store._lote=null; }
   const guard=Object.keys(EXAMENES).filter(ex=>cfgEx(ex).oculta);
   if(guard.length) h+=`<div class="card mt"><h3>Exámenes guardados</h3>${guard.map(ex=>`<div class="int"><b>${esc(EXAMENES[ex].titulo)}</b><span class="small muted">Los alumnos no lo ven</span><span class="sp"></span><button class="btn btn-n btn-sm" data-vuelve="${ex}">Volver a agregar</button>${EXAMENES[ex].custom?`<button class="btn btn-d btn-sm" data-elim="${ex}">Eliminar</button>`:""}</div>`).join("")}</div>`;
@@ -1968,6 +1981,7 @@ async function renderCorregir(){
   if(!a||!t) return go("teoria");
   const marks=exMarks(ex,t.resp||{},k,cor&&cor.marks);
   shell(`<div class="row no-print" style="margin:0 auto 12px;max-width:920px"><button class="btn btn-g btn-sm" data-go="teoria">← Volver</button><h1 style="font-size:22px;color:var(--navy)">Corregir: ${esc(fullName(a))}, intento ${n}</h1></div>
+    <div class="no-print" style="max-width:920px;margin:0 auto 12px;display:flex">${detHTML(ex,t)}</div>
     <div class="tnote no-print" style="max-width:920px;margin:0 auto 12px">${k?"La app ya corrigió los números y los nombres.":"Falta cargar la clave: por ahora se corrige todo a mano."} Tocá un círculo (✓ ½ ✗) para cambiarlo. En las respuestas para explicar, elegí Bien, Regular o Mal.</div>
     ${examUI(ex,{resp:t.resp,ro:true,modo:"corregir",marks,clave:k,nombre:fullName(a),fecha:fmtDate(hoyLocal(t.entregada||t.inicio)),nota:null})}
     <label class="f mt" style="max-width:920px;margin-left:auto;margin-right:auto">Comentario para el alumno<textarea id="ex-com" rows="2">${esc(cor&&cor.coment||"")}</textarea></label>
@@ -2095,11 +2109,11 @@ async function tablaDatos(xs,q){ const cols=[], add=(g,t,f)=>cols.push({g,t,f});
   if(q.includes("per")){ const g="Datos personales"; add(g,"Sexo",a=>sexoOk(a.sexo)?sexTxt(a):""); add(g,"DNI",a=>a.dni); add(g,"Fecha de nacimiento",a=>a.nacimiento?fmtDate(a.nacimiento):""); add(g,"Edad",a=>age(a.nacimiento)); add(g,"Teléfono",a=>a.telefono); add(g,"Correo",a=>a.email); add(g,"Domicilio",a=>a.domicilio); add(g,"Se inscribe en",a=>a.institucion); add(g,"Inicio",a=>a.inicio?fmtDate(a.inicio):""); add(g,"Objetivo",a=>a.objetivo); add(g,"Usuario",a=>a.usuario); }
   if(q.includes("fic")) FICHA.filter(([k])=>!["institucion","domicilio"].includes(k)).forEach(([k,t])=>add("Ficha de inscripción",t,a=>a[k]));
   if(q.includes("tes")) MESES.forEach(m=>{ const r=(a,f)=>{ const x=res(a,m.k); return x?f(x):null; }, g="Tests de "+m.n; add(g,m.n+": total",a=>r(a,x=>x.total)); add(g,m.n+": máximo",a=>r(a,x=>x.max)); add(g,m.n+": %",a=>r(a,x=>Math.round(x.pct*10)/10)); BLOQUES.forEach(b=>add(g,m.n+": "+b.short,a=>r(a,x=>x.blocks[b.k].done?x.blocks[b.k].total:null))); });
-  if(q.includes("teo")){ const M=await notasTeo(xs); Object.keys(EXAMENES).filter(ex=>!cfgEx(ex).oculta).forEach(ex=>{ if(Object.keys(M[ex]).length) add("Evaluaciones teóricas",EXAMENES[ex].titulo,a=>M[ex][a.id]); }); }
+  if(q.includes("teo")){ const M=await notasTeo(xs); Object.keys(EXAMENES).filter(ex=>!cfgEx(ex).oculta).forEach(ex=>{ if(Object.keys(M[ex]).length) { const T=EXAMENES[ex].titulo, g=f=>a=>{ const x=M[ex][a.id]; return x?f(x):null; }; add("Evaluaciones teóricas",T+" (nota)",g(x=>x.nota)); add("Evaluaciones teóricas",T+" (fecha)",g(x=>x.d&&fmtDate(hoyLocal(x.d.ini)))); add("Evaluaciones teóricas",T+" (hora de inicio)",g(x=>x.d&&horaTxt(x.d.ini))); add("Evaluaciones teóricas",T+" (duración en minutos)",g(x=>x.d&&Math.round(x.d.dur/6e3)/10)); } }); }
   if(q.includes("jue")){ let R=[]; try{ R=ranking(await Store.listPuntajes()); }catch(e){} add("Juegos","Puntos en los juegos",a=>{ const r=R.find(x=>x.uid===a.id); return r?r.pts:0; }); }
   if(q.includes("not")) add("Notas del entrenador","Notas del entrenador",a=>a.notas);
   return {cols,filas:xs.map(a=>cols.map(c=>{ const v=c.f(a); return v==null?"":v; }))}; }
-async function notasTeo(xs){ const o={}, ya=Date.now(); Store._lote={}; try{ for(const ex of Object.keys(EXAMENES)){ const [T,C,I,M]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex)]); o[ex]={}; xs.forEach(a=>{ const e=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya), v=e.xs.find(x=>x.n===e.vale); if(v&&v.cor) o[ex][a.id]=v.cor.nota; }); } }finally{ Store._lote=null; } return o; }
+async function notasTeo(xs){ const o={}, ya=Date.now(); Store._lote={}; try{ for(const ex of Object.keys(EXAMENES)){ const [T,C,I,M]=await Promise.all([Store.listTeo(ex),Store.listCor(ex),Store.listInt(ex),Store.listClaves(ex)]); o[ex]={}; xs.forEach(a=>{ const e=armaIntentos(ex,T[a.id],I[a.id],M["m_"+a.id],C[a.id],M["v_"+a.id],ya), v=e.xs.find(x=>x.n===e.vale)||e.xs.filter(x=>!x.curso).pop(); if(v) o[ex][a.id]={nota:v.cor?v.cor.nota:"Sin corregir",d:detIntento(ex,v.teo)}; }); } }finally{ Store._lote=null; } return o; }
 function bajar(b,n){ const u=URL.createObjectURL(b), l=document.createElement("a"); l.href=u; l.download=n; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
 async function bajaPlanilla({cols,filas}){ const n="alumnos-campus-opk-"+hoyLocal(Date.now()), H=cols.map(c=>c.t); let ok=false; try{ await cargaScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"); ok=!!window.XLSX; }catch(e){}
   if(ok){ const s=XLSX.utils.aoa_to_sheet([H,...filas]); s["!cols"]=H.map((h,i)=>({wch:Math.min(45,Math.max(h.length,...filas.map(f=>String(f[i]).length))+2)})); s["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:filas.length,c:H.length-1}})}; const b=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(b,s,"Alumnos"); bajar(new Blob([XLSX.write(b,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),n+".xlsx"); }
